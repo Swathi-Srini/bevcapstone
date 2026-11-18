@@ -1,0 +1,45 @@
+{
+ "args": {
+  "run": "r1",
+  "timesteps": 1200000,
+  "envs": 10,
+  "n_steps": 512,
+  "batch_size": 512,
+  "lr": 0.0001,
+  "epochs": 4,
+  "target_kl": 0.02,
+  "bc_coef": 0.05,
+  "density": 0.1,
+  "horizon": 800,
+  "seed": 2026,
+  "eval_every": 100000,
+  "vec": "subproc"
+ },
+ "initial_checkpoint": "bev_rl/adaptive/results/camera_dagger_final/e2e_ov_split_final/best.pt",
+ "train_seeds": "7000-7499",
+ "val_seeds": "6500-6502",
+ "val_conds": [
+  [
+   "clear",
+   0.0
+  ],
+  [
+   "fog",
+   0.5
+  ],
+  [
+   "fog",
+   1.0
+  ],
+  [
+   "rain",
+   0.5
+  ],
+  [
+   "rain",
+   1.0
+  ]
+ ],
+ "torch": "2.13.0+cpu",
+ "git": "d4366b8897c20961c0a63cd26261af4091b91b3a"
+}

@@ -1,0 +1,10 @@
+{
+ "matcher_speckleRange": 0,
+ "matcher_speckleWindowSize": 0,
+ "matcher_numDisparities": 192,
+ "matcher_blockSize": 5,
+ "valid_old_postproc_(speckleRange=2)": 0.4631074074074074,
+ "valid_new_function_scale1.0": 0.10489722222222223,
+ "identical_where_both_valid": true,
+ "valid_in_old_but_removed_by_new": 0.35821018518518516
+}

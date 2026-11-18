@@ -1,0 +1,3 @@
+{"estimator_train_scenes": "7000-7011", "estimator_validation_scenes_heldout": "7100-7107", "pipeline_ablation_frames": "taken from the validation scenes 7100-7107 (full 5-camera frames)",
+ "pilot_episodes": "6900-6902", "final_evaluation_seeds": "6000-6039 (reserved, never used for any fit, tuning or pilot)",
+ "forbidden_overlap": "5200-5239 (historical evaluation, old weather), 3100-3109 (historical validation), 2000-2999 (historical env pool), 9000-9049 (historical estimator), 9030-9039 reserved, 30000-30019 (teammate PPO study)"}

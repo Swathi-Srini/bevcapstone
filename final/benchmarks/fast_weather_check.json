@@ -1,0 +1,36 @@
+{
+ "front_left_camera": {
+  "fog_0.3": true,
+  "fog_0.6": true,
+  "fog_1.0": true,
+  "rain_0.3": true,
+  "rain_0.6": true,
+  "rain_1.0": true
+ },
+ "left_camera": {
+  "fog_0.3": true,
+  "fog_0.6": true,
+  "fog_1.0": true,
+  "rain_0.3": true,
+  "rain_0.6": true,
+  "rain_1.0": true
+ },
+ "rear_camera": {
+  "fog_0.3": true,
+  "fog_0.6": true,
+  "fog_1.0": true,
+  "rain_0.3": true,
+  "rain_0.6": true,
+  "rain_1.0": true
+ },
+ "timing_per_image": {
+  "fog_1.0": {
+   "upstream_s": 0.1617406998993829,
+   "fast_s": 0.07634439994581044
+  },
+  "rain_1.0": {
+   "upstream_s": 0.22948019998148084,
+   "fast_s": 0.16029389994218946
+  }
+ }
+}

@@ -31,3 +31,24 @@ Environment init 8-10 s. **The new weather transform costs ~0.7-1.1 s per step (
 - Camera-in-the-loop cost 0.6-2.4 s/step => an episode of ~500 steps is ~5-20 min per worker; my historical logs show 18.3 min/training episode and 1,220 s/evaluation episode on the old (cheaper) weather. RAM allows 2-3 workers.
 - Full PPO/DAgger training of a NEW policy through the camera loop (>= 4 rounds x 12 episodes) plus a >=20-seed x 3-condition x 2-model evaluation is ~20+ hours of compute even with 3 workers. It does not fit before the paper deadline (2026-11-19).
 - **Decision (reduced scope, documented):** see `FEASIBILITY_AND_DECISIONS.md`.
+
+---
+## 2026-11-19 (direction change, user decision): visibility-masked BEV + RL   [deadline moved to 2026-11-23]
+Dropped: image-statistics visibility regressor; camera-only PPO.  Kept: shared findings 1-7 above (they explain why the camera/stereo path is NOT used for this experiment).
+
+### Additional verified finding (measured, `final/benchmarks/stereo_regression_check.json`)
+Upstream `front_stereo_depth` passes `matcher.getSpeckleRange()` (= 0) to `cv2.filterSpeckles` where the historical code used 2: on the same real frame the valid-depth fraction falls 0.463 -> 0.105 (77 % of valid pixels removed; depth values identical where both valid).  This explains the near-zero valid stereo depth in the teammate's PPO study.  The masked-BEV experiment does not run stereo, YOLO or the image weather filter.  (Not fixed upstream; `final/code/pipeline.py` carries a corrected copy for any future camera-path work.)
+
+### Design implemented (code in final/code, tests in final/tests)
+- `visibility_mask.py`: V (m) from `weather_visibility_horizon` (upstream, unchanged); radial mask M = [hypot(x,y) <= V] on the 64x64 grid (0.3125 m/cell, ego at row ~56 / col ~32); hidden cells = UNKNOWN (-1) not 0; ego marker always kept; route centreline kept (navigation) by default, boundaries/free space/vehicles hidden beyond V.  5 unit tests pass.
+- `masked_env.py`: MetaDrive (no sensors) + ideal-object BEV via the ORIGINAL assembler raster + HD-map overlay + mask; obs = {masked BEV, 6 ego scalars with the checkpoint's normalisation}; weather enters ONLY through the mask; reward = bev_rl.reward (progress, lateral/heading, smoothness, overspeed cap 12 m/s, +20 success, -10 crash/off-road) with NO visibility term; energy = bev_rl/energy.py (simulator mass 1100 kg).
+- `evaluate_arms.py`: arms A (frozen imitation policy, unmasked), A_masked (same net, masked), B=<ppo.zip> (BC-initialised PPO, masked).  One MetaDrive engine per process.
+- `train_ppo_masked.py`: reuses `bev_policy.ppo.build_bc_initialized_ppo` / `BCAnchoredPPO` unchanged; 10 subprocess envs; mixed weather (clear 25 %, fog 37.5 %, rain 37.5 %, level ~U(0.1,1)); validation seeds 6500-6502; best checkpoint by validation success.
+- Seeds: train scenes 7000-7499; validation 6500-6502; pilot 6900-6902; density check 6800-6811; FINAL EVALUATION 6000-6039 (frozen arms A / A_masked were run on them; the PPO arm is evaluated only after checkpoint selection).
+
+### Pilot results (measured; `final/results/pilot_mask/pilot.json`; seeds 6900-6902, density 0.05, horizon 800)
+- Clear: masked BEV is bit-identical to the unmasked one; visible cells vs weather: fog 0.25/0.5/0.75/1.0 -> 75/29/10/3.4 %; rain 0.25/0.5/0.75/1.0 -> 85/60/41/29 % (V = 14.0/7.2/3.8/2.1 m and 15.8/11.4/8.9/7.3 m).
+- A (unmasked): 9/9 success in clear/fog 1.0/rain 1.0 (it never sees weather).  A_masked: 3/3 success clear, 3/3 success rain 1.0 (slower: 6.1-7.8 m/s), **0/3 fog 1.0 (off-road after 72-86 steps)** -> the non-adaptive network cannot cope with a 3 %-visible BEV; this is the gap PPO has to close.
+- Speed without cameras: ~52 env steps/s per process (vs 0.6-2.4 s/step with the camera pipeline).
+- A on the ideal-object BEV, clear, 12 seeds (6800-6811): density 0.05 -> 10/12 success; 0.10 -> 9/12; 0.15 -> 7/12 (+2 timeouts).  Density 0.10 chosen for all new experiments (more vehicles inside the 17.5 m window, so hidden cells matter).
+- PPO smoke run (24k steps requested, stopped at ~20k): updates applied (approx KL 0.010, clip fraction 0.07, parameter distance from init 0.87, action drift vs initial policy 0.09); one validation cycle completed (3 min, includes simulation under contention).
