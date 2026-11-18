@@ -52,3 +52,19 @@ Upstream `front_stereo_depth` passes `matcher.getSpeckleRange()` (= 0) to `cv2.f
 - Speed without cameras: ~52 env steps/s per process (vs 0.6-2.4 s/step with the camera pipeline).
 - A on the ideal-object BEV, clear, 12 seeds (6800-6811): density 0.05 -> 10/12 success; 0.10 -> 9/12; 0.15 -> 7/12 (+2 timeouts).  Density 0.10 chosen for all new experiments (more vehicles inside the 17.5 m window, so hidden cells matter).
 - PPO smoke run (24k steps requested, stopped at ~20k): updates applied (approx KL 0.010, clip fraction 0.07, parameter distance from init 0.87, action drift vs initial policy 0.09); one validation cycle completed (3 min, includes simulation under contention).
+
+### PPO attempts (all measured; logs in final/logs, checkpoints in final/checkpoints)
+- **r1** (lr 1e-4, bc 0.05, encoders trainable, SB3 default log_std -1.5): validation at 102k steps = 0/25 success, route completion 0.054 (policy collapsed, even in clear).  Diagnosis from the CSV: explained variance of the critic stayed 0.06-0.10 while the BC-anchor loss rose 0.004 -> 0.055.  Stopped.
+- **r2** (lr 3e-5, bc 0.1, critic warm-up, encoders frozen, log_std -1.5): initial validation of the untouched initial policy on the masked BEV = 12/25 (48 %; clear 40 %, fog 0.5 60 %, fog 1.0 20 %, rain 0.5 60 %, rain 1.0 60 %; 5 seeds per condition, density 0.10).  `train_episodes.jsonl` showed that in TRAINING almost every episode ended off-road even in clear weather (clear: 9 off-road / 1 success).  Cause: gSDE exploration std 0.22 is far above what the imitation policy tolerates.  Stopped.
+- **noise_check.py** (clear, train scenes 7000-7009, stochastic policy, no updates): std 0.22 -> 0/10 success; 0.082 -> 6/10; 0.030 -> 9/10 (`final/results/noise_check.json`).
+- **r3** (running; lr 3e-5, bc 0.1, critic warm-up 40k steps, encoders frozen, log_std -3.0 = std 0.05, 12 envs, horizon 800, density 0.10, 1.5 M steps, validation every 50k): early training episodes now ~45 % success across weathers (a usable learning signal).
+
+### Frozen baselines on the FINAL evaluation seeds (6000-6039, density 0.10, horizon 1600; `final/results/baselines_d0.10`, analysis in `final/results/analysis_baselines`)
+| condition (V) | A (unmasked) | A_masked |
+|---|---|---|
+| clear | 33/40 | 34/40 |
+| fog 0.5 (7.2 m) | 32/40 | 31/40 |
+| fog 1.0 (2.1 m) | 34/40 | **0/40** (34 off-road, 6 crash) |
+| rain 0.5 (11.4 m) | 34/40 | 31/40 |
+| rain 1.0 (7.3 m) | 33/39 | 32/39 |
+Energy (Wh/km, both-success pairs): A_masked is +20 % (fog 0.5) and +28 % (rain 1.0) above A.  **Simulator non-determinism:** A ignores weather by construction, yet its five "weather" replicates of the same seed give identical outcomes on only 37/40 seeds (seeds 6002, 6015, 6030 differ; traces identical to step 100, then diverge) -> a noise floor for every paired comparison; to be stated as a limitation.

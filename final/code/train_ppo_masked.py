@@ -23,7 +23,7 @@ import torch
 import numpy as np
 
 sys.path.insert(0, ".")
-TRAIN_SEEDS = list(range(7000, 7500)); VAL_SEEDS = list(range(6500, 6503))
+TRAIN_SEEDS = list(range(7000, 7500)); VAL_SEEDS = list(range(6500, 6505))
 VAL_CONDS = [("clear", 0.0), ("fog", 0.5), ("fog", 1.0), ("rain", 0.5), ("rain", 1.0)]
 
 
@@ -50,9 +50,9 @@ def validate(model, density, horizon, mu, sd, env_cache={}):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--run", required=True); ap.add_argument("--timesteps", type=int, default=1_000_000); ap.add_argument("--envs", type=int, default=8); ap.add_argument("--n-steps", type=int, default=512)
-    ap.add_argument("--batch-size", type=int, default=512); ap.add_argument("--lr", type=float, default=5e-5); ap.add_argument("--epochs", type=int, default=4); ap.add_argument("--target-kl", type=float, default=0.02)
-    ap.add_argument("--bc-coef", type=float, default=0.05); ap.add_argument("--density", type=float, default=0.10); ap.add_argument("--horizon", type=int, default=800); ap.add_argument("--seed", type=int, default=2026)
-    ap.add_argument("--eval-every", type=int, default=100_000); ap.add_argument("--vec", choices=["subproc", "dummy"], default="subproc"); a = ap.parse_args()
+    ap.add_argument("--batch-size", type=int, default=512); ap.add_argument("--lr", type=float, default=3e-5); ap.add_argument("--epochs", type=int, default=4); ap.add_argument("--target-kl", type=float, default=0.02)
+    ap.add_argument("--bc-coef", type=float, default=0.1); ap.add_argument("--density", type=float, default=0.10); ap.add_argument("--horizon", type=int, default=800); ap.add_argument("--seed", type=int, default=2026)
+    ap.add_argument("--eval-every", type=int, default=50_000); ap.add_argument("--warmup-steps", type=int, default=40_000); ap.add_argument("--log-std-init", type=float, default=-3.0); ap.add_argument("--train-extractor-after", type=int, default=-1); ap.add_argument("--vec", choices=["subproc", "dummy"], default="subproc"); a = ap.parse_args()
     from stable_baselines3.common.vec_env import SubprocVecEnv, DummyVecEnv, VecNormalize
     from stable_baselines3.common.callbacks import BaseCallback
     from stable_baselines3.common.logger import configure
@@ -69,16 +69,34 @@ def main():
         model = BCAnchoredPPO.load(str(latest), env=venv, device="cpu"); model.set_bc_anchor(bc, a.bc_coef); print("resumed at", model.num_timesteps, flush=True)
     else:
         model = build_bc_initialized_ppo(venv, Path(A_CKPT), device="cpu", seed=a.seed, n_steps=a.n_steps, batch_size=a.batch_size, learning_rate=a.lr, n_epochs=a.epochs, target_kl=a.target_kl, bc_loss_coef=a.bc_coef)
+        with torch.no_grad(): model.policy.log_std.fill_(a.log_std_init)      # measured (final/results/noise_check.json): std 0.22 (SB3 builder default) -> 0/10 clear episodes survive; 0.08 -> 6/10; 0.03 -> 9/10
     model.set_logger(configure(str(logd), ["stdout", "csv"]))
     (out / "config.json").write_text(json.dumps({"args": vars(a), "initial_checkpoint": A_CKPT, "train_seeds": "7000-7499", "val_seeds": "6500-6502", "val_conds": VAL_CONDS, "torch": torch.__version__,
                                                  "git": subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()}, indent=1))
+    def set_trainable(m, step):
+        """Critic warm-up: for the first --warmup-steps only the value head trains (the imitation policy is untouched while the critic learns to predict returns).  Then the action head + log-std train.
+        The shared CNN/MLP encoders stay frozen unless --train-extractor-after >= 0 (they were the source of the r1 collapse: value-loss gradients and noisy advantages reshaped them)."""
+        pol = m.policy; head_on = step >= a.warmup_steps; extr_on = a.train_extractor_after >= 0 and step >= a.train_extractor_after
+        for p_ in pol.features_extractor.parameters(): p_.requires_grad_(extr_on)
+        for mod in (pol.mlp_extractor.policy_net, pol.action_net):
+            for p_ in mod.parameters(): p_.requires_grad_(head_on)
+        pol.log_std.requires_grad_(head_on)
+    set_trainable(model, model.num_timesteps)
     init = [p.detach().clone() for p in model.policy.parameters()]
+    from collections import Counter
+    epstat = {"c": Counter(), "n": 0, "len": []}
     state = {"best": (-1.0, -1.0), "ref_obs": None, "next_eval": (model.num_timesteps // a.eval_every + 1) * a.eval_every}
 
     class Cb(BaseCallback):
-        def _on_step(self): return True
+        def _on_step(self):
+            for d, inf in zip(self.locals["dones"], self.locals["infos"]):
+                if d and inf.get("outcome"):
+                    epstat["c"][(inf["weather"][0], inf["outcome"])] += 1; epstat["n"] += 1
+            return True
         def _on_rollout_end(self):
-            m = self.model
+            m = self.model; set_trainable(m, m.num_timesteps)
+            with open(out / "train_episodes.jsonl", "a") as fh: fh.write(json.dumps({"timesteps": int(m.num_timesteps), "episodes": epstat["n"], "outcomes_by_weather": {f"{k}/{o}": v for (k, o), v in sorted(epstat["c"].items())}}) + chr(10))
+            epstat["c"].clear(); epstat["n"] = 0
             if state["ref_obs"] is None:
                 o = m.rollout_buffer.observations; state["ref_obs"] = {k: torch.as_tensor(v.reshape(-1, *v.shape[2:])[::8][:512]) for k, v in o.items()}
             if m.num_timesteps < state["next_eval"]: return
@@ -96,6 +114,10 @@ def main():
             if key > state["best"]: state["best"] = key; m.save(str(out / "best.zip")); (out / "best_info.json").write_text(json.dumps(rec, indent=1))
             m.policy.set_training_mode(True)
 
+    if not (out / "validation_log.jsonl").exists():
+        res0 = validate(model, a.density, a.horizon, mu, sd); rec0 = {"timesteps": 0, "val_success": res0["success"], "val_route_completion": res0["route_completion"], "val_mean_speed": res0["mean_speed"], "per_condition_success": res0["per_condition_success"],
+                                                                      "note": "initial policy (= frozen imitation policy A on the MASKED BEV) before any PPO update"}
+        (out / "validation_log.jsonl").write_text(json.dumps(rec0) + chr(10)); print("VALIDATION", json.dumps(rec0), flush=True)
     t0 = time.time()
     try:
         model.learn(total_timesteps=a.timesteps, callback=Cb(), reset_num_timesteps=False, progress_bar=False)
