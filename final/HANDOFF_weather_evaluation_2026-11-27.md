@@ -1,4 +1,4 @@
-# Handoff: weather evaluation of Model B (DAgger) and baselines (updated 2026-11-29; owner leaves the project 2026-11-30 evening)
+# Handoff: weather evaluation of Model B (DAgger) and baselines (updated 2026-12-01; Model B run complete)
 
 ## 0. One-paragraph summary
 Model B (DAgger policy with an image-estimated weather caution) is the PROPOSED method. It is evaluated in MetaDrive 0.4.3, density 0.05, 1,600-step cap, 7 weather conditions (clear; fog 0.3/0.6/1.0; rain 0.3/0.6/1.0). The policy was not retrained. Its severity estimator was refit on the current weather module (attempt 4, label **B_refit4**) and a confirmatory run on **seeds 32000-32049** (350 episodes) is the main result. Teammates run the baselines on the SAME seeds.
@@ -13,7 +13,7 @@ Model B (DAgger policy with an image-estimated weather caution) is the PROPOSED 
 | Run script | `final/estimator_refit_new_weather_2026-11-27/run_eval_modelB_refit4_estimator.py` (pins in `checkpoint_sha256_refit4.json`) |
 | Pre-registration and run record | `PREREGISTRATION_attempt4.md` in the same folder |
 
-State when this note was written: 30 complete seeds (32000-32029, 210 episodes), 0 failed; about 4.7 episodes/h with 2 workers; about 43-44 complete seeds expected by the deadline. **Check the run folder and the latest commit for the final count and report the actual n.**
+**FINAL (2026-12-01): the run is complete. 50 of 50 seeds x 7 conditions = 350 episodes, no episode left without a result** (finished 2026-12-01 04:34 local). The first attempts failed on the scenario-range error recorded in `PREREGISTRATION_attempt4.md`; they produced no results (`failed_runs_report.md`). Use `results_tables.md` and `summary_by_model_condition.csv`.
 
 Per-step traces were NOT saved for this run (only the episode summary row).
 
@@ -48,7 +48,9 @@ Per-step traces were NOT saved for this run (only the episode summary row).
 
 Disclose: the attempt-4 decision threshold was chosen by cross-validation on all 60 earlier scenes, which included attempt-3 held-out scenes. Gates were then evaluated only on fresh scenes. Light rain stays weak: rain 0.3 recall 0.57, mean estimate 0.17.
 
-## 5. What can and cannot be claimed (from the 30-seed snapshot; re-check on the final n)
+## 5. What can and cannot be claimed (final 50 seeds)
+- **Numbers, fog and rain at 0.6 and 1.0 against clear:** max speed 16-32% lower (all seeds); energy per trip 25-43% lower, hard brakes per km 43-71% lower, trip time 21-44% longer (both-success pairs); success 92-94% (clear: 64%).
+- **Light rain (0.3):** energy per trip is 3% HIGHER than clear (uncorrected p about 0.05); claim no energy saving there.
 - **Supported:** Model B slows down as fog or rain gets heavier (same-seed mean and max speed, energy per km). Light rain (0.3) shows only a small mean-speed change and no max-speed change.
 - **Report both** max speed and mean speed. The mean-speed comparison on pairs where both episodes succeeded is a post-hoc filter; say so.
 - **Clear weather is a limitation:** success is lower than in fog and rain, mainly through stalls (timeouts). Caution is exactly 0 there, so the old and new estimator give the same behaviour. Keep the clear column in the tables.
