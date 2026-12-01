@@ -24,7 +24,6 @@ class FullPerception:
     def on_reset(self, md) -> None:
         from manual_drive_stereo_yolo_weather import mount_camera_rig
         mount_camera_rig(md)                       # idempotent; re-attach cameras to the (re)spawned agent
-        self.assembler._mounted_env_ids.add(id(md))
 
     def __call__(self, md, info):
         obs = self.assembler.assemble(env=md, yolo_model=self.yolo, info=info)
