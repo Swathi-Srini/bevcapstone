@@ -1,0 +1,86 @@
+{
+ "init_seconds": 17.08897819998674,
+ "steps": 15,
+ "density": 0.05,
+ "seed": 5200,
+ "configs": {
+  "clear_0.0_stereo1.0_yolo640": {
+   "visibility_horizon_m": null,
+   "n_steps": 15,
+   "sim_step_s": 0.2211599333367,
+   "capture_s": 0.07327408667188137,
+   "perception_s": 1.3151471266833445,
+   "assemble_bev_s": 0.030809533324403067,
+   "total_s_per_step": 1.640390680016329,
+   "front_depth_valid_fraction_mean": 0.1372232098765432,
+   "front_depth_valid_fraction_median": 0.1374462962962963,
+   "yolo_boxes_per_step": 0.0,
+   "bev_obstacle_cells_mean": 0.0
+  },
+  "clear_0.0_stereo0.5_yolo320": {
+   "visibility_horizon_m": null,
+   "n_steps": 15,
+   "sim_step_s": 0.24403973335865886,
+   "capture_s": 0.07732012665364892,
+   "perception_s": 0.24090918665751815,
+   "assemble_bev_s": 0.024873033336674174,
+   "total_s_per_step": 0.5871420800065,
+   "front_depth_valid_fraction_mean": 0.26491777777777786,
+   "front_depth_valid_fraction_median": 0.26431481481481484,
+   "yolo_boxes_per_step": 0.0,
+   "bev_obstacle_cells_mean": 0.0
+  },
+  "fog_0.75_stereo1.0_yolo640": {
+   "visibility_horizon_m": 3.799917321319782,
+   "n_steps": 15,
+   "sim_step_s": 0.3015556466765702,
+   "capture_s": 0.07660205998302748,
+   "perception_s": 1.8414320333550374,
+   "assemble_bev_s": 0.024120780002946655,
+   "total_s_per_step": 2.2437105200175815,
+   "front_depth_valid_fraction_mean": 0.1157916049382716,
+   "front_depth_valid_fraction_median": 0.11669907407407408,
+   "yolo_boxes_per_step": 0.0,
+   "bev_obstacle_cells_mean": 0.0
+  },
+  "fog_0.75_stereo0.5_yolo320": {
+   "visibility_horizon_m": 3.799917321319782,
+   "n_steps": 15,
+   "sim_step_s": 0.25667243332136425,
+   "capture_s": 0.07555758668264995,
+   "perception_s": 1.0021781066743036,
+   "assemble_bev_s": 0.02265690000106891,
+   "total_s_per_step": 1.3570650266793869,
+   "front_depth_valid_fraction_mean": 0.2477748148148148,
+   "front_depth_valid_fraction_median": 0.24712592592592592,
+   "yolo_boxes_per_step": 0.0,
+   "bev_obstacle_cells_mean": 0.0
+  },
+  "rain_0.75_stereo1.0_yolo640": {
+   "visibility_horizon_m": 8.891740176423417,
+   "n_steps": 15,
+   "sim_step_s": 0.19086114666424692,
+   "capture_s": 0.07282739997996639,
+   "perception_s": 2.128349700011313,
+   "assemble_bev_s": 0.02787646665237844,
+   "total_s_per_step": 2.4199147133079046,
+   "front_depth_valid_fraction_mean": 0.040601296296296295,
+   "front_depth_valid_fraction_median": 0.04125277777777778,
+   "yolo_boxes_per_step": 0.06666666666666667,
+   "bev_obstacle_cells_mean": 0.4
+  },
+  "rain_0.75_stereo0.5_yolo320": {
+   "visibility_horizon_m": 8.891740176423417,
+   "n_steps": 15,
+   "sim_step_s": 0.29610072665382176,
+   "capture_s": 0.10416672668264558,
+   "perception_s": 1.2892648266783604,
+   "assemble_bev_s": 0.029277079994790255,
+   "total_s_per_step": 1.7188093600096181,
+   "front_depth_valid_fraction_mean": 0.1155962962962963,
+   "front_depth_valid_fraction_median": 0.11512222222222222,
+   "yolo_boxes_per_step": 0.0,
+   "bev_obstacle_cells_mean": 0.0
+  }
+ }
+}

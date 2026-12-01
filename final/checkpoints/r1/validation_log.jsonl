@@ -1,0 +1,1 @@
+{"timesteps": 102400, "val_success": 0.0, "val_route_completion": 0.05363685725725375, "val_mean_speed": 4.925208511724303, "per_condition_success": {"clear:0.0": 0.0, "fog:0.5": 0.0, "fog:1.0": 0.0, "rain:0.5": 0.0, "rain:1.0": 0.0}, "action_drift_vs_initial_policy_on_masked_obs": 0.21709877252578735, "param_distance_from_init": 2.169538736343384, "val_wall_s": 26}

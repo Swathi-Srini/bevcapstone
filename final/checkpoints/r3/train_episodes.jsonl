@@ -1,0 +1,12 @@
+{"timesteps": 6144, "episodes": 9, "outcomes_by_weather": {"clear/crash": 2, "clear/success": 1, "fog/off_road": 3, "fog/success": 2, "rain/crash": 1}}
+{"timesteps": 12288, "episodes": 16, "outcomes_by_weather": {"clear/crash": 2, "clear/success": 1, "fog/crash": 1, "fog/off_road": 2, "fog/success": 5, "rain/crash": 1, "rain/success": 4}}
+{"timesteps": 18432, "episodes": 18, "outcomes_by_weather": {"clear/success": 2, "fog/crash": 1, "fog/off_road": 2, "fog/success": 4, "rain/crash": 2, "rain/success": 7}}
+{"timesteps": 24576, "episodes": 17, "outcomes_by_weather": {"clear/crash": 1, "clear/success": 1, "fog/crash": 1, "fog/off_road": 3, "fog/success": 3, "rain/crash": 3, "rain/success": 5}}
+{"timesteps": 30720, "episodes": 17, "outcomes_by_weather": {"clear/crash": 1, "clear/success": 3, "clear/timeout": 1, "fog/crash": 1, "fog/off_road": 3, "fog/success": 3, "rain/crash": 2, "rain/success": 3}}
+{"timesteps": 36864, "episodes": 16, "outcomes_by_weather": {"clear/crash": 2, "clear/success": 1, "fog/crash": 2, "fog/off_road": 2, "fog/success": 3, "rain/crash": 2, "rain/success": 4}}
+{"timesteps": 43008, "episodes": 16, "outcomes_by_weather": {"clear/crash": 3, "clear/success": 2, "fog/crash": 3, "fog/success": 2, "rain/crash": 2, "rain/success": 4}}
+{"timesteps": 49152, "episodes": 17, "outcomes_by_weather": {"clear/success": 3, "fog/crash": 1, "fog/off_road": 3, "fog/success": 3, "rain/crash": 2, "rain/success": 5}}
+{"timesteps": 55296, "episodes": 14, "outcomes_by_weather": {"clear/crash": 1, "clear/success": 4, "fog/crash": 1, "fog/off_road": 1, "fog/success": 2, "rain/crash": 2, "rain/success": 3}}
+{"timesteps": 61440, "episodes": 14, "outcomes_by_weather": {"clear/crash": 1, "clear/success": 3, "fog/off_road": 2, "fog/success": 3, "rain/crash": 2, "rain/success": 3}}
+{"timesteps": 67584, "episodes": 13, "outcomes_by_weather": {"clear/success": 3, "fog/off_road": 1, "fog/success": 5, "rain/crash": 1, "rain/success": 3}}
+{"timesteps": 73728, "episodes": 16, "outcomes_by_weather": {"clear/success": 4, "fog/crash": 1, "fog/off_road": 1, "fog/success": 5, "rain/crash": 2, "rain/success": 3}}

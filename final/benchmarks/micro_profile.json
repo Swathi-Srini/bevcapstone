@@ -1,0 +1,27 @@
+{
+ "weather_fog_0.5_per_image_s": 0.1494480000110343,
+ "weather_sync_stereo_pair_fog_0.5_s": 0.2938482000026852,
+ "weather_fog_1.0_per_image_s": 0.14695389999542385,
+ "weather_sync_stereo_pair_fog_1.0_s": 0.2943129000486806,
+ "weather_rain_0.5_per_image_s": 0.2039214998949319,
+ "weather_sync_stereo_pair_rain_0.5_s": 0.40466010000091046,
+ "weather_rain_1.0_per_image_s": 0.21925139997620136,
+ "weather_sync_stereo_pair_rain_1.0_s": 0.4320873999968171,
+ "yolo_sequential_4views_imgsz640_s": 0.41717859997879714,
+ "yolo_batched_4views_imgsz640_s": 0.41028900002129376,
+ "yolo_sequential_4views_imgsz480_s": 0.43122410005889833,
+ "yolo_batched_4views_imgsz480_s": 0.2495003999210894,
+ "yolo_sequential_4views_imgsz320_s": 0.19731609988957644,
+ "yolo_batched_4views_imgsz320_s": 0.11690729996189475,
+ "yolo_batch_equals_sequential_640": true,
+ "yolo_boxes_sequential_vs_batched_640": [
+  2,
+  2
+ ],
+ "stereo_scale1.0_s": 0.7032579999649897,
+ "stereo_scale1.0_valid_frac": 0.10489722222222223,
+ "stereo_scale0.75_s": 0.3486361999530345,
+ "stereo_scale0.75_valid_frac": 0.11847222222222223,
+ "stereo_scale0.5_s": 0.11031439993530512,
+ "stereo_scale0.5_valid_frac": 0.2126185185185185
+}

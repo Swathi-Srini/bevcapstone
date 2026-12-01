@@ -1,0 +1,618 @@
+{
+ "geometry": {
+  "fog_0.0": {
+   "V_m": null,
+   "visible_cells": 4096,
+   "of": 4096,
+   "visible_fraction": 1.0
+  },
+  "fog_0.1": {
+   "V_m": 21.063153224600164,
+   "visible_cells": 4096,
+   "of": 4096,
+   "visible_fraction": 1.0
+  },
+  "fog_0.25": {
+   "V_m": 13.997922210746243,
+   "visible_cells": 3080,
+   "of": 4096,
+   "visible_fraction": 0.751953125
+  },
+  "fog_0.5": {
+   "V_m": 7.183740043120309,
+   "visible_cells": 1178,
+   "of": 4096,
+   "visible_fraction": 0.28759765625
+  },
+  "fog_0.75": {
+   "V_m": 3.799917321319782,
+   "visible_cells": 408,
+   "of": 4096,
+   "visible_fraction": 0.099609375
+  },
+  "fog_1.0": {
+   "V_m": 2.1195606870381916,
+   "visible_cells": 140,
+   "of": 4096,
+   "visible_fraction": 0.0341796875
+  },
+  "rain_0.0": {
+   "V_m": null,
+   "visible_cells": 4096,
+   "of": 4096,
+   "visible_fraction": 1.0
+  },
+  "rain_0.1": {
+   "V_m": 20.6403574087863,
+   "visible_cells": 4096,
+   "of": 4096,
+   "visible_fraction": 1.0
+  },
+  "rain_0.25": {
+   "V_m": 15.817403708987161,
+   "visible_cells": 3490,
+   "of": 4096,
+   "visible_fraction": 0.85205078125
+  },
+  "rain_0.5": {
+   "V_m": 11.383983572895279,
+   "visible_cells": 2472,
+   "of": 4096,
+   "visible_fraction": 0.603515625
+  },
+  "rain_0.75": {
+   "V_m": 8.891740176423417,
+   "visible_cells": 1690,
+   "of": 4096,
+   "visible_fraction": 0.41259765625
+  },
+  "rain_1.0": {
+   "V_m": 7.294736842105263,
+   "visible_cells": 1204,
+   "of": 4096,
+   "visible_fraction": 0.2939453125
+  }
+ },
+ "episodes": [
+  {
+   "outcome": "success",
+   "steps": 372,
+   "route_completion": 0.9858802017365215,
+   "mean_speed": 7.887539576445212,
+   "energy_wh": 28.653003161044605,
+   "wall_s": 7.1,
+   "steps_per_s": 52.2,
+   "V": null,
+   "obs_stats_step5(min,max,frac_unknown,scalar)": [
+    -1.0,
+    0.8999999761581421,
+    0.29638671875,
+    [
+     -2.009999990463257,
+     -1.5700000524520874,
+     0.0,
+     -0.0,
+     0.0,
+     0.9100000262260437
+    ]
+   ],
+   "arm": "A",
+   "seed": 6900,
+   "weather": [
+    "clear",
+    0.0
+   ]
+  },
+  {
+   "outcome": "success",
+   "steps": 371,
+   "route_completion": 0.983422671654491,
+   "mean_speed": 7.888591317196658,
+   "energy_wh": 28.452393987324207,
+   "wall_s": 7.0,
+   "steps_per_s": 52.9,
+   "V": null,
+   "obs_stats_step5(min,max,frac_unknown,scalar)": [
+    -1.0,
+    0.8999999761581421,
+    0.29638671875,
+    [
+     -2.009999990463257,
+     -1.5700000524520874,
+     0.0,
+     -0.0,
+     0.0,
+     0.9100000262260437
+    ]
+   ],
+   "arm": "A_masked",
+   "seed": 6900,
+   "weather": [
+    "clear",
+    0.0
+   ]
+  },
+  {
+   "outcome": "success",
+   "steps": 372,
+   "route_completion": 0.9861197895918439,
+   "mean_speed": 7.889228115428117,
+   "energy_wh": 28.569048612581536,
+   "wall_s": 7.1,
+   "steps_per_s": 52.1,
+   "V": 2.1195606870381916,
+   "obs_stats_step5(min,max,frac_unknown,scalar)": [
+    -1.0,
+    0.8999999761581421,
+    0.29638671875,
+    [
+     -2.009999990463257,
+     -1.5700000524520874,
+     0.0,
+     -0.0,
+     0.0,
+     0.9100000262260437
+    ]
+   ],
+   "arm": "A",
+   "seed": 6900,
+   "weather": [
+    "fog",
+    1.0
+   ]
+  },
+  {
+   "outcome": "off_road",
+   "steps": 85,
+   "route_completion": 0.20565312751378204,
+   "mean_speed": 6.84220945076004,
+   "energy_wh": 12.873780059828773,
+   "wall_s": 1.3,
+   "steps_per_s": 67.1,
+   "V": 2.1195606870381916,
+   "obs_stats_step5(min,max,frac_unknown,scalar)": [
+    -1.0,
+    0.8999999761581421,
+    0.956787109375,
+    [
+     -2.009999990463257,
+     -1.5700000524520874,
+     0.0,
+     -0.0,
+     0.0,
+     0.9100000262260437
+    ]
+   ],
+   "arm": "A_masked",
+   "seed": 6900,
+   "weather": [
+    "fog",
+    1.0
+   ]
+  },
+  {
+   "outcome": "success",
+   "steps": 372,
+   "route_completion": 0.9860881794487261,
+   "mean_speed": 7.889011132124445,
+   "energy_wh": 28.768784440339846,
+   "wall_s": 7.2,
+   "steps_per_s": 51.5,
+   "V": 7.294736842105263,
+   "obs_stats_step5(min,max,frac_unknown,scalar)": [
+    -1.0,
+    0.8999999761581421,
+    0.29638671875,
+    [
+     -2.009999990463257,
+     -1.5700000524520874,
+     0.0,
+     -0.0,
+     0.0,
+     0.9100000262260437
+    ]
+   ],
+   "arm": "A",
+   "seed": 6900,
+   "weather": [
+    "rain",
+    1.0
+   ]
+  },
+  {
+   "outcome": "success",
+   "steps": 478,
+   "route_completion": 0.9858019539592617,
+   "mean_speed": 6.137627403855065,
+   "energy_wh": 54.29895437110301,
+   "wall_s": 9.8,
+   "steps_per_s": 48.9,
+   "V": 7.294736842105263,
+   "obs_stats_step5(min,max,frac_unknown,scalar)": [
+    -1.0,
+    0.8999999761581421,
+    0.773681640625,
+    [
+     -2.009999990463257,
+     -1.5700000524520874,
+     0.0,
+     -0.0,
+     0.0,
+     0.9100000262260437
+    ]
+   ],
+   "arm": "A_masked",
+   "seed": 6900,
+   "weather": [
+    "rain",
+    1.0
+   ]
+  },
+  {
+   "outcome": "success",
+   "steps": 330,
+   "route_completion": 0.9823146841809703,
+   "mean_speed": 7.651036848376141,
+   "energy_wh": 34.15928957858649,
+   "wall_s": 5.3,
+   "steps_per_s": 62.5,
+   "V": null,
+   "obs_stats_step5(min,max,frac_unknown,scalar)": [
+    -1.0,
+    0.8999999761581421,
+    0.29638671875,
+    [
+     -1.9600000381469727,
+     -1.559999942779541,
+     0.0,
+     -0.0,
+     0.0,
+     0.2800000011920929
+    ]
+   ],
+   "arm": "A",
+   "seed": 6901,
+   "weather": [
+    "clear",
+    0.0
+   ]
+  },
+  {
+   "outcome": "success",
+   "steps": 333,
+   "route_completion": 0.9815518005680017,
+   "mean_speed": 7.5794336291365205,
+   "energy_wh": 41.59416930148078,
+   "wall_s": 5.3,
+   "steps_per_s": 62.6,
+   "V": null,
+   "obs_stats_step5(min,max,frac_unknown,scalar)": [
+    -1.0,
+    0.8999999761581421,
+    0.29638671875,
+    [
+     -1.9600000381469727,
+     -1.559999942779541,
+     0.0,
+     -0.0,
+     0.0,
+     0.2800000011920929
+    ]
+   ],
+   "arm": "A_masked",
+   "seed": 6901,
+   "weather": [
+    "clear",
+    0.0
+   ]
+  },
+  {
+   "outcome": "success",
+   "steps": 336,
+   "route_completion": 0.9836195789254322,
+   "mean_speed": 7.526036192972642,
+   "energy_wh": 42.46840764094251,
+   "wall_s": 5.3,
+   "steps_per_s": 63.0,
+   "V": 2.1195606870381916,
+   "obs_stats_step5(min,max,frac_unknown,scalar)": [
+    -1.0,
+    0.8999999761581421,
+    0.29638671875,
+    [
+     -1.9600000381469727,
+     -1.559999942779541,
+     0.0,
+     -0.0,
+     0.0,
+     0.2800000011920929
+    ]
+   ],
+   "arm": "A",
+   "seed": 6901,
+   "weather": [
+    "fog",
+    1.0
+   ]
+  },
+  {
+   "outcome": "off_road",
+   "steps": 86,
+   "route_completion": 0.23965377763346035,
+   "mean_speed": 6.760038246388874,
+   "energy_wh": 14.56375925879675,
+   "wall_s": 1.3,
+   "steps_per_s": 64.7,
+   "V": 2.1195606870381916,
+   "obs_stats_step5(min,max,frac_unknown,scalar)": [
+    -1.0,
+    0.8999999761581421,
+    0.956787109375,
+    [
+     -1.9600000381469727,
+     -1.559999942779541,
+     0.0,
+     -0.0,
+     0.0,
+     0.2800000011920929
+    ]
+   ],
+   "arm": "A_masked",
+   "seed": 6901,
+   "weather": [
+    "fog",
+    1.0
+   ]
+  },
+  {
+   "outcome": "success",
+   "steps": 335,
+   "route_completion": 0.9816344100341038,
+   "mean_speed": 7.538488848037326,
+   "energy_wh": 44.019732307581414,
+   "wall_s": 5.2,
+   "steps_per_s": 64.1,
+   "V": 7.294736842105263,
+   "obs_stats_step5(min,max,frac_unknown,scalar)": [
+    -1.0,
+    0.8999999761581421,
+    0.29638671875,
+    [
+     -1.9600000381469727,
+     -1.559999942779541,
+     0.0,
+     -0.0,
+     0.0,
+     0.2800000011920929
+    ]
+   ],
+   "arm": "A",
+   "seed": 6901,
+   "weather": [
+    "rain",
+    1.0
+   ]
+  },
+  {
+   "outcome": "success",
+   "steps": 358,
+   "route_completion": 0.9811185511054423,
+   "mean_speed": 7.085844858740881,
+   "energy_wh": 41.506514603528665,
+   "wall_s": 5.9,
+   "steps_per_s": 60.9,
+   "V": 7.294736842105263,
+   "obs_stats_step5(min,max,frac_unknown,scalar)": [
+    -1.0,
+    0.8999999761581421,
+    0.773681640625,
+    [
+     -1.9600000381469727,
+     -1.559999942779541,
+     0.0,
+     -0.0,
+     0.0,
+     0.2800000011920929
+    ]
+   ],
+   "arm": "A_masked",
+   "seed": 6901,
+   "weather": [
+    "rain",
+    1.0
+   ]
+  },
+  {
+   "outcome": "success",
+   "steps": 467,
+   "route_completion": 0.9876920157019087,
+   "mean_speed": 7.937875116741919,
+   "energy_wh": 34.09534991056706,
+   "wall_s": 12.8,
+   "steps_per_s": 36.4,
+   "V": null,
+   "obs_stats_step5(min,max,frac_unknown,scalar)": [
+    -1.0,
+    0.8999999761581421,
+    0.29736328125,
+    [
+     -1.9700000286102295,
+     -1.5800000429153442,
+     0.0,
+     -0.0,
+     0.0,
+     0.46000000834465027
+    ]
+   ],
+   "arm": "A",
+   "seed": 6902,
+   "weather": [
+    "clear",
+    0.0
+   ]
+  },
+  {
+   "outcome": "success",
+   "steps": 468,
+   "route_completion": 0.9879363266692757,
+   "mean_speed": 7.9196365698009865,
+   "energy_wh": 36.96147169463804,
+   "wall_s": 12.5,
+   "steps_per_s": 37.6,
+   "V": null,
+   "obs_stats_step5(min,max,frac_unknown,scalar)": [
+    -1.0,
+    0.8999999761581421,
+    0.29736328125,
+    [
+     -1.9700000286102295,
+     -1.5800000429153442,
+     0.0,
+     -0.0,
+     0.0,
+     0.46000000834465027
+    ]
+   ],
+   "arm": "A_masked",
+   "seed": 6902,
+   "weather": [
+    "clear",
+    0.0
+   ]
+  },
+  {
+   "outcome": "success",
+   "steps": 469,
+   "route_completion": 0.988383317663485,
+   "mean_speed": 7.912200012600545,
+   "energy_wh": 37.25486102496722,
+   "wall_s": 12.3,
+   "steps_per_s": 38.1,
+   "V": 2.1195606870381916,
+   "obs_stats_step5(min,max,frac_unknown,scalar)": [
+    -1.0,
+    0.8999999761581421,
+    0.29736328125,
+    [
+     -1.9700000286102295,
+     -1.5800000429153442,
+     0.0,
+     -0.0,
+     0.0,
+     0.46000000834465027
+    ]
+   ],
+   "arm": "A",
+   "seed": 6902,
+   "weather": [
+    "fog",
+    1.0
+   ]
+  },
+  {
+   "outcome": "off_road",
+   "steps": 72,
+   "route_completion": 0.13661198030673716,
+   "mean_speed": 6.60980756322007,
+   "energy_wh": 13.303808131715881,
+   "wall_s": 1.5,
+   "steps_per_s": 47.9,
+   "V": 2.1195606870381916,
+   "obs_stats_step5(min,max,frac_unknown,scalar)": [
+    -1.0,
+    0.8999999761581421,
+    0.956787109375,
+    [
+     -1.9700000286102295,
+     -1.5800000429153442,
+     0.0,
+     -0.0,
+     0.0,
+     0.46000000834465027
+    ]
+   ],
+   "arm": "A_masked",
+   "seed": 6902,
+   "weather": [
+    "fog",
+    1.0
+   ]
+  },
+  {
+   "outcome": "success",
+   "steps": 469,
+   "route_completion": 0.9877140546591218,
+   "mean_speed": 7.90854053080984,
+   "energy_wh": 35.66542725035445,
+   "wall_s": 12.7,
+   "steps_per_s": 37.0,
+   "V": 7.294736842105263,
+   "obs_stats_step5(min,max,frac_unknown,scalar)": [
+    -1.0,
+    0.8999999761581421,
+    0.29736328125,
+    [
+     -1.9700000286102295,
+     -1.5800000429153442,
+     0.0,
+     -0.0,
+     0.0,
+     0.46000000834465027
+    ]
+   ],
+   "arm": "A",
+   "seed": 6902,
+   "weather": [
+    "rain",
+    1.0
+   ]
+  },
+  {
+   "outcome": "success",
+   "steps": 478,
+   "route_completion": 0.9881792495916569,
+   "mean_speed": 7.780394792287196,
+   "energy_wh": 43.38379913302096,
+   "wall_s": 13.1,
+   "steps_per_s": 36.5,
+   "V": 7.294736842105263,
+   "obs_stats_step5(min,max,frac_unknown,scalar)": [
+    -1.0,
+    0.8999999761581421,
+    0.774658203125,
+    [
+     -1.9700000286102295,
+     -1.5800000429153442,
+     0.0,
+     -0.0,
+     0.0,
+     0.46000000834465027
+    ]
+   ],
+   "arm": "A_masked",
+   "seed": 6902,
+   "weather": [
+    "rain",
+    1.0
+   ]
+  }
+ ],
+ "clear_masked_bit_identical": true,
+ "scene": {
+  "seed": 6900,
+  "step": 60,
+  "occupied_cells": 0
+ },
+ "visible_obstacle_cells": {
+  "fog_0.0": 0,
+  "fog_0.25": 0,
+  "fog_0.5": 0,
+  "fog_0.75": 0,
+  "fog_1.0": 0,
+  "rain_0.0": 0,
+  "rain_0.25": 0,
+  "rain_0.5": 0,
+  "rain_0.75": 0,
+  "rain_1.0": 0
+ }
+}

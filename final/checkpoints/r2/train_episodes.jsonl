@@ -1,0 +1,10 @@
+{"timesteps": 5120, "episodes": 37, "outcomes_by_weather": {"clear/off_road": 7, "fog/off_road": 16, "rain/off_road": 14}}
+{"timesteps": 10240, "episodes": 27, "outcomes_by_weather": {"clear/off_road": 6, "clear/success": 1, "fog/off_road": 12, "rain/crash": 3, "rain/off_road": 5}}
+{"timesteps": 15360, "episodes": 43, "outcomes_by_weather": {"clear/crash": 1, "clear/off_road": 7, "fog/off_road": 17, "rain/crash": 1, "rain/off_road": 15, "rain/success": 1, "rain/timeout": 1}}
+{"timesteps": 20480, "episodes": 32, "outcomes_by_weather": {"clear/off_road": 7, "clear/success": 2, "fog/crash": 1, "fog/off_road": 10, "rain/crash": 1, "rain/off_road": 10, "rain/timeout": 1}}
+{"timesteps": 25600, "episodes": 35, "outcomes_by_weather": {"clear/off_road": 9, "clear/success": 2, "fog/off_road": 13, "fog/success": 1, "rain/crash": 1, "rain/off_road": 9}}
+{"timesteps": 30720, "episodes": 30, "outcomes_by_weather": {"clear/off_road": 6, "clear/success": 1, "fog/off_road": 7, "rain/off_road": 15, "rain/success": 1}}
+{"timesteps": 35840, "episodes": 37, "outcomes_by_weather": {"clear/off_road": 5, "clear/success": 1, "clear/timeout": 1, "fog/off_road": 15, "rain/off_road": 14, "rain/success": 1}}
+{"timesteps": 40960, "episodes": 37, "outcomes_by_weather": {"clear/off_road": 9, "clear/success": 1, "fog/off_road": 14, "fog/success": 1, "rain/off_road": 10, "rain/success": 2}}
+{"timesteps": 46080, "episodes": 38, "outcomes_by_weather": {"clear/off_road": 8, "fog/crash": 2, "fog/off_road": 9, "fog/success": 1, "rain/off_road": 18}}
+{"timesteps": 51200, "episodes": 36, "outcomes_by_weather": {"clear/off_road": 9, "clear/success": 1, "fog/off_road": 10, "fog/success": 1, "rain/crash": 1, "rain/off_road": 14}}

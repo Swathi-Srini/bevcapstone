@@ -1,0 +1,118 @@
+{
+ "created": "2026-11-23",
+ "target": 1400,
+ "seeds": [
+  5200,
+  5201,
+  5202,
+  5203,
+  5204,
+  5205,
+  5206,
+  5207,
+  5208,
+  5209,
+  6040,
+  6041,
+  6042,
+  6043,
+  6044,
+  6045,
+  6046,
+  6047,
+  6048,
+  6049,
+  6050,
+  6051,
+  6052,
+  6053,
+  6054,
+  6055,
+  6056,
+  6057,
+  6058,
+  6059,
+  6060,
+  6061,
+  6062,
+  6063,
+  6064,
+  6065,
+  6066,
+  6067,
+  6068,
+  6069,
+  6070,
+  6071,
+  6072,
+  6073,
+  6074,
+  6075,
+  6076,
+  6077,
+  6078,
+  6079
+ ],
+ "conditions": [
+  [
+   "clear",
+   0.0
+  ],
+  [
+   "fog",
+   0.3
+  ],
+  [
+   "fog",
+   0.6
+  ],
+  [
+   "fog",
+   1.0
+  ],
+  [
+   "rain",
+   0.3
+  ],
+  [
+   "rain",
+   0.6
+  ],
+  [
+   "rain",
+   1.0
+  ]
+ ],
+ "density": 0.05,
+ "horizon": 1600,
+ "models": {
+  "A": {
+   "script": "final/RL_Model_A/code/run_eval_RL_model_A.py",
+   "ckpt": "bev_policy/checkpoints/ppo_bev_adaptive_safety_v1.zip",
+   "sha256": "d45ad3184dc24a0d9d9a0dee24742488fcea5bd6e8e06e05503b24daf2f5156f"
+  },
+  "B": {
+   "script": "final/new_weather_existing_models/run_eval.py",
+   "ckpt": "bev_rl/adaptive/results/camera_dagger_severity/e2e_sevB/best.pt",
+   "sha256": "5ccc3def852e8f0379d9bf5b5d0d6ad0a3c9f65a5072af0bafcaf33b092fca8b"
+  },
+  "BC_clear": {
+   "script": "final/RL_Model_A/code/run_eval_RL_model_A.py",
+   "ckpt": "bev_policy/checkpoints/bc_clear_5eps_without_traffic.pt",
+   "sha256": "d66e8d393a1b40c29aaeec4558fcc8c47b97ef5c5dc022e24ffd1c204d64cc02"
+  },
+  "BC_sparse": {
+   "script": "final/RL_Model_A/code/run_eval_RL_model_A.py",
+   "ckpt": "bev_policy/checkpoints/bc_sparse_traffic_5eps.pt",
+   "sha256": "175fd1fa5b3eaf647558677921174fc637fa93cefed2dddc254b51ee695e204c"
+  }
+ },
+ "model_B_estimator": {
+  "path": "bev_rl/adaptive/results/severity_estimator/estimator.json",
+  "sha256": "de8a5aa33b38bc7155246b5193d9c1c09b34ce65f7ef74cfef046c48d00a94bf"
+ },
+ "python": "3.11.5",
+ "task_order": "seed-major (seed, condition, model) so any cut-off leaves a paired set",
+ "per_episode_isolation": "one subprocess of the unchanged original script per episode",
+ "scripts_unchanged": true
+}
