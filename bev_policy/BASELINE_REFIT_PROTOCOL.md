@@ -73,3 +73,16 @@ foreach ($model in "bc_sparse","bc_clear") {
 ```
 A condition that stops part-way must be run again from its first seed (results are written only at the end).
 After the first condition, check in its CSV that `mean_front_stereo_valid_fraction` is above 0 for seeds 32001 onward.
+
+## Addendum 2026-12-02 (before any test episode): schedule and stopping rule
+* BC sparse is run on the main laptop (the second laptop was dropped). The caution-0 ablation finishes first.
+* Test order: seeds in chunks of 10 (32000, 32010, 32020, 32030, 32040), each chunk run for clear, fog 1.0 and rain 1.0. Two worker processes: A takes chunks 32000, 32020, 32040; B takes 32010, 32030.
+* Stopping rule: stop at the deadline. Report the seed chunks finished in ALL three conditions, whatever the results, and compare the proposed system on exactly those seeds. Fog 0.3/0.6 and rain 0.3/0.6 are not run unless time remains.
+* The camera check and the first training are run once, with the commands above.
+
+## Addendum 2026-12-02 (after demonstrations, before any test episode): rejected demonstration seeds
+`check_cameras` passed (front depth valid 0.51 and 0.50; side and rear views differ from the front). With the fixed cameras and the minimum of 20 frames containing a detected vehicle, seeds 403 (0 frames), 406 (1) and 409 (0) were rejected; 402 (44 frames) and 408 (400) were saved. Training needs at least three episodes.
+Decision (owner, 2026-12-02): keep the same five seeds and collect 403, 406 and 409 again with the vehicle-frame minimum set to 0 (arrival still required). 402 and 408 keep the minimum of 20. These three demonstrations may contain few or no vehicles. State this in the paper.
+
+## Addendum 2026-12-02 (before any fog/rain test episode): all seven conditions
+Decision (owner): also run fog 0.3, fog 0.6, rain 0.3 and rain 0.6 on seeds 32000-32049, in 10-seed chunks ordered by seed chunk first, then fog 0.3, fog 0.6, rain 0.3, rain 0.6. A worker starts these only after its own clear / fog 1.0 / rain 1.0 chunks are finished. The earlier stopping rule applies: at the deadline, report only seed chunks finished in every condition run, and compare the proposed system on exactly those seeds.
