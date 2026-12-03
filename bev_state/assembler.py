@@ -115,7 +115,10 @@ class BEVStateAssembler:
     def __init__(self, config: BEVStateConfig | None = None):
         self.config = config or BEVStateConfig()
         self.matcher = build_stereo_matcher()
-        self._mounted_env_ids: set[int] = set()
+        # MetaDrive retains the environment object while replacing the ego
+        # vehicle (and its camera target) on reset. Track the current origin
+        # so a new vehicle gets a freshly attached camera rig.
+        self._mounted_agent_origins: dict[int, int | None] = {}
 
     def assemble(
         self,
@@ -168,13 +171,17 @@ class BEVStateAssembler:
             front_depth=front_depth,
         )
 
-    def mount_if_needed(self, env: Any) -> None:
-        """Attach the five-camera rig once per environment object."""
+    def mount_if_needed(self, env: Any, *, force: bool = False) -> None:
+        """Attach the five-camera rig whenever MetaDrive creates a new ego."""
 
         env_id = id(env)
-        if env_id not in self._mounted_env_ids:
+        agent = getattr(env, "agent", None)
+        origin = getattr(agent, "origin", None)
+        origin_id = id(origin) if origin is not None else None
+        if (force or env_id not in self._mounted_agent_origins
+                or self._mounted_agent_origins[env_id] != origin_id):
             mount_camera_rig(env)
-            self._mounted_env_ids.add(env_id)
+            self._mounted_agent_origins[env_id] = origin_id
 
     def objects_from_detections(
         self,

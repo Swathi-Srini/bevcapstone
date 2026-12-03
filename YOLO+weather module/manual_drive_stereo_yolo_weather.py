@@ -139,8 +139,8 @@ def front_stereo_depth(
             minDisparity=matcher.getMinDisparity(), numDisparities=num_disparities,
             blockSize=matcher.getBlockSize(), P1=matcher.getP1(), P2=matcher.getP2(),
             disp12MaxDiff=matcher.getDisp12MaxDiff(), uniquenessRatio=matcher.getUniquenessRatio(),
-            speckleWindowSize=max(2, int(round(matcher.getSpeckleWindowSize() * scale * scale))),
-            speckleRange=matcher.getSpeckleRange(), preFilterCap=matcher.getPreFilterCap(),
+            speckleWindowSize=matcher.getSpeckleWindowSize(),
+            speckleRange=2, preFilterCap=matcher.getPreFilterCap(),
             mode=matcher.getMode(),
         )
     else:
@@ -150,8 +150,7 @@ def front_stereo_depth(
     # Speckle removal is post-processing, not a change to the Table-5 SGBM
     # parameters. It removes isolated invalid matches from uniform road/sky.
     speckle_window = max(2, int(round(50 * scale * scale)))
-    speckle_range = matcher.getSpeckleRange() if hasattr(matcher, "getSpeckleRange") else 2
-    cv2.filterSpeckles(disparity_raw, 0, speckle_window, speckle_range)
+    cv2.filterSpeckles(disparity_raw, 0, speckle_window, 2)
     disparity = disparity_raw.astype(np.float32) / 16.0
     depth = np.zeros_like(disparity, dtype=np.float32)
     valid = disparity > 0.0
