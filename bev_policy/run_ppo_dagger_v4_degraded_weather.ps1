@@ -37,7 +37,9 @@ try {
         --traffic-density 0.05 --conditions $Conditions `
         --caution-mode on --yolo-model $Yolo `
         --inference-size 640 --confidence-threshold 0.4 --stereo-scale 1.0 `
-        --output-dir $Output 2>&1 | Tee-Object -FilePath $Log -Append
+        --output-dir $Output 2>&1 |
+        ForEach-Object { $_.ToString() } |
+        Tee-Object -FilePath $Log -Append
     $PythonExitCode = $LASTEXITCODE
 }
 finally {
