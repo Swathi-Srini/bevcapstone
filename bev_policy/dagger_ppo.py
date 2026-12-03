@@ -388,6 +388,7 @@ def _episode(env: DaggerPPOEnv, policy, model_name: str, seed: int,
         caution_values.append(float(env.caution_value))
         if hasattr(estimator, "kind_hat"):
             kind_trace.append(int(estimator.kind_hat))
+        if hasattr(estimator, "levels"):
             fog_level_trace.append(float(estimator.levels[1]))
             rain_level_trace.append(float(estimator.levels[2]))
         speed = read_telemetry(env.simulator).speed_mps
