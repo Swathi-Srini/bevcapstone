@@ -3,8 +3,8 @@
 This path preserves Model B's observation contract: corrected camera BEV with
 HD-map overlay, normalized/masked six-value ego state, and the camera-estimated
 caution scalar. It uses the same live camera weather/YOLO/stereo path for both
-training and evaluation. Training scenarios are kept disjoint from the locked
-50-seed evaluation set.
+training and evaluation. Training scenario IDs are disjoint from 32000-32049;
+that evaluation seed set was previously inspected and is not a blind holdout.
 
 Train:
     python -m bev_policy.dagger_ppo train --timesteps 20000
@@ -477,6 +477,7 @@ def evaluate(args) -> int:
         "caution_mode": args.caution_mode, "code_commit": git_commit,
         "conditions": [list(c) for c in conditions],
         "seed_start": args.seed_start, "episodes_per_condition": args.episodes,
+        "seed_set_status": "32000-32049 was previously inspected in earlier PPO evaluations; exploratory, not a blind holdout",
         "traffic_density": args.traffic_density, "max_steps": args.max_steps,
         "yolo_model": args.yolo_model, "inference_size": args.inference_size,
         "confidence_threshold": args.confidence_threshold, "stereo_scale": args.stereo_scale,
