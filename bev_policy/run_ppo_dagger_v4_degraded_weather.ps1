@@ -23,15 +23,26 @@ if ($ActualEstimatorSha256 -ne $ExpectedEstimatorSha256) {
 New-Item -ItemType Directory -Force -Path $Output | Out-Null
 $Conditions = 'fog:0.3;fog:0.6;fog:1.0;rain:0.3;rain:0.6;rain:1.0'
 
-& $Python -u -m bev_policy.dagger_ppo evaluate `
-    --checkpoint $Checkpoint `
-    --dagger-checkpoint $Dagger `
-    --sensor-weights $Estimator --estimator-type v4_threshold `
-    --episodes 50 --seed-start 32000 --max-steps 1600 `
-    --traffic-density 0.05 --conditions $Conditions `
-    --caution-mode on --yolo-model $Yolo `
-    --inference-size 640 --confidence-threshold 0.4 --stereo-scale 1.0 `
-    --output-dir $Output 2>&1 | Tee-Object -FilePath $Log -Append
+$PreviousErrorActionPreference = $ErrorActionPreference
+try {
+    # PowerShell can classify native stderr (MetaDrive's [INFO] lines) as
+    # NativeCommandError. Keep those lines visible and logged, then check the
+    # Python process's real exit code below.
+    $ErrorActionPreference = 'Continue'
+    & $Python -u -m bev_policy.dagger_ppo evaluate `
+        --checkpoint $Checkpoint `
+        --dagger-checkpoint $Dagger `
+        --sensor-weights $Estimator --estimator-type v4_threshold `
+        --episodes 50 --seed-start 32000 --max-steps 1600 `
+        --traffic-density 0.05 --conditions $Conditions `
+        --caution-mode on --yolo-model $Yolo `
+        --inference-size 640 --confidence-threshold 0.4 --stereo-scale 1.0 `
+        --output-dir $Output 2>&1 | Tee-Object -FilePath $Log -Append
+    $PythonExitCode = $LASTEXITCODE
+}
+finally {
+    $ErrorActionPreference = $PreviousErrorActionPreference
+}
 
-if ($LASTEXITCODE -ne 0) { throw "Evaluation failed. Inspect $Log" }
+if ($PythonExitCode -ne 0) { throw "Evaluation failed with Python exit code $PythonExitCode. Inspect $Log" }
 Write-Output "Evaluation finished. Per-episode CSV, JSON, summary, manifest, and terminal log: $Output"
