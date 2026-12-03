@@ -37,6 +37,7 @@ from torch.nn import functional as F
 from bev_policy.model import BEVScalarPolicy
 from bev_policy.ppo import BEVDrivingEnv, BCAnchoredPPO
 from bev_rl.adaptive.visibility_sensor import VisibilitySensor
+from bev_rl.adaptive.severity_estimator import SeverityEstimator, predict_frames
 from bev_rl.energy import trace_energy
 from bev_rl.telemetry import read_telemetry
 from bev_state.camera_grid_builder import CameraGridBuilder
@@ -66,10 +67,16 @@ class DaggerPPOEnv(BEVDrivingEnv):
                  weather_level=0.0, weather_conditions=None, max_steps=600, traffic_density=0.05,
                  sensor_path=DEFAULT_SENSOR, start_seed=10, num_scenarios=50000,
                  stereo_scale=0.5, training_seed_range: tuple[int, int] | None = None,
-                 seed=0, caution_input_enabled=True):
+                 seed=0, caution_input_enabled=True, estimator_type="visibility_sensor"):
         self.training_seed_range = training_seed_range
         self.training_rng = np.random.default_rng(seed)
-        self.caution_sensor = VisibilitySensor(sensor_path)
+        if estimator_type == "v4_threshold":
+            self.caution_sensor = V4ThresholdEstimator(sensor_path)
+        elif estimator_type == "visibility_sensor":
+            self.caution_sensor = VisibilitySensor(sensor_path)
+        else:
+            raise ValueError(f"Unknown caution estimator: {estimator_type}")
+        self.estimator_type = estimator_type
         self.caution_value = 0.0
         self.caution_input_enabled = bool(caution_input_enabled)
         self.stereo_scale = float(stereo_scale)
@@ -135,6 +142,28 @@ class DaggerPPOEnv(BEVDrivingEnv):
             stereo_scale=self.stereo_scale,
             return_depth=True,
         )
+
+
+class V4ThresholdEstimator(SeverityEstimator):
+    """V4 image estimator using the preregistered P(fog/rain) > 0.5 rule."""
+    TAU = 0.5
+
+    def reset(self):
+        super().reset()
+        self.levels = np.zeros(3, dtype=np.float32)
+
+    def update(self, frame):
+        from bev_rl.adaptive.visibility_sensor import features
+        probabilities, levels = predict_frames(self.M, features(frame)[None])
+        self.p = (probabilities[0] if self.p is None else
+                  (1.0 - self.ap) * self.p + self.ap * probabilities[0])
+        self.kind_hat = (1 if self.p[1] > self.TAU else
+                         2 if self.p[2] > self.TAU else 0)
+        self.levels = levels[0].astype(np.float32, copy=True)
+        self.c_frame = float(self.levels[self.kind_hat]) if self.kind_hat else 0.0
+        self.c = (self.c_frame if self.c is None else
+                  (1.0 - self.ac) * self.c + self.ac * self.c_frame)
+        return float(self.c)
 
 
 class DaggerFusionFeatures(BaseFeaturesExtractor):
@@ -340,6 +369,10 @@ def _episode(env: DaggerPPOEnv, policy, model_name: str, seed: int,
     speeds = [read_telemetry(env.simulator).speed_mps]
     depth_fracs = []
     caution_values = [float(env.caution_value)]
+    estimator = env.caution_sensor
+    kind_trace = [int(estimator.kind_hat)] if hasattr(estimator, "kind_hat") else []
+    fog_level_trace = [float(estimator.levels[1])] if hasattr(estimator, "levels") else []
+    rain_level_trace = [float(estimator.levels[2])] if hasattr(estimator, "levels") else []
     boxes = {name: 0 for name in ("front_left_camera", "left_camera", "right_camera", "rear_camera")}
     hard_brake_steps = 0
     hard_brake_events = 0
@@ -358,6 +391,10 @@ def _episode(env: DaggerPPOEnv, policy, model_name: str, seed: int,
             action, _ = policy.predict(obs, deterministic=True)
         obs, _, terminated, truncated, last_info = env.step(np.asarray(action, np.float32))
         caution_values.append(float(env.caution_value))
+        if hasattr(estimator, "kind_hat"):
+            kind_trace.append(int(estimator.kind_hat))
+            fog_level_trace.append(float(estimator.levels[1]))
+            rain_level_trace.append(float(estimator.levels[2]))
         speed = read_telemetry(env.simulator).speed_mps
         acceleration = (speed - speeds[-1]) / env.energy_dt_s
         hard = acceleration < -2.0
@@ -376,6 +413,11 @@ def _episode(env: DaggerPPOEnv, policy, model_name: str, seed: int,
                "crash" if any(last_info.get(k) for k in ("crash_vehicle", "crash_object", "crash_building", "crash_human")) else
                "off_road" if last_info.get("out_of_road") else "timeout")
     energy = trace_energy(speeds, env.energy_dt_s, env.energy_params)
+    class_names = ("clear", "fog", "rain")
+    class_fractions = ({name: float(np.mean(np.asarray(kind_trace) == idx))
+                        for idx, name in enumerate(class_names)} if kind_trace else {})
+    class_counts = np.bincount(kind_trace, minlength=3) if kind_trace else np.zeros(3, dtype=int)
+    class_mode = class_names[int(np.argmax(class_counts))] if kind_trace else None
     return {
         "model": model_name, "seed": seed, "weather": weather, "weather_level": level,
         "outcome": outcome, "collision": outcome == "crash", "off_road": outcome == "off_road",
@@ -389,6 +431,14 @@ def _episode(env: DaggerPPOEnv, policy, model_name: str, seed: int,
         "min_front_stereo_valid_fraction": min(depth_fracs) if depth_fracs else None,
         "mean_front_stereo_valid_fraction": float(np.mean(depth_fracs)) if depth_fracs else None,
         "mean_caution": float(np.mean(caution_values)),
+        "est_class_mode": class_mode,
+        "est_frac_clear": class_fractions.get("clear"),
+        "est_frac_fog": class_fractions.get("fog"),
+        "est_frac_rain": class_fractions.get("rain"),
+        "est_mean_c": float(np.mean(caution_values)),
+        "est_max_c": float(np.max(caution_values)),
+        "est_mean_fog_sev": float(np.mean(fog_level_trace)) if fog_level_trace else None,
+        "est_mean_rain_sev": float(np.mean(rain_level_trace)) if rain_level_trace else None,
         "yolo_front_left_boxes": boxes.get("front_left_camera", 0),
         "yolo_left_boxes": boxes.get("left_camera", 0),
         "yolo_right_boxes": boxes.get("right_camera", 0),
@@ -414,10 +464,14 @@ def _episode_raw_row(metrics, seed, weather, level, model_name, start_utc, end_u
         "wh_per_km": metrics["estimated_wh_per_km"],
         # This evaluator has no matching truth-object lead-gap hook; leave unavailable values blank.
         "min_gap_m": None, "mean_c_hat": metrics["mean_caution"],
-        # The trained VisibilitySensor is a scalar regressor, not the v4 kind/severity classifier.
-        "est_class_mode": None, "est_frac_clear": None, "est_frac_fog": None,
-        "est_frac_rain": None, "est_mean_c": None, "est_max_c": None,
-        "est_mean_fog_sev": None, "est_mean_rain_sev": None,
+        "est_class_mode": metrics.get("est_class_mode"),
+        "est_frac_clear": metrics.get("est_frac_clear"),
+        "est_frac_fog": metrics.get("est_frac_fog"),
+        "est_frac_rain": metrics.get("est_frac_rain"),
+        "est_mean_c": metrics.get("est_mean_c"),
+        "est_max_c": metrics.get("est_max_c"),
+        "est_mean_fog_sev": metrics.get("est_mean_fog_sev"),
+        "est_mean_rain_sev": metrics.get("est_mean_rain_sev"),
         "start_utc": start_utc, "end_utc": end_utc,
         "runtime_s": metrics["wall_time_s"], "attempt": 1, "key": key,
     }
@@ -434,7 +488,7 @@ def evaluate(args) -> int:
         (part.split(":")[0], float(part.split(":")[1])) for part in args.conditions.split(";")
     )
     seeds = range(args.seed_start, args.seed_start + args.episodes)
-    model_name = "PPO_DAggerInit_caution_on" if args.caution_mode == "on" else "PPO_DAggerInit_caution_off"
+    model_name = f"PPO_DAggerInit_{args.estimator_type}_caution_{args.caution_mode}"
     args.output_dir.mkdir(parents=True, exist_ok=True)
     episode_dir = args.output_dir / "episodes"
     episode_dir.mkdir(exist_ok=True)
@@ -473,6 +527,7 @@ def evaluate(args) -> int:
         "dagger_checkpoint_sha256": _sha256(args.dagger_checkpoint),
         "caution_estimator": str(args.sensor_weights),
         "caution_estimator_sha256": _sha256(args.sensor_weights),
+        "caution_estimator_type": args.estimator_type,
         "caution_dead_zone": sensor_meta.get("dead_zone"),
         "caution_mode": args.caution_mode, "code_commit": git_commit,
         "conditions": [list(c) for c in conditions],
@@ -495,6 +550,7 @@ def evaluate(args) -> int:
                 sensor_path=args.sensor_weights, start_seed=args.seed_start,
                 num_scenarios=args.episodes, stereo_scale=args.stereo_scale,
                 caution_input_enabled=(args.caution_mode == "on"),
+                estimator_type=args.estimator_type,
             )
             try:
                 for seed in seeds:
@@ -581,6 +637,9 @@ def _parser():
     ev = sub.add_parser("evaluate")
     ev.add_argument("--dagger-checkpoint", type=Path, default=DEFAULT_DAGGER)
     ev.add_argument("--sensor-weights", type=Path, default=DEFAULT_SENSOR)
+    ev.add_argument("--estimator-type", choices=("visibility_sensor", "v4_threshold"),
+                    default="visibility_sensor",
+                    help="visibility_sensor (checkpoint training-time) or v4 classifier with P(fog/rain)>0.5")
     ev.add_argument("--checkpoint", type=Path, required=True)
     ev.add_argument("--output-dir", type=Path, default=Path("bev_policy/outputs/ppo_from_modelB_dagger_50seed"))
     ev.add_argument("--seed-start", type=int, default=32000)
