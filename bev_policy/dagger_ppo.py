@@ -47,6 +47,8 @@ from manual_drive_stereo_yolo_weather import CAMERA_RIGS, frame_from_sensor
 PROJECT = Path(__file__).resolve().parents[1]
 DEFAULT_DAGGER = PROJECT / "bev_rl/adaptive/results/camera_dagger_severity/e2e_sevB/best.pt"
 DEFAULT_SENSOR = PROJECT / "bev_rl/adaptive/results/visibility_sensor/weights.json"
+DEFAULT_V4_SENSOR = PROJECT / "final/estimator_refit_new_weather_2026-11-27/estimator_new_weather_v4.json"
+V4_SENSOR_SHA256 = "4d61d82dc0344f615b8f7c9eb3e47e389382571193465df6caf7f363b83b2435"
 KEEP_SCALARS = np.array([1, 1, 0, 0, 0, 1], dtype=np.float32)
 PAPER_WEATHER = (("clear", 0.0), ("fog", 0.3), ("fog", 0.6), ("fog", 1.0),
                  ("rain", 0.3), ("rain", 0.6), ("rain", 1.0))
@@ -57,6 +59,7 @@ EPISODES_RAW_COLUMNS = (
     "wh_per_km", "min_gap_m", "mean_c_hat", "est_class_mode", "est_frac_clear",
     "est_frac_fog", "est_frac_rain", "est_mean_c", "est_max_c", "est_mean_fog_sev",
     "est_mean_rain_sev", "start_utc", "end_utc", "runtime_s", "attempt", "key",
+    "estimator_path", "estimator_sha256",
 )
 
 
@@ -71,7 +74,7 @@ class DaggerPPOEnv(BEVDrivingEnv):
         self.training_seed_range = training_seed_range
         self.training_rng = np.random.default_rng(seed)
         if estimator_type == "v4_threshold":
-            self.caution_sensor = V4ThresholdEstimator(sensor_path)
+            self.caution_sensor = ThresholdEstimator(sensor_path)
         elif estimator_type == "visibility_sensor":
             self.caution_sensor = VisibilitySensor(sensor_path)
         else:
@@ -144,25 +147,17 @@ class DaggerPPOEnv(BEVDrivingEnv):
         )
 
 
-class V4ThresholdEstimator(SeverityEstimator):
-    """V4 image estimator using the preregistered P(fog/rain) > 0.5 rule."""
+class ThresholdEstimator(SeverityEstimator):
+    # Copied unchanged from final/estimator_refit_new_weather_2026-11-27/run_eval_modelB_refit4_estimator.py.
     TAU = 0.5
-
-    def reset(self):
-        super().reset()
-        self.levels = np.zeros(3, dtype=np.float32)
-
     def update(self, frame):
         from bev_rl.adaptive.visibility_sensor import features
-        probabilities, levels = predict_frames(self.M, features(frame)[None])
-        self.p = (probabilities[0] if self.p is None else
-                  (1.0 - self.ap) * self.p + self.ap * probabilities[0])
-        self.kind_hat = (1 if self.p[1] > self.TAU else
-                         2 if self.p[2] > self.TAU else 0)
-        self.levels = levels[0].astype(np.float32, copy=True)
-        self.c_frame = float(self.levels[self.kind_hat]) if self.kind_hat else 0.0
-        self.c = (self.c_frame if self.c is None else
-                  (1.0 - self.ac) * self.c + self.ac * self.c_frame)
+        from bev_rl.adaptive.severity_estimator import predict_frames
+        P, L = predict_frames(self.M, features(frame)[None])
+        self.p = P[0] if self.p is None else (1 - self.ap) * self.p + self.ap * P[0]
+        self.kind_hat = 1 if self.p[1] > self.TAU else (2 if self.p[2] > self.TAU else 0)
+        self.c_frame = float(L[0, self.kind_hat]) if self.kind_hat else 0.0
+        self.c = self.c_frame if self.c is None else (1 - self.ac) * self.c + self.ac * self.c_frame
         return float(self.c)
 
 
@@ -478,6 +473,13 @@ def _episode_raw_row(metrics, seed, weather, level, model_name, start_utc, end_u
 
 
 def evaluate(args) -> int:
+    estimator_sha256 = _sha256(args.sensor_weights)
+    if args.estimator_type == "v4_threshold" and estimator_sha256.lower() != V4_SENSOR_SHA256:
+        raise RuntimeError(
+            "Refusing to run v4 PPO evaluation: estimator SHA-256 mismatch. "
+            f"Expected {V4_SENSOR_SHA256}, got {estimator_sha256}."
+        )
+    estimator_path = str(args.sensor_weights.resolve())
     dagger, mean, std, _ = _load_dagger(args.dagger_checkpoint)
     from yolo.yolo_utils import ensure_yolo_model
     torch.set_num_threads(args.torch_threads)
@@ -525,8 +527,9 @@ def evaluate(args) -> int:
         "checkpoint_sha256": _sha256(args.checkpoint),
         "dagger_checkpoint": str(args.dagger_checkpoint),
         "dagger_checkpoint_sha256": _sha256(args.dagger_checkpoint),
-        "caution_estimator": str(args.sensor_weights),
-        "caution_estimator_sha256": _sha256(args.sensor_weights),
+        "caution_estimator": estimator_path,
+        "caution_estimator_sha256": estimator_sha256,
+        "caution_estimator_hash_verified": args.estimator_type == "v4_threshold",
         "caution_estimator_type": args.estimator_type,
         "caution_dead_zone": sensor_meta.get("dead_zone"),
         "caution_mode": args.caution_mode, "code_commit": git_commit,
@@ -537,7 +540,9 @@ def evaluate(args) -> int:
         "yolo_model": args.yolo_model, "inference_size": args.inference_size,
         "confidence_threshold": args.confidence_threshold, "stereo_scale": args.stereo_scale,
         "weather_rng": "same BEVDrivingEnv protocol used in PPO training; default_rng(scenario seed + 20261112)",
-        "episode_csv_schema": "Model B episodes_raw.csv column names; classifier-specific v4 fields blank for scalar VisibilitySensor",
+        "episode_csv_schema": "Model B episodes_raw.csv columns plus estimator_path and estimator_sha256; classifier-specific fields are recorded when available",
+        "v4_caution_reference_means": {"fog:0.3": 0.31, "fog:0.6": 0.60, "fog:1.0": 0.99,
+                                        "rain:0.3": 0.16, "rain:0.6": 0.59, "rain:1.0": 0.99},
         "min_gap_m": "unavailable in this evaluator; left blank",
     }
     (args.output_dir / "evaluation_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
@@ -561,7 +566,10 @@ def evaluate(args) -> int:
                     metrics = _episode(env, ppo, model_name, seed, (weather, level), False)
                     end_utc = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
                     raw = _episode_raw_row(metrics, seed, weather, level, model_name, start_utc, end_utc, key)
-                    record = {**metrics, "key": key, "start_utc": start_utc, "end_utc": end_utc}
+                    raw["estimator_path"] = estimator_path
+                    raw["estimator_sha256"] = estimator_sha256
+                    record = {**metrics, "key": key, "start_utc": start_utc, "end_utc": end_utc,
+                              "estimator_path": estimator_path, "estimator_sha256": estimator_sha256}
                     tmp_json = episode_dir / f"{key}.json.tmp"
                     json_path = episode_dir / f"{key}.json"
                     tmp_json.write_text(json.dumps({"key": key, "metrics": record, "raw": raw}, indent=2), encoding="utf-8")
@@ -571,6 +579,7 @@ def evaluate(args) -> int:
                         f.flush()
                     rows.append(record)
                     completed.add(key)
+                    print(json.dumps({"episode_metrics": record, "episodes_raw": raw}, ensure_ascii=False), flush=True)
                     print(f"Completed and flushed {weather}:{level:g} seed={seed} ({len(completed)} episode rows on disk)", flush=True)
             finally:
                 env.close()
@@ -578,6 +587,8 @@ def evaluate(args) -> int:
         ppo = None
     summary = []
     model_names = (model_name,)
+    v4_caution_reference = {"fog:0.3": 0.31, "fog:0.6": 0.60, "fog:1.0": 0.99,
+                            "rain:0.3": 0.16, "rain:0.6": 0.59, "rain:1.0": 0.99}
     for model_name in model_names:
         for weather, level in conditions:
             cell = [r for r in rows if r["model"] == model_name and r["weather"] == weather and r["weather_level"] == level]
@@ -598,11 +609,21 @@ def evaluate(args) -> int:
                 "successful_mean_estimated_wh_per_km": (float(np.nanmean([r["estimated_wh_per_km"] for r in cell if r["outcome"] == "success"])) if any(r["outcome"] == "success" for r in cell) else None),
                 "mean_front_depth_valid_fraction": float(np.mean([r["mean_front_stereo_valid_fraction"] for r in cell if r["mean_front_stereo_valid_fraction"] is not None])) if cell else None,
                 "mean_caution": float(np.mean([r["mean_caution"] for r in cell])) if cell else None,
+                "v4_reference_mean_caution": (v4_caution_reference.get(f"{weather}:{level:.1f}")
+                                               if args.estimator_type == "v4_threshold" else None),
             })
     summary_path = args.output_dir / "condition_summary.csv"
     with summary_path.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(summary[0]) if summary else ["model"])
         writer.writeheader(); writer.writerows(summary)
+    for row in summary:
+        print("Condition aggregate: " + json.dumps(row), flush=True)
+        if row["v4_reference_mean_caution"] is not None:
+            print("V4 caution reference check: " + json.dumps({
+                "weather": f'{row["weather"]}:{row["intensity"]:.1f}',
+                "reference_mean_caution": row["v4_reference_mean_caution"],
+                "measured_mean_caution": row["mean_caution"],
+            }), flush=True)
     print(f"Saved per-episode results: {csv_path}")
     print(f"Saved condition summary: {summary_path}")
     return 0
