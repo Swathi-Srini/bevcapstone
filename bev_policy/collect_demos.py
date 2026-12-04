@@ -58,6 +58,7 @@ def main() -> int:
         for index in range(args.episodes):
             seed = args.seed + index
             _, info = env.reset(seed=seed)
+            assembler.mount_if_needed(env, force=True)
             rng = np.random.default_rng(seed)
             if args.random_weather:
                 weather = str(rng.choice(("clear", "fog", "rain")))
