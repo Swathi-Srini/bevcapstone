@@ -115,7 +115,6 @@ class BEVStateAssembler:
     def __init__(self, config: BEVStateConfig | None = None):
         self.config = config or BEVStateConfig()
         self.matcher = build_stereo_matcher()
-        self._mounted_env_ids: set[int] = set()
 
     def assemble(
         self,
@@ -169,12 +168,14 @@ class BEVStateAssembler:
         )
 
     def mount_if_needed(self, env: Any) -> None:
-        """Attach the five-camera rig once per environment object."""
+        """Place the five cameras on the vehicle.  Call after EVERY ``env.reset``.
 
-        env_id = id(env)
-        if env_id not in self._mounted_env_ids:
-            mount_camera_rig(env)
-            self._mounted_env_ids.add(env_id)
+        MetaDrive moves every sensor to one default forward-facing pose on reset,
+        so remembering that an environment was mounted once is not enough.
+        Mounting is idempotent and cheap.
+        """
+
+        mount_camera_rig(env)
 
     def objects_from_detections(
         self,
