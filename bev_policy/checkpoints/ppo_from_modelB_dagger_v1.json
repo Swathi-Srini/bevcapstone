@@ -3,6 +3,7 @@
   "dagger_checkpoint": "bev_rl\\adaptive\\results\\camera_dagger_severity\\e2e_sevB\\best.pt",
   "dagger_sha256": "5ccc3def852e8f0379d9bf5b5d0d6ad0a3c9f65a5072af0bafcaf33b092fca8b",
   "caution_sensor_weights": "bev_rl\\adaptive\\results\\visibility_sensor\\weights.json",
+  "sensor_weights_sha256": "0d2eb1debd4eef3942a049c34abba625f6784bab0ce1e70f4cbce2f3b36ba1d9",
   "scalar_mean": [
     6.001161575317383,
     0.40189528465270996,
