@@ -474,25 +474,31 @@ def _episode_raw_row(metrics, seed, weather, level, model_name, start_utc, end_u
 
 
 def _load_ppo_checkpoint(path: Path, device: str):
-    """Load a DAgger PPO checkpoint across SB3 metadata variants.
+    """Reconstruct the known DAgger policy architecture independent of zip metadata.
 
-    Some checkpoints may serialize ``use_sde`` inside ``policy_kwargs`` as
-    well as at the PPO algorithm level. SB3 passes the algorithm value
-    explicitly when constructing the policy, so the duplicate keyword raises
-    ``got multiple values for keyword argument 'use_sde'``. Normalize that
-    legacy metadata at load time without rewriting the checkpoint.
+    Older SB3/checkpoint combinations can restore a default 64-unit
+    MultiInputPolicy (4103 input features) even though this checkpoint's saved
+    weights require DaggerFusionFeatures (176 features) and 128-unit actor and
+    critic heads. Explicitly supply the architecture used by _build_model.
     """
-    from stable_baselines3.common.save_util import load_from_zip_file
-
-    data, _, _ = load_from_zip_file(str(path), device=device)
-    policy_kwargs = dict(data.get("policy_kwargs") or {})
-    legacy_use_sde = policy_kwargs.pop("use_sde", None)
-    custom_objects = {"policy_kwargs": policy_kwargs}
-    if "use_sde" not in data and legacy_use_sde is not None:
-        custom_objects["use_sde"] = bool(legacy_use_sde)
-    return DaggerAnchoredPPO.load(
-        str(path), device=device, custom_objects=custom_objects
+    policy_kwargs = {
+        "features_extractor_class": DaggerFusionFeatures,
+        "net_arch": {"pi": [128], "vf": [128]},
+        "activation_fn": nn.ReLU,
+        "squash_output": True,
+    }
+    model = DaggerAnchoredPPO.load(
+        str(path), device=device,
+        custom_objects={"policy_kwargs": policy_kwargs, "use_sde": True},
     )
+    features_dim = int(model.policy.features_extractor.features_dim)
+    actor_width = int(model.policy.mlp_extractor.latent_dim_pi)
+    if features_dim != 176 or actor_width != 128:
+        raise RuntimeError(
+            "Loaded PPO architecture mismatch: expected DAgger features/head "
+            f"176/128, got {features_dim}/{actor_width}."
+        )
+    return model
 
 
 def evaluate(args) -> int:
