@@ -473,6 +473,28 @@ def _episode_raw_row(metrics, seed, weather, level, model_name, start_utc, end_u
     }
 
 
+def _load_ppo_checkpoint(path: Path, device: str):
+    """Load a DAgger PPO checkpoint across SB3 metadata variants.
+
+    Some checkpoints may serialize ``use_sde`` inside ``policy_kwargs`` as
+    well as at the PPO algorithm level. SB3 passes the algorithm value
+    explicitly when constructing the policy, so the duplicate keyword raises
+    ``got multiple values for keyword argument 'use_sde'``. Normalize that
+    legacy metadata at load time without rewriting the checkpoint.
+    """
+    from stable_baselines3.common.save_util import load_from_zip_file
+
+    data, _, _ = load_from_zip_file(str(path), device=device)
+    policy_kwargs = dict(data.get("policy_kwargs") or {})
+    legacy_use_sde = policy_kwargs.pop("use_sde", None)
+    custom_objects = {"policy_kwargs": policy_kwargs}
+    if "use_sde" not in data and legacy_use_sde is not None:
+        custom_objects["use_sde"] = bool(legacy_use_sde)
+    return DaggerAnchoredPPO.load(
+        str(path), device=device, custom_objects=custom_objects
+    )
+
+
 def evaluate(args) -> int:
     estimator_sha256 = _sha256(args.sensor_weights)
     if args.estimator_type == "v4_threshold" and estimator_sha256.lower() != V4_SENSOR_SHA256:
@@ -486,7 +508,7 @@ def evaluate(args) -> int:
     torch.set_num_threads(args.torch_threads)
     yolo = ensure_yolo_model(args.device, args.yolo_model, None, args.confidence_threshold)
     yolo.inference_size = args.inference_size
-    ppo = DaggerAnchoredPPO.load(str(args.checkpoint), device=args.device)
+    ppo = _load_ppo_checkpoint(args.checkpoint, args.device)
     conditions = PAPER_WEATHER if args.conditions == "paper" else tuple(
         (part.split(":")[0], float(part.split(":")[1])) for part in args.conditions.split(";")
     )
