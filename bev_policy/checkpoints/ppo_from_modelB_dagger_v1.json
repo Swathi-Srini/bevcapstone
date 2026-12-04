@@ -1,0 +1,84 @@
+{
+  "algorithm": "PPO initialized from Model B DAgger and anchored to frozen DAgger actions",
+  "dagger_checkpoint": "bev_rl\\adaptive\\results\\camera_dagger_severity\\e2e_sevB\\best.pt",
+  "dagger_sha256": "5ccc3def852e8f0379d9bf5b5d0d6ad0a3c9f65a5072af0bafcaf33b092fca8b",
+  "caution_sensor_weights": "bev_rl\\adaptive\\results\\visibility_sensor\\weights.json",
+  "sensor_weights_sha256": "0d2eb1debd4eef3942a049c34abba625f6784bab0ce1e70f4cbce2f3b36ba1d9",
+  "scalar_mean": [
+    6.001161575317383,
+    0.40189528465270996,
+    -0.030783986672759056,
+    0.00028248692979104817,
+    -0.0005990783683955669,
+    171.8760528564453
+  ],
+  "scalar_std": [
+    2.007542371749878,
+    0.2582534849643707,
+    0.28084996342658997,
+    0.07390028983354568,
+    0.022869234904646873,
+    81.84968566894531
+  ],
+  "scalar_mask": [
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "timesteps": 20000,
+  "seed": 20261201,
+  "traffic_density": 0.05,
+  "max_steps": 600,
+  "train_scenario_seed_range": [
+    10000,
+    29999
+  ],
+  "weather_conditions": [
+    [
+      "clear",
+      0.0
+    ],
+    [
+      "fog",
+      0.3
+    ],
+    [
+      "fog",
+      0.6
+    ],
+    [
+      "fog",
+      1.0
+    ],
+    [
+      "rain",
+      0.3
+    ],
+    [
+      "rain",
+      0.6
+    ],
+    [
+      "rain",
+      1.0
+    ]
+  ],
+  "inference_size": 640,
+  "confidence_threshold": 0.4,
+  "stereo_scale": 1.0,
+  "speckle_range": 2,
+  "camera_mount": "reattach when MetaDrive ego origin changes",
+  "bev": "CameraGridBuilder corrections + HD-map overlay; camera detections and stereo only for objects",
+  "caution_input": "VisibilitySensor estimate from weathered front-left image; no weather label to actor",
+  "reward": "PDF MetaDrive reward with caution-estimated DAgger speed target and canonical mechanical energy penalty",
+  "learning_rate": 1e-05,
+  "n_steps": 512,
+  "batch_size": 64,
+  "n_epochs": 2,
+  "target_kl": 0.005,
+  "dagger_anchor_coef": 5.0,
+  "model_b_dagger_round": 3
+}

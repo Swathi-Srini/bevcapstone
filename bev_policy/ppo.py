@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import Any
+from dataclasses import replace
 
 import gymnasium as gym
 import numpy as np
@@ -21,7 +22,8 @@ from bev_state import BEVStateAssembler
 from manual_drive_stereo_yolo_weather import CAMERA_RIGS, frame_from_sensor
 from bev_policy.perception import run_perception
 from bev_rl.energy import EnergyParams, step_work_j
-from bev_rl.telemetry import vehicle_mass_kg
+from bev_rl.reward import RewardConfig, step_reward
+from bev_rl.telemetry import read_telemetry, vehicle_mass_kg
 
 
 def nearest_forward_obstacle_m(bev: np.ndarray) -> float | None:
@@ -170,26 +172,38 @@ class BCAnchoredPPO(PPO):
 
 
 class BEVFusionFeatures(BaseFeaturesExtractor):
-    """SB3 feature extractor matching the encoders used by BEVScalarPolicy."""
+    """BEV CNN that keeps spatial layout, plus the scalar-state MLP."""
 
     def __init__(
         self,
         observation_space: spaces.Dict,
         features_dim: int = 160,
         bev_pool_size: int = 1,
+        bev_spatial: bool = False,
     ) -> None:
         super().__init__(observation_space, features_dim)
         channels = int(observation_space["bev"].shape[0])
         scalar_dim = int(observation_space["scalar"].shape[0])
         if bev_pool_size < 1:
             raise ValueError("bev_pool_size must be positive.")
-        self.bev_encoder = torch.nn.Sequential(
-            torch.nn.Conv2d(channels, 32, 5, 2, 2), torch.nn.ReLU(),
-            torch.nn.Conv2d(32, 64, 3, 2, 1), torch.nn.ReLU(),
-            torch.nn.Conv2d(64, 96, 3, 2, 1), torch.nn.ReLU(),
-            torch.nn.AdaptiveAvgPool2d((bev_pool_size, bev_pool_size)), torch.nn.Flatten(),
-            torch.nn.Linear(96 * bev_pool_size * bev_pool_size, 128), torch.nn.ReLU(),
-        )
+        self.bev_spatial = bool(bev_spatial)
+        if self.bev_spatial:
+            # 64x64 -> 32x32 -> 16x16 -> 8x8. Preserve where cells occur;
+            # the flattened layer is initialized to reproduce the BC global average.
+            self.bev_encoder = torch.nn.Sequential(
+                torch.nn.Conv2d(channels, 32, 5, 2, 2), torch.nn.ReLU(),
+                torch.nn.Conv2d(32, 64, 3, 2, 1), torch.nn.ReLU(),
+                torch.nn.Conv2d(64, 96, 3, 2, 1), torch.nn.ReLU(),
+                torch.nn.Flatten(), torch.nn.Linear(96 * 8 * 8, 128), torch.nn.ReLU(),
+            )
+        else:
+            self.bev_encoder = torch.nn.Sequential(
+                torch.nn.Conv2d(channels, 32, 5, 2, 2), torch.nn.ReLU(),
+                torch.nn.Conv2d(32, 64, 3, 2, 1), torch.nn.ReLU(),
+                torch.nn.Conv2d(64, 96, 3, 2, 1), torch.nn.ReLU(),
+                torch.nn.AdaptiveAvgPool2d((bev_pool_size, bev_pool_size)), torch.nn.Flatten(),
+                torch.nn.Linear(96 * bev_pool_size * bev_pool_size, 128), torch.nn.ReLU(),
+            )
         self.scalar_encoder = torch.nn.Sequential(
             torch.nn.Linear(scalar_dim, 64), torch.nn.ReLU(),
             torch.nn.Linear(64, 32), torch.nn.ReLU(),
@@ -217,13 +231,15 @@ class BEVDrivingEnv(gym.Env):
         weather: str = "mixed",
         weather_level: float = 0.8,
         random_weather: bool = True,
+        weather_conditions: list[tuple[str, float]] | None = None,
+        reward_profile: str = "prototype",
         traffic_density: float = 0.0,
         max_steps: int = 500,
         render: bool = False,
         seed: int = 0,
-        adaptive_speed_penalty: float = 0.05,
-        collision_penalty: float = 30.0,
-        energy_reward_weight: float = 0.0,
+        energy_reward_per_kj: float = 0.1,
+        start_seed: int = 10,
+        num_scenarios: int = 10000,
     ) -> None:
         super().__init__()
         self.yolo_model = yolo_model
@@ -232,12 +248,15 @@ class BEVDrivingEnv(gym.Env):
         self.weather = weather
         self.weather_level = float(weather_level)
         self.random_weather = random_weather
+        self.weather_conditions = tuple(weather_conditions or ())
+        if reward_profile not in {"prototype", "pdf-metadrive", "dagger-adaptive"}:
+            raise ValueError("reward_profile must be 'prototype', 'pdf-metadrive', or 'dagger-adaptive'.")
+        self.reward_profile = reward_profile
         self.max_steps = int(max_steps)
-        self.adaptive_speed_penalty = float(adaptive_speed_penalty)
-        self.collision_penalty = float(collision_penalty)
-        self.energy_reward_weight = float(energy_reward_weight)
+        self.energy_reward_per_kj = float(energy_reward_per_kj)
         self.simulator = make_env(
-            use_idm=False, render=render, traffic_density=traffic_density, horizon=max_steps
+            use_idm=False, render=render, traffic_density=traffic_density,
+            horizon=max_steps, start_seed=start_seed, num_scenarios=num_scenarios,
         )
         self.assembler = BEVStateAssembler()
         self.observation_space = spaces.Dict({
@@ -253,6 +272,10 @@ class BEVDrivingEnv(gym.Env):
         self.current_state = None
         self.energy_params: EnergyParams | None = None
         self.energy_dt_s: float | None = None
+        self.reward_config: RewardConfig | None = None
+        self.previous_telemetry = None
+        self.previous_acceleration = 0.0
+        self.previous_action = np.zeros(2, dtype=np.float32)
 
     def reset(self, *, seed: int | None = None, options: dict | None = None):
         super().reset(seed=seed)
@@ -265,15 +288,26 @@ class BEVDrivingEnv(gym.Env):
             raise RuntimeError("MetaDrive config must provide physics_world_step_size and decision_repeat for energy.")
         self.energy_dt_s = (float(self.simulator.config["physics_world_step_size"])
                             * int(self.simulator.config["decision_repeat"]))
+        self.reward_config = (
+            RewardConfig.pdf_metadrive(self.energy_dt_s)
+            if self.reward_profile in {"pdf-metadrive", "dagger-adaptive"}
+            else RewardConfig(dt=self.energy_dt_s, w_energy_per_kj=self.energy_reward_per_kj)
+        )
         self.weather_rng = np.random.default_rng(simulator_seed + 20261112)
-        if self.random_weather:
+        if self.weather_conditions:
+            condition_index = int(self.weather_rng.integers(len(self.weather_conditions)))
+            self.episode_weather, self.episode_level = self.weather_conditions[condition_index]
+        elif self.random_weather:
             self.episode_weather = str(self.weather_rng.choice(("clear", "fog", "rain")))
             self.episode_level = float(self.weather_rng.uniform(0.0, self.weather_level))
         else:
             self.episode_weather = self.weather
             self.episode_level = self.weather_level
         self.steps = 0
-        self.assembler.mount_if_needed(self.simulator)
+        self.previous_telemetry = read_telemetry(self.simulator)
+        self.previous_acceleration = 0.0
+        self.previous_action.fill(0.0)
+        self.assembler.mount_if_needed(self.simulator, force=True)
         observation = self._observation(info)
         return observation, info
 
@@ -282,37 +316,55 @@ class BEVDrivingEnv(gym.Env):
         previous_bev = self.current_state.bev_grid if self.current_state is not None else None
         previous_speed = float(self.current_state.scalar_state[0]) if self.current_state is not None else 0.0
         nearest_obstacle = nearest_forward_obstacle_m(previous_bev) if previous_bev is not None else None
-        _, reward, terminated, truncated, info = self.simulator.step(action)
+        _, _, terminated, truncated, info = self.simulator.step(action)
         self.steps += 1
         if self.steps >= self.max_steps and not terminated:
             truncated = True
         next_observation = self._observation(info)
-        speed_mps = float(self.current_state.scalar_state[0])
+        telemetry = read_telemetry(self.simulator)
+        speed_mps = telemetry.speed_mps
         horizon_m = float(self.visibility_horizon) if self.visibility_horizon is not None else 17.5
-        # Smooth speed envelope: shorter visible horizon means a lower target.
-        weather_speed_limit = float(np.clip(3.0 + 2.5 * np.sqrt(max(horizon_m - 1.0, 0.0)), 4.0, 12.0))
-        target_speed = weather_speed_limit
-        if nearest_obstacle is not None:
-            obstacle_speed_limit = float(np.sqrt(6.0 * max(nearest_obstacle - 3.0, 0.0)))
-            target_speed = min(target_speed, obstacle_speed_limit)
-        overspeed = max(0.0, speed_mps - target_speed)
-        reward -= self.adaptive_speed_penalty * overspeed**2
-        if self.energy_params is None or self.energy_dt_s is None:
-            raise RuntimeError("Energy parameters must be initialized by reset() before step().")
-        step_energy_wh = max(0.0, step_work_j(previous_speed, speed_mps,
-                                               self.energy_dt_s, self.energy_params)) / 3600.0
-        reward -= self.energy_reward_weight * step_energy_wh
-        if info.get("arrive_dest"):
-            reward += 10.0
-        if info.get("crash_vehicle") or info.get("crash_object"):
-            reward -= self.collision_penalty
-        if info.get("out_of_road"):
-            reward -= self.collision_penalty
+        if self.reward_profile == "dagger-adaptive":
+            # Use the same camera-estimated caution signal and speed mapping
+            # as the caution-conditioned DAgger teacher.
+            caution = float(getattr(self, "caution_value", 0.0))
+            target_speed = 30.0 * (1.0 - caution / 3.0) / 3.6
+        elif self.reward_profile == "pdf-metadrive":
+            target_speed = 12.0
+        else:
+            # Prototype profile's smooth weather/obstacle speed envelope.
+            weather_speed_limit = float(np.clip(3.0 + 2.5 * np.sqrt(max(horizon_m - 1.0, 0.0)), 4.0, 12.0))
+            target_speed = weather_speed_limit
+            if nearest_obstacle is not None:
+                obstacle_speed_limit = float(np.sqrt(6.0 * max(nearest_obstacle - 3.0, 0.0)))
+                target_speed = min(target_speed, obstacle_speed_limit)
+        if self.energy_params is None or self.energy_dt_s is None or self.reward_config is None:
+            raise RuntimeError("Reward and energy parameters must be initialized by reset() before step().")
+        energy_j = step_work_j(previous_speed, speed_mps, self.energy_dt_s, self.energy_params)
+        energy_kj = max(0.0, energy_j) / 1000.0
+        previous_telemetry = self.previous_telemetry
+        ds_m = telemetry.progress_m - previous_telemetry.progress_m
+        acceleration = (speed_mps - previous_speed) / self.energy_dt_s
+        jerk = (acceleration - self.previous_acceleration) / self.energy_dt_s
+        outcome = ("success" if info.get("arrive_dest") else
+                   "crash" if info.get("crash_vehicle") or info.get("crash_object") else
+                   "off_road" if info.get("out_of_road") else None)
+        cfg = replace(self.reward_config, v_cap_mps=target_speed)
+        reward, reward_components = step_reward(
+            cfg, ds_m=ds_m, speed_mps=speed_mps,
+            lateral_m=telemetry.lateral_m, heading_err_rad=telemetry.heading_err_rad,
+            action=action, prev_action=self.previous_action, jerk_mps3=jerk,
+            delta_acceleration_mps2=acceleration - self.previous_acceleration,
+            outcome=outcome, energy_kj=energy_kj,
+        )
+        self.previous_telemetry = telemetry
+        self.previous_acceleration = acceleration
+        self.previous_action = action.copy()
         info["bev_nearest_obstacle_m"] = nearest_obstacle
         info["adaptive_speed_limit_mps"] = target_speed
-        info["adaptive_speed_penalty"] = self.adaptive_speed_penalty * overspeed**2
-        info["estimated_step_energy_wh"] = step_energy_wh
-        info["energy_reward_penalty"] = self.energy_reward_weight * step_energy_wh
+        info["estimated_step_energy_wh"] = energy_kj / 3.6
+        info["energy_reward_penalty"] = reward_components["energy"]
+        info["reward_components"] = reward_components
         return next_observation, float(reward), bool(terminated), bool(truncated), info
 
     def _observation(self, info: dict[str, Any]) -> dict[str, np.ndarray]:
@@ -376,6 +428,7 @@ def build_bc_initialized_ppo(
             "features_extractor_kwargs": {
                 "features_dim": 160,
                 "bev_pool_size": bev_pool_size,
+                "bev_spatial": True,
             },
             "net_arch": {"pi": [128], "vf": [128]},
             "activation_fn": nn.ReLU,
@@ -387,7 +440,18 @@ def build_bc_initialized_ppo(
         in_channels=1, bev_pool_size=bev_pool_size
     )
     bc_policy.load_state_dict(saved["model_state"])
-    model.policy.features_extractor.bev_encoder.load_state_dict(bc_policy.bev_encoder.state_dict())
+    spatial_encoder = model.policy.features_extractor.bev_encoder
+    spatial_encoder[0].load_state_dict(bc_policy.bev_encoder[0].state_dict())
+    spatial_encoder[2].load_state_dict(bc_policy.bev_encoder[2].state_dict())
+    spatial_encoder[4].load_state_dict(bc_policy.bev_encoder[4].state_dict())
+    # The new 8x8 projection initially computes the same channel-wise average
+    # as BC's AdaptiveAvgPool2d((1,1)) followed by its 96->128 linear layer.
+    old_projection = bc_policy.bev_encoder[8]
+    with torch.no_grad():
+        spatial_encoder[7].weight.copy_(
+            old_projection.weight[:, :, None].expand(-1, -1, 64).reshape(128, -1) / 64.0
+        )
+        spatial_encoder[7].bias.copy_(old_projection.bias)
     model.policy.features_extractor.scalar_encoder.load_state_dict(bc_policy.scalar_encoder.state_dict())
     model.policy.mlp_extractor.policy_net[0].load_state_dict(bc_policy.action_head[0].state_dict())
     model.policy.action_net.load_state_dict(bc_policy.action_head[2].state_dict())

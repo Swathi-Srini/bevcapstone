@@ -139,8 +139,8 @@ def front_stereo_depth(
             minDisparity=matcher.getMinDisparity(), numDisparities=num_disparities,
             blockSize=matcher.getBlockSize(), P1=matcher.getP1(), P2=matcher.getP2(),
             disp12MaxDiff=matcher.getDisp12MaxDiff(), uniquenessRatio=matcher.getUniquenessRatio(),
-            speckleWindowSize=max(2, int(round(matcher.getSpeckleWindowSize() * scale * scale))),
-            speckleRange=matcher.getSpeckleRange(), preFilterCap=matcher.getPreFilterCap(),
+            speckleWindowSize=matcher.getSpeckleWindowSize(),
+            speckleRange=2, preFilterCap=matcher.getPreFilterCap(),
             mode=matcher.getMode(),
         )
     else:

@@ -167,12 +167,13 @@ class BEVStateAssembler:
             front_depth=front_depth,
         )
 
-    def mount_if_needed(self, env: Any) -> None:
+    def mount_if_needed(self, env: Any, *, force: bool = False) -> None:
         """Place the five cameras on the vehicle.  Call after EVERY ``env.reset``.
 
         MetaDrive moves every sensor to one default forward-facing pose on reset,
         so remembering that an environment was mounted once is not enough.
-        Mounting is idempotent and cheap.
+        Mounting is idempotent and cheap, so ``force`` is accepted only for callers
+        that pass it (bev_policy/ppo.py) and changes nothing.
         """
 
         mount_camera_rig(env)
