@@ -82,7 +82,7 @@ With `c = 0` the speed returned to the clear-weather value although the images s
 
 ## Scope and limitations
 
-All results come from simulation. Weather changes the camera images only, not road friction or vehicle dynamics. Route, lane boundaries and vehicle state are taken from the simulator. Clear-weather success of Stage 1 is limited, and the weather estimate is weak in light rain. The BC baselines differ from the proposed system in demonstrations, data volume and inputs. The test seeds had been inspected before Stage 2, so its results are exploratory; Stage 2 was trained with an earlier weather estimator than the one used to evaluate it. One training run was made per system, one traffic density was tested, and real-time execution was not assessed.
+All results come from simulation. Weather changes the camera images only, not road friction or vehicle dynamics. Route, lane boundaries and vehicle state are taken from the simulator. Clear-weather success of Stage 1 is limited, and the weather estimate is weak in light rain. The BC baselines differ from the proposed system in demonstrations, data volume and inputs. Stage 2 was trained on scenario IDs 10000-29999, separate from the test seeds, and with an earlier weather estimator than the one used to evaluate it. One training run was made per system, one traffic density was tested, and real-time execution was not assessed.
 
 ## Where things are
 
