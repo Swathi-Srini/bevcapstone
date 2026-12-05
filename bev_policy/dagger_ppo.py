@@ -473,6 +473,34 @@ def _episode_raw_row(metrics, seed, weather, level, model_name, start_utc, end_u
     }
 
 
+def _load_ppo_checkpoint(path: Path, device: str):
+    """Reconstruct the known DAgger policy architecture independent of zip metadata.
+
+    Older SB3/checkpoint combinations can restore a default 64-unit
+    MultiInputPolicy (4103 input features) even though this checkpoint's saved
+    weights require DaggerFusionFeatures (176 features) and 128-unit actor and
+    critic heads. Explicitly supply the architecture used by _build_model.
+    """
+    policy_kwargs = {
+        "features_extractor_class": DaggerFusionFeatures,
+        "net_arch": {"pi": [128], "vf": [128]},
+        "activation_fn": nn.ReLU,
+        "squash_output": True,
+    }
+    model = DaggerAnchoredPPO.load(
+        str(path), device=device,
+        custom_objects={"policy_kwargs": policy_kwargs, "use_sde": True},
+    )
+    features_dim = int(model.policy.features_extractor.features_dim)
+    actor_width = int(model.policy.mlp_extractor.latent_dim_pi)
+    if features_dim != 176 or actor_width != 128:
+        raise RuntimeError(
+            "Loaded PPO architecture mismatch: expected DAgger features/head "
+            f"176/128, got {features_dim}/{actor_width}."
+        )
+    return model
+
+
 def evaluate(args) -> int:
     estimator_sha256 = _sha256(args.sensor_weights)
     if args.estimator_type == "v4_threshold" and estimator_sha256.lower() != V4_SENSOR_SHA256:
@@ -486,7 +514,7 @@ def evaluate(args) -> int:
     torch.set_num_threads(args.torch_threads)
     yolo = ensure_yolo_model(args.device, args.yolo_model, None, args.confidence_threshold)
     yolo.inference_size = args.inference_size
-    ppo = DaggerAnchoredPPO.load(str(args.checkpoint), device=args.device)
+    ppo = _load_ppo_checkpoint(args.checkpoint, args.device)
     conditions = PAPER_WEATHER if args.conditions == "paper" else tuple(
         (part.split(":")[0], float(part.split(":")[1])) for part in args.conditions.split(";")
     )

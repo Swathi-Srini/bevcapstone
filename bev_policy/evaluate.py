@@ -221,7 +221,7 @@ def main() -> int:
                 weather = str(weather_rng.choice(("clear", "fog", "rain")))
             weather_level = (float(weather_rng.uniform(0.0, args.weather_level))
                              if args.random_weather else args.weather_level)
-            assembler.mount_if_needed(env)
+            assembler.mount_if_needed(env, force=True)
             speeds = [float(env.agent.speed_km_h) / 3.6]
             actions, final_info = [], dict(info)
             box_totals = {name: 0 for name in ("front_left_camera", "left_camera", "right_camera", "rear_camera")}
