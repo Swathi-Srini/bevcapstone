@@ -354,8 +354,52 @@ def _wilson(k: int, n: int, z: float = 1.96):
     return center - half, center + half
 
 
+def _video_mosaic(env, condition, seed: int, step: int, action, speed_mps: float):
+    """Build a camera/BEV view of the actual inputs used by the PPO policy."""
+    import cv2
+
+    tile_w, tile_h = 320, 240
+    frames = env.current_state.frames
+    camera_tiles = []
+    camera_names = (
+        ("front_left_camera", "FRONT LEFT"),
+        ("front_right_camera", "FRONT RIGHT"),
+        ("left_camera", "LEFT"),
+        ("right_camera", "RIGHT"),
+        ("rear_camera", "REAR"),
+    )
+    for key, label in camera_names:
+        frame = np.asarray(frames[key])
+        tile = cv2.resize(frame, (tile_w, tile_h), interpolation=cv2.INTER_AREA)
+        cv2.putText(tile, label, (8, 24), cv2.FONT_HERSHEY_SIMPLEX, 0.65,
+                    (255, 255, 255), 2, cv2.LINE_AA)
+        camera_tiles.append(tile)
+
+    bev_u8 = np.clip((env.current_state.bev_grid + 1.0) * 127.5, 0, 255).astype(np.uint8)
+    bev_u8 = cv2.resize(bev_u8, (tile_w, tile_h), interpolation=cv2.INTER_NEAREST)
+    bev_tile = cv2.cvtColor(bev_u8, cv2.COLOR_GRAY2BGR)
+    cv2.putText(bev_tile, "POLICY BEV", (8, 24), cv2.FONT_HERSHEY_SIMPLEX, 0.65,
+                (255, 255, 255), 2, cv2.LINE_AA)
+    camera_tiles.append(bev_tile)
+
+    header = np.zeros((70, tile_w * 3, 3), dtype=np.uint8)
+    weather, level = condition
+    cv2.putText(header, f"DAgger-initialized PPO | {weather} {level:.1f} | seed {seed}",
+                (12, 27), cv2.FONT_HERSHEY_SIMPLEX, 0.68, (240, 240, 240), 2, cv2.LINE_AA)
+    cv2.putText(
+        header,
+        f"step {step} | speed {speed_mps:.1f} m/s | caution {env.caution_value:.2f} "
+        f"| steer {float(action[0]):+.2f} | longitudinal {float(action[1]):+.2f}",
+        (12, 55), cv2.FONT_HERSHEY_SIMPLEX, 0.56, (220, 220, 220), 1, cv2.LINE_AA,
+    )
+    top = np.hstack(camera_tiles[:3])
+    bottom = np.hstack(camera_tiles[3:])
+    return np.vstack((header, top, bottom))
+
+
 def _episode(env: DaggerPPOEnv, policy, model_name: str, seed: int,
-             condition: tuple[str, float], dagger_mode: bool):
+             condition: tuple[str, float], dagger_mode: bool, *,
+             video_path: Path | None = None, video_fps: int = 10):
     import time
     t0 = time.perf_counter()
     weather, level = condition
@@ -373,37 +417,55 @@ def _episode(env: DaggerPPOEnv, policy, model_name: str, seed: int,
     hard_brake_events = 0
     prev_hard = False
     last_info = dict(info)
+    video_writer = None
+    if video_path is not None:
+        import cv2
+        video_path.parent.mkdir(parents=True, exist_ok=True)
+        video_writer = cv2.VideoWriter(
+            str(video_path), cv2.VideoWriter_fourcc(*"mp4v"), float(video_fps), (960, 550)
+        )
+        if not video_writer.isOpened():
+            video_writer.release()
+            raise RuntimeError(f"Could not open MP4 video writer for {video_path}")
     for name, detections in env.last_detections.items():
         boxes[name] = boxes.get(name, 0) + len(detections)
     if env.last_depth is not None:
         depth_fracs.append(float(np.mean(env.last_depth > 0)))
-    for _ in range(env.max_steps):
-        if dagger_mode:
-            tensors = [torch.from_numpy(obs[k][None]) for k in ("bev", "scalar", "caution")]
-            with torch.no_grad():
-                action = policy(*tensors).squeeze(0).cpu().numpy()
-        else:
-            action, _ = policy.predict(obs, deterministic=True)
-        obs, _, terminated, truncated, last_info = env.step(np.asarray(action, np.float32))
-        caution_values.append(float(env.caution_value))
-        if hasattr(estimator, "kind_hat"):
-            kind_trace.append(int(estimator.kind_hat))
-        if hasattr(estimator, "levels"):
-            fog_level_trace.append(float(estimator.levels[1]))
-            rain_level_trace.append(float(estimator.levels[2]))
-        speed = read_telemetry(env.simulator).speed_mps
-        acceleration = (speed - speeds[-1]) / env.energy_dt_s
-        hard = acceleration < -2.0
-        hard_brake_steps += int(hard)
-        hard_brake_events += int(hard and not prev_hard)
-        prev_hard = hard
-        speeds.append(speed)
-        for name, detections in env.last_detections.items():
-            boxes[name] = boxes.get(name, 0) + len(detections)
-        if env.last_depth is not None:
-            depth_fracs.append(float(np.mean(env.last_depth > 0)))
-        if terminated or truncated:
-            break
+    try:
+        if video_writer is not None:
+            video_writer.write(_video_mosaic(env, condition, seed, 0, (0.0, 0.0), speeds[-1]))
+        for step in range(1, env.max_steps + 1):
+            if dagger_mode:
+                tensors = [torch.from_numpy(obs[k][None]) for k in ("bev", "scalar", "caution")]
+                with torch.no_grad():
+                    action = policy(*tensors).squeeze(0).cpu().numpy()
+            else:
+                action, _ = policy.predict(obs, deterministic=True)
+            obs, _, terminated, truncated, last_info = env.step(np.asarray(action, np.float32))
+            caution_values.append(float(env.caution_value))
+            if hasattr(estimator, "kind_hat"):
+                kind_trace.append(int(estimator.kind_hat))
+            if hasattr(estimator, "levels"):
+                fog_level_trace.append(float(estimator.levels[1]))
+                rain_level_trace.append(float(estimator.levels[2]))
+            speed = read_telemetry(env.simulator).speed_mps
+            acceleration = (speed - speeds[-1]) / env.energy_dt_s
+            hard = acceleration < -2.0
+            hard_brake_steps += int(hard)
+            hard_brake_events += int(hard and not prev_hard)
+            prev_hard = hard
+            speeds.append(speed)
+            for name, detections in env.last_detections.items():
+                boxes[name] = boxes.get(name, 0) + len(detections)
+            if env.last_depth is not None:
+                depth_fracs.append(float(np.mean(env.last_depth > 0)))
+            if video_writer is not None:
+                video_writer.write(_video_mosaic(env, condition, seed, step, action, speed))
+            if terminated or truncated:
+                break
+    finally:
+        if video_writer is not None:
+            video_writer.release()
     telemetry = read_telemetry(env.simulator)
     outcome = ("success" if last_info.get("arrive_dest") else
                "crash" if any(last_info.get(k) for k in ("crash_vehicle", "crash_object", "crash_building", "crash_human")) else
@@ -440,6 +502,7 @@ def _episode(env: DaggerPPOEnv, policy, model_name: str, seed: int,
         "yolo_right_boxes": boxes.get("right_camera", 0),
         "yolo_rear_boxes": boxes.get("rear_camera", 0),
         "energy_mass_kg": env.energy_params.mass_kg, "energy_dt_s": env.energy_dt_s,
+        "video_file": str(video_path.resolve()) if video_path is not None else None,
         "wall_time_s": time.perf_counter() - t0,
     }
 
@@ -572,6 +635,8 @@ def evaluate(args) -> int:
         "episode_csv_schema": "Model B episodes_raw.csv columns plus estimator_path and estimator_sha256; classifier-specific fields are recorded when available",
         "v4_caution_reference_means": {"fog:0.3": 0.31, "fog:0.6": 0.60, "fog:1.0": 0.99,
                                         "rain:0.3": 0.16, "rain:0.6": 0.59, "rain:1.0": 0.99},
+        "video_dir": str(args.video_dir.resolve()) if args.video_dir is not None else None,
+        "video_fps": args.video_fps if args.video_dir is not None else None,
         "min_gap_m": "unavailable in this evaluator; left blank",
     }
     (args.output_dir / "evaluation_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
@@ -592,7 +657,14 @@ def evaluate(args) -> int:
                     if key in completed:
                         continue
                     start_utc = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
-                    metrics = _episode(env, ppo, model_name, seed, (weather, level), False)
+                    video_path = (
+                        args.video_dir / f"{weather}_{level:.2f}_seed_{seed}.mp4"
+                        if args.video_dir is not None else None
+                    )
+                    metrics = _episode(
+                        env, ppo, model_name, seed, (weather, level), False,
+                        video_path=video_path, video_fps=args.video_fps,
+                    )
                     end_utc = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
                     raw = _episode_raw_row(metrics, seed, weather, level, model_name, start_utc, end_utc, key)
                     raw["estimator_path"] = estimator_path
@@ -705,6 +777,9 @@ def _parser():
     ev.add_argument("--inference-size", type=int, default=640)
     ev.add_argument("--stereo-scale", type=float, default=1.0)
     ev.add_argument("--confidence-threshold", type=float, default=0.4)
+    ev.add_argument("--video-dir", type=Path, default=None,
+                    help="Optional directory for per-episode camera/BEV MP4 videos.")
+    ev.add_argument("--video-fps", type=int, default=10)
     ev.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     ev.add_argument("--torch-threads", type=int, default=2)
     return parser
@@ -721,7 +796,7 @@ def main() -> int:
         if args.train_seed_start < 10000 or args.train_seed_start + args.train_seed_count > 30000:
             raise ValueError("PPO training scenario IDs must stay in the reserved training range 10000-29999.")
         return train(args)
-    if args.seed_start < 10 or args.episodes < 1 or args.max_steps < 1:
+    if args.seed_start < 10 or args.episodes < 1 or args.max_steps < 1 or args.video_fps < 1:
         raise ValueError("Evaluation seed/episode/step settings are invalid.")
     eval_end = args.seed_start + args.episodes
     if args.seed_start < 30000 and eval_end > 10000:
