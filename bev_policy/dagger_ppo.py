@@ -577,12 +577,21 @@ def evaluate(args) -> int:
     torch.set_num_threads(args.torch_threads)
     yolo = ensure_yolo_model(args.device, args.yolo_model, None, args.confidence_threshold)
     yolo.inference_size = args.inference_size
-    ppo = _load_ppo_checkpoint(args.checkpoint, args.device)
+    if args.policy == "ppo":
+        if args.checkpoint is None:
+            raise ValueError("--checkpoint is required when --policy ppo")
+        policy = _load_ppo_checkpoint(args.checkpoint, args.device)
+    else:
+        policy = dagger
     conditions = PAPER_WEATHER if args.conditions == "paper" else tuple(
         (part.split(":")[0], float(part.split(":")[1])) for part in args.conditions.split(";")
     )
     seeds = range(args.seed_start, args.seed_start + args.episodes)
-    model_name = f"PPO_DAggerInit_{args.estimator_type}_caution_{args.caution_mode}"
+    model_name = (
+        f"PPO_DAggerInit_{args.estimator_type}_caution_{args.caution_mode}"
+        if args.policy == "ppo" else
+        f"DAgger_ModelB_{args.estimator_type}_caution_{args.caution_mode}"
+    )
     args.output_dir.mkdir(parents=True, exist_ok=True)
     episode_dir = args.output_dir / "episodes"
     episode_dir.mkdir(exist_ok=True)
@@ -615,8 +624,9 @@ def evaluate(args) -> int:
     except Exception:
         git_commit = None
     manifest = {
-        "model": model_name, "checkpoint": str(args.checkpoint),
-        "checkpoint_sha256": _sha256(args.checkpoint),
+        "model": model_name, "policy_type": args.policy,
+        "checkpoint": str(args.checkpoint) if args.checkpoint else str(args.dagger_checkpoint),
+        "checkpoint_sha256": _sha256(args.checkpoint) if args.checkpoint else _sha256(args.dagger_checkpoint),
         "dagger_checkpoint": str(args.dagger_checkpoint),
         "dagger_checkpoint_sha256": _sha256(args.dagger_checkpoint),
         "caution_estimator": estimator_path,
@@ -662,7 +672,7 @@ def evaluate(args) -> int:
                         if args.video_dir is not None else None
                     )
                     metrics = _episode(
-                        env, ppo, model_name, seed, (weather, level), False,
+                        env, policy, model_name, seed, (weather, level), args.policy == "dagger",
                         video_path=video_path, video_fps=args.video_fps,
                     )
                     end_utc = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
@@ -685,7 +695,7 @@ def evaluate(args) -> int:
             finally:
                 env.close()
     finally:
-        ppo = None
+        policy = None
     summary = []
     model_names = (model_name,)
     v4_caution_reference = {"fog:0.3": 0.31, "fog:0.6": 0.60, "fog:1.0": 0.99,
@@ -762,7 +772,10 @@ def _parser():
     ev.add_argument("--estimator-type", choices=("visibility_sensor", "v4_threshold"),
                     default="visibility_sensor",
                     help="visibility_sensor (checkpoint training-time) or v4 classifier with P(fog/rain)>0.5")
-    ev.add_argument("--checkpoint", type=Path, required=True)
+    ev.add_argument("--policy", choices=("dagger", "ppo"), default="ppo",
+                    help="Evaluate the standalone DAgger policy or its PPO refinement.")
+    ev.add_argument("--checkpoint", type=Path, default=None,
+                    help="PPO checkpoint; required only when --policy ppo.")
     ev.add_argument("--output-dir", type=Path, default=Path("bev_policy/outputs/ppo_from_modelB_dagger_50seed"))
     ev.add_argument("--seed-start", type=int, default=32000)
     ev.add_argument("--episodes", type=int, default=50)
@@ -787,7 +800,10 @@ def _parser():
 
 def main() -> int:
     args = _parser().parse_args()
-    for path in (args.dagger_checkpoint, args.sensor_weights):
+    required_paths = [args.dagger_checkpoint, args.sensor_weights]
+    if args.command == "evaluate" and args.policy == "ppo" and args.checkpoint is not None:
+        required_paths.append(args.checkpoint)
+    for path in required_paths:
         if not path.is_file():
             raise FileNotFoundError(path)
     if args.command == "train":
