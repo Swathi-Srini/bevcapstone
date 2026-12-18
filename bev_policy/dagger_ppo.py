@@ -283,6 +283,13 @@ def _sha256(path: Path) -> str:
 
 
 def train(args) -> int:
+    if args.estimator_type == "v4_threshold":
+        estimator_sha256 = _sha256(args.sensor_weights)
+        if estimator_sha256.lower() != V4_SENSOR_SHA256:
+            raise ValueError(
+                "Refusing v4 PPO training: estimator SHA-256 mismatch. "
+                f"Expected {V4_SENSOR_SHA256}, got {estimator_sha256}."
+            )
     dagger, mean, std, saved = _load_dagger(args.dagger_checkpoint)
     from yolo.yolo_utils import ensure_yolo_model
     torch.set_num_threads(args.torch_threads)
@@ -294,6 +301,7 @@ def train(args) -> int:
         sensor_path=args.sensor_weights, start_seed=args.train_seed_start,
         num_scenarios=args.train_seed_count,
         stereo_scale=args.stereo_scale,
+        estimator_type=args.estimator_type,
         training_seed_range=(args.train_seed_start, args.train_seed_start + args.train_seed_count),
         seed=args.seed,
     )
@@ -320,6 +328,7 @@ def train(args) -> int:
         "dagger_checkpoint": str(args.dagger_checkpoint),
         "dagger_sha256": _sha256(args.dagger_checkpoint),
         "caution_sensor_weights": str(args.sensor_weights),
+        "caution_sensor_weights_sha256": _sha256(args.sensor_weights),
         "scalar_mean": mean.tolist(), "scalar_std": std.tolist(),
         "scalar_mask": KEEP_SCALARS.tolist(),
         "timesteps": args.timesteps, "seed": args.seed,
@@ -332,7 +341,10 @@ def train(args) -> int:
         "speckle_range": 2,
         "camera_mount": "reattach when MetaDrive ego origin changes",
         "bev": "CameraGridBuilder corrections + HD-map overlay; camera detections and stereo only for objects",
-        "caution_input": "VisibilitySensor estimate from weathered front-left image; no weather label to actor",
+        "caution_estimator_type": args.estimator_type,
+        "caution_input": ("v4 threshold estimator from weathered front-left image; no weather label to actor"
+                          if args.estimator_type == "v4_threshold" else
+                          "VisibilitySensor estimate from weathered front-left image; no weather label to actor"),
         "reward": "PDF MetaDrive reward with caution-estimated DAgger speed target and canonical mechanical energy penalty",
         "learning_rate": args.learning_rate, "n_steps": args.n_steps,
         "batch_size": args.batch_size, "n_epochs": args.n_epochs,
@@ -746,6 +758,9 @@ def _parser():
     tr = sub.add_parser("train")
     tr.add_argument("--dagger-checkpoint", type=Path, default=DEFAULT_DAGGER)
     tr.add_argument("--sensor-weights", type=Path, default=DEFAULT_SENSOR)
+    tr.add_argument("--estimator-type", choices=("visibility_sensor", "v4_threshold"),
+                    default="visibility_sensor",
+                    help="caution estimator used by the actor input during PPO training")
     tr.add_argument("--output", type=Path, default=Path("bev_policy/checkpoints/ppo_from_modelB_dagger_v1"))
     tr.add_argument("--timesteps", type=int, default=20000)
     tr.add_argument("--max-steps", type=int, default=600)
