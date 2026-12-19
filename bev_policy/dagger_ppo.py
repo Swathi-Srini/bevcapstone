@@ -161,6 +161,17 @@ class ThresholdEstimator(SeverityEstimator):
         return float(self.c)
 
 
+class ScaledReward(gym.RewardWrapper):
+    """Scale rewards seen by PPO only; Monitor sits inside and keeps logging raw returns."""
+
+    def __init__(self, env, scale: float):
+        super().__init__(env)
+        self.scale = float(scale)
+
+    def reward(self, reward):
+        return reward * self.scale
+
+
 class DaggerFusionFeatures(BaseFeaturesExtractor):
     """PPO extractor with dimensions matching the DAgger policy (128+32+16)."""
 
@@ -234,10 +245,11 @@ def _copy_dagger_actor_to_ppo(ppo: DaggerAnchoredPPO, dagger: BEVScalarPolicy) -
 
 def _build_model(env, dagger, *, seed: int, device: str,
                  learning_rate: float, n_steps: int, batch_size: int,
-                 n_epochs: int, target_kl: float, anchor_coef: float):
+                 n_epochs: int, target_kl: float, anchor_coef: float, vf_coef: float = 0.5):
     model = DaggerAnchoredPPO(
         "MultiInputPolicy", env, learning_rate=learning_rate, n_steps=n_steps,
         batch_size=min(batch_size, n_steps), n_epochs=n_epochs, target_kl=target_kl,
+        vf_coef=vf_coef,
         # SB3 requires gSDE when squash_output=True. This also keeps rollout
         # exploration smooth for continuous steering/throttle actions.
         use_sde=True, sde_sample_freq=4, seed=seed, device=device,
@@ -306,11 +318,12 @@ def train(args) -> int:
         seed=args.seed,
     )
     monitored = Monitor(env, filename=str(args.output.parent / (args.output.stem + "_monitor.csv")))
+    train_env = ScaledReward(monitored, args.reward_scale) if args.reward_scale != 1.0 else monitored
     model = _build_model(
-        monitored, dagger, seed=args.seed, device=args.device,
+        train_env, dagger, seed=args.seed, device=args.device,
         learning_rate=args.learning_rate, n_steps=args.n_steps,
         batch_size=args.batch_size, n_epochs=args.n_epochs,
-        target_kl=args.target_kl, anchor_coef=args.anchor_coef,
+        target_kl=args.target_kl, anchor_coef=args.anchor_coef, vf_coef=args.vf_coef,
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     callback = CheckpointCallback(
@@ -342,6 +355,7 @@ def train(args) -> int:
         "camera_mount": "reattach when MetaDrive ego origin changes",
         "bev": "CameraGridBuilder corrections + HD-map overlay; camera detections and stereo only for objects",
         "caution_estimator_type": args.estimator_type,
+        "reward_scale": args.reward_scale, "vf_coef": args.vf_coef,
         "caution_input": ("v4 threshold estimator from weathered front-left image; no weather label to actor"
                           if args.estimator_type == "v4_threshold" else
                           "VisibilitySensor estimate from weathered front-left image; no weather label to actor"),
@@ -775,6 +789,8 @@ def _parser():
     tr.add_argument("--target-kl", type=float, default=0.005)
     tr.add_argument("--anchor-coef", type=float, default=5.0)
     tr.add_argument("--checkpoint-every", type=int, default=5000)
+    tr.add_argument("--reward-scale", type=float, default=1.0)
+    tr.add_argument("--vf-coef", type=float, default=0.5)
     tr.add_argument("--yolo-model", default="weights/yolov8n.pt")
     tr.add_argument("--inference-size", type=int, default=640)
     tr.add_argument("--stereo-scale", type=float, default=1.0)
