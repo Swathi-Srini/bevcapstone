@@ -1,0 +1,8 @@
+condition,models,crashed_by_all,seeds
+clear:0.0,DAgger PPO_final_rs001 BC_legacy PPO5000_legacy,3,32004 32017 32019
+fog:0.3,DAgger PPO_final_rs001 PPO_v1_v4 BC_legacy PPO5000_legacy,1,32017
+fog:0.6,DAgger PPO_v1_v4 BC_legacy PPO5000_legacy,0,
+fog:1.0,DAgger PPO_v1_v4 BC_legacy PPO5000_legacy,0,
+rain:0.3,DAgger PPO_v1_v4 BC_legacy PPO5000_legacy,2,32017 32019
+rain:0.6,DAgger BC_legacy PPO5000_legacy,0,
+rain:1.0,DAgger BC_legacy PPO5000_legacy,0,

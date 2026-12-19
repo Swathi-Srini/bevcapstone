@@ -1,0 +1,3 @@
+model,clear:0.0,fog:0.3,fog:0.6,fog:1.0,rain:0.3,rain:0.6,rain:1.0
+DAgger_est,50,50,50,50,50,50,50
+PPO_est,50,50,0,0,0,0,0
