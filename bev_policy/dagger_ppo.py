@@ -70,7 +70,14 @@ class DaggerPPOEnv(BEVDrivingEnv):
                  weather_level=0.0, weather_conditions=None, max_steps=600, traffic_density=0.05,
                  sensor_path=DEFAULT_SENSOR, start_seed=10, num_scenarios=50000,
                  stereo_scale=0.5, training_seed_range: tuple[int, int] | None = None,
-                 seed=0, caution_input_enabled=True, estimator_type="visibility_sensor"):
+                 seed=0, caution_input_enabled=True, estimator_type="visibility_sensor",
+                 caution_source="estimated", caution_noise_std=0.0):
+        if caution_source not in ("estimated", "oracle", "noisy"):
+            raise ValueError(f"Unknown caution source: {caution_source}")
+        self.caution_source = caution_source
+        self.caution_noise_std = float(caution_noise_std)
+        self.true_severity = 0.0 if weather == "clear" else float(weather_level)
+        self.noise_rng = np.random.default_rng(0)
         self.training_seed_range = training_seed_range
         self.training_rng = np.random.default_rng(seed)
         if estimator_type == "v4_threshold":
@@ -81,6 +88,7 @@ class DaggerPPOEnv(BEVDrivingEnv):
             raise ValueError(f"Unknown caution estimator: {estimator_type}")
         self.estimator_type = estimator_type
         self.caution_value = 0.0
+        self.policy_caution_value = 0.0
         self.caution_input_enabled = bool(caution_input_enabled)
         self.stereo_scale = float(stereo_scale)
         super().__init__(
@@ -109,6 +117,8 @@ class DaggerPPOEnv(BEVDrivingEnv):
             seed = low + ((source - low) % (high - low))
         self.caution_sensor.reset()
         self.caution_value = 0.0
+        if seed is not None:
+            self.noise_rng = np.random.default_rng(int(seed) + 777)
         obs, info = super().reset(seed=seed, options=options)
         # Match the Model B camera DAgger environment's fixed dry-road friction.
         for wheel in self.simulator.agent.system.getWheels():
@@ -120,6 +130,12 @@ class DaggerPPOEnv(BEVDrivingEnv):
         conditioned, detections, self.visibility_horizon, front_depth = self._perception(frames)
         self.caution_value = float(self.caution_sensor.update(conditioned["front_left_camera"]))
         policy_caution = self.caution_value if self.caution_input_enabled else 0.0
+        if self.caution_input_enabled and self.caution_source == "oracle":
+            policy_caution = self.true_severity  # true severity replaces the image estimate
+        elif self.caution_input_enabled and self.caution_source == "noisy":
+            policy_caution = float(np.clip(
+                self.caution_value + self.noise_rng.normal(0.0, self.caution_noise_std), 0.0, 1.0))
+        self.policy_caution_value = float(policy_caution)
         state = self.assembler.assemble(
             env=self.simulator, info=info, detections_by_camera=detections,
             frames=conditioned, visibility_range_m=None, front_depth_map=front_depth,
@@ -434,6 +450,7 @@ def _episode(env: DaggerPPOEnv, policy, model_name: str, seed: int,
     speeds = [read_telemetry(env.simulator).speed_mps]
     depth_fracs = []
     caution_values = [float(env.caution_value)]
+    policy_caution_values = []
     estimator = env.caution_sensor
     kind_trace = [int(estimator.kind_hat)] if hasattr(estimator, "kind_hat") else []
     fog_level_trace = [float(estimator.levels[1])] if hasattr(estimator, "levels") else []
@@ -469,6 +486,7 @@ def _episode(env: DaggerPPOEnv, policy, model_name: str, seed: int,
                 action, _ = policy.predict(obs, deterministic=True)
             obs, _, terminated, truncated, last_info = env.step(np.asarray(action, np.float32))
             caution_values.append(float(env.caution_value))
+            policy_caution_values.append(float(env.policy_caution_value))
             if hasattr(estimator, "kind_hat"):
                 kind_trace.append(int(estimator.kind_hat))
             if hasattr(estimator, "levels"):
@@ -515,6 +533,7 @@ def _episode(env: DaggerPPOEnv, policy, model_name: str, seed: int,
         "min_front_stereo_valid_fraction": min(depth_fracs) if depth_fracs else None,
         "mean_front_stereo_valid_fraction": float(np.mean(depth_fracs)) if depth_fracs else None,
         "mean_caution": float(np.mean(caution_values)),
+        "mean_policy_caution": float(np.mean(policy_caution_values)) if policy_caution_values else None,
         "est_class_mode": class_mode,
         "est_frac_clear": class_fractions.get("clear"),
         "est_frac_fog": class_fractions.get("fog"),
@@ -618,6 +637,10 @@ def evaluate(args) -> int:
         if args.policy == "ppo" else
         f"DAgger_ModelB_{args.estimator_type}_caution_{args.caution_mode}"
     )
+    if args.caution_source == "oracle":
+        model_name += "_oracle"
+    elif args.caution_source == "noisy":
+        model_name += f"_noisy{args.caution_noise_std:g}"
     args.output_dir.mkdir(parents=True, exist_ok=True)
     episode_dir = args.output_dir / "episodes"
     episode_dir.mkdir(exist_ok=True)
@@ -660,7 +683,8 @@ def evaluate(args) -> int:
         "caution_estimator_hash_verified": args.estimator_type == "v4_threshold",
         "caution_estimator_type": args.estimator_type,
         "caution_dead_zone": sensor_meta.get("dead_zone"),
-        "caution_mode": args.caution_mode, "code_commit": git_commit,
+        "caution_mode": args.caution_mode, "caution_source": args.caution_source,
+        "caution_noise_std": args.caution_noise_std, "code_commit": git_commit,
         "conditions": [list(c) for c in conditions],
         "seed_start": args.seed_start, "episodes_per_condition": args.episodes,
         "seed_set_status": "32000-32049 was previously inspected in earlier PPO evaluations; exploratory, not a blind holdout",
@@ -686,6 +710,7 @@ def evaluate(args) -> int:
                 num_scenarios=args.episodes, stereo_scale=args.stereo_scale,
                 caution_input_enabled=(args.caution_mode == "on"),
                 estimator_type=args.estimator_type,
+                caution_source=args.caution_source, caution_noise_std=args.caution_noise_std,
             )
             try:
                 for seed in seeds:
@@ -817,6 +842,10 @@ def _parser():
                     help="accepted for compatibility; this evaluator always runs PPO only")
     ev.add_argument("--caution-mode", choices=("on", "off"), default="on",
                     help="feed the trained caution estimate to PPO, or force the actor input to zero")
+    ev.add_argument("--caution-source", choices=("estimated", "oracle", "noisy"), default="estimated",
+                    help="estimated = image estimator (default, unchanged); oracle = true severity; "
+                         "noisy = estimate + Gaussian noise, clipped to [0,1]")
+    ev.add_argument("--caution-noise-std", type=float, default=0.0)
     ev.add_argument("--yolo-model", default="weights/yolov8n.pt")
     ev.add_argument("--inference-size", type=int, default=640)
     ev.add_argument("--stereo-scale", type=float, default=1.0)
