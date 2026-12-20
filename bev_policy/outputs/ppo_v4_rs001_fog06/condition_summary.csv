@@ -1,0 +1,2 @@
+model,weather,intensity,episodes,successes,success_rate,wilson95_low,wilson95_high,crashes,off_road,timeouts,mean_route_completion,mean_speed_mps,mean_hard_braking_events,mean_estimated_wh_per_km,successful_wh_per_km_n,successful_mean_estimated_wh_per_km,mean_front_depth_valid_fraction,mean_caution,v4_reference_mean_caution
+PPO_DAggerInit_v4_threshold_caution_on,fog,0.6,50,46,0.92,0.8116149745493629,0.9684509967442093,4,0,0,0.965682281083466,6.483862662526468,0.98,69.32758242564385,46,67.63490363390083,0.4413029019913447,0.6047745983473087,0.6
