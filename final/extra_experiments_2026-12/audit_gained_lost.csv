@@ -1,0 +1,9 @@
+condition,a,b,pairs,seeds_gained_by_b,seeds_lost_by_b
+clear:0.0,DAgger,PPO (dagger_ppo.py),50,12,0
+fog:0.3,DAgger,PPO (dagger_ppo.py),50,4,0
+fog:0.6,DAgger,PPO (dagger_ppo.py),50,0,0
+fog:1.0,DAgger,PPO (dagger_ppo.py),50,1,0
+rain:0.3,DAgger,PPO (dagger_ppo.py),50,7,0
+rain:0.6,DAgger,PPO (dagger_ppo.py),50,0,0
+rain:1.0,DAgger,PPO (dagger_ppo.py),50,1,0
+pooled,DAgger,PPO (dagger_ppo.py),350,25,0
