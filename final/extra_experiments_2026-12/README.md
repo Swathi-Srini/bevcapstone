@@ -32,6 +32,6 @@ machine drift.
 
 ## Status and run order
 Done on the first machine: IDM no cap, IDM capped, oracle caution rain 0.3 (50/50 each; IDM 350 episodes each).
-**Fixed c = 0.5 (350 episodes) is handed to a second machine:** see `HANDOFF_fixedc05.md`. It was not started here.
+**Fixed c = 0.5 (350 episodes) is split:** seeds 32000-32009 here (`run_fixedc05_part.ps1`), seeds 32010-32049 on a second machine (`HANDOFF_fixedc05.md`); merge with `merge_fixedc05.py`.
 `results_summary.*` currently has no fixed-caution rows; rerun `task_c_compare.py` after those results are added.
 `run_extra_queue.ps1` is the queue used here (IDM, oracle, then fixed c).
