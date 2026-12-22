@@ -25,10 +25,10 @@ def fmt(v, f):
 
 def md(model):
     s = t[t.model == model]
-    out = [f"### {model}", "", "| condition | n | success % [Wilson 95% CI] | coll / off-road / timeout | speed m/s | Wh/km | hard brakes / ep |", "|---|---|---|---|---|---|---|"]
+    out = [f"### {model}", "", "| condition | n | success % [Wilson 95% CI] | coll / off-road / timeout | speed m/s | Wh/km (all episodes) | Wh/km (successful episodes) | hard brakes / ep |", "|---|---|---|---|---|---|---|---|"]
     for _, r in s.iterrows():
         out.append(f"| {r.condition} | {r.episodes} | {r.success_pct:.1f} [{r.wilson_lo:.1f}, {r.wilson_hi:.1f}] | {r.collision} / {r.off_road} / {r.timeout} | "
-                   f"{r.mean_speed:.2f} | {r.wh_per_km_all:.1f} | {fmt(r.hard_brake_events, '.2f')} |")
+                   f"{r.mean_speed:.2f} | {r.wh_per_km_all:.1f} | {fmt(r.wh_per_km_success, '.1f')} | {fmt(r.hard_brake_events, '.2f')} |")
     return out + [""]
 
 
