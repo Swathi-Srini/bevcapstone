@@ -41,8 +41,12 @@ def load_all():
             frames.append(_std(p, model))
     for p in sorted(glob.glob(str(OUTPUTS / "bc_clear_fixedcam_50seed" / "*" / "*.csv"))):
         frames.append(_bc(p, "BC (clear, fixed cam)"))
-    for p in glob.glob(str(OUTPUTS / "sparse_BC_005train_50seed" / "all_350_episode_results.csv")):
+    # BC sparse: the refit model (bc_sparse_fixedcam_5eps.pt, camera-pose fix), 10-seed chunks per condition.  This is Table I's BC sparse row.
+    for p in sorted(glob.glob(str(OUTPUTS / "bc_sparse_fixedcam_50seed" / "*" / "*.csv"))):
         frames.append(_bc(p, "BC (sparse traffic)"))
+    # Old pre-fix BC sparse model: kept on disk, listed only so the audit can show it is not the paper's row.
+    for p in glob.glob(str(OUTPUTS / "sparse_BC_005train_50seed" / "all_350_episode_results.csv")):
+        frames.append(_bc(p, "BC sparse (pre-fix, not used)"))
     d = pd.concat(frames, ignore_index=True)
     d = d[d.seed.isin(SEEDS)].drop_duplicates(["model", "condition", "seed"])
     d["success"] = (d.outcome == "success").astype(int)
@@ -64,6 +68,7 @@ def summarize(g):
     return dict(episodes=n, successes=k, success_pct=100 * k / n if n else float("nan"), wilson_lo=lo, wilson_hi=hi,
                 collision=int((g.outcome == "crash").sum()), off_road=int((g.outcome == "off_road").sum()),
                 timeout=int((g.outcome == "timeout").sum()), mean_speed=g.mean_speed.mean(), wh_per_km_all=g.wh_per_km.mean(),
+                wh_per_km_success=g.loc[g.success == 1, "wh_per_km"].mean(),
                 hard_brake_events=g.hard_brake_events.mean())
 
 
