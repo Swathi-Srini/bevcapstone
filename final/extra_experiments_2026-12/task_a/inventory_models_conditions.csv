@@ -22,9 +22,15 @@ PPO5000_legacy,rain:0.6,50,32000,32049,bev_policy/outputs/final_paired_50seed_00
 PPO5000_legacy,rain:1.0,50,32000,32049,bev_policy/outputs/final_paired_50seed_005/PPO_5000/rain_1.00/rain_level_1.00_traffic_0.05_visibility_default_seed_32000_n_50.csv
 PPO_final_rs001,clear:0.0,50,32000,32049,bev_policy/outputs/ppo_v4_rs001_clear_fog03/episodes_raw.csv
 PPO_final_rs001,fog:0.3,50,32000,32049,bev_policy/outputs/ppo_v4_rs001_clear_fog03/episodes_raw.csv
+PPO_final_rs001,fog:0.6,50,32000,32049,bev_policy/outputs/ppo_v4_rs001_fog06/episodes_raw.csv
+PPO_final_rs001,fog:1.0,50,32000,32049,bev_policy/outputs/ppo_v4_rs001_fog10/episodes_raw.csv
+PPO_final_rs001,rain:0.3,50,32000,32049,bev_policy/outputs/ppo_v4_rs001_rain_0.3/episodes_raw.csv
+PPO_final_rs001,rain:0.6,50,32000,32049,bev_policy/outputs/ppo_v4_rs001_rain_0.6/episodes_raw.csv
+PPO_final_rs001,rain:1.0,50,32000,32049,bev_policy/outputs/ppo_v4_rs001_rain_1.0/episodes_raw.csv
 PPO_v1_v4,fog:0.3,50,32000,32049,bev_policy/outputs/ppo_from_modelB_dagger_v1_v4_fog_rain_50seed/episodes_raw.csv
 PPO_v1_v4,fog:0.6,50,32000,32049,bev_policy/outputs/ppo_from_modelB_dagger_v1_v4_fog_rain_50seed/episodes_raw.csv
 PPO_v1_v4,fog:1.0,50,32000,32049,bev_policy/outputs/ppo_from_modelB_dagger_v1_v4_fog_rain_50seed/episodes_raw.csv
 PPO_v1_v4,rain:0.3,50,32000,32049,bev_policy/outputs/ppo_from_modelB_dagger_v1_v4_fog_rain_50seed/episodes_raw.csv
-PPO_v1_v4,rain:0.6,1,32000,32000,bev_policy/outputs/ppo_from_modelB_dagger_v1_v4_fog_rain_50seed/episodes_raw.csv
+PPO_v1_v4,rain:0.6,50,32000,32049,bev_policy/outputs/ppo_from_modelB_dagger_v1_v4_fog_rain_50seed/episodes_raw.csv
+PPO_v1_v4,rain:1.0,50,32000,32049,bev_policy/outputs/ppo_from_modelB_dagger_v1_v4_fog_rain_50seed/episodes_raw.csv
 PPO_v4_retrained,fog:0.6,20,32000,32019,bev_policy/outputs/ppo_from_modelB_dagger_v4_retrained_50seed_fog06_fog10/episodes_raw.csv
