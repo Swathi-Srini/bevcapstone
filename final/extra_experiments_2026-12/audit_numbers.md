@@ -75,6 +75,14 @@ Sources: DAgger = final/modelB_refit4_confirmatory_50seeds_2026-11-27; PPO = bev
 | rain:1.0 | 10 | 80.0 [49.0, 94.3] | 1 / 0 / 1 | 6.19 | 82.6 | 74.3 | 3.20 |
 | pooled | 70 | 80.0 [69.2, 87.7] | 7 / 0 / 7 | 6.19 | 81.5 | 74.7 | 3.19 |
 
+### PPO (DAgger harness)
+
+| condition | n | success % [Wilson 95% CI] | coll / off-road / timeout | speed m/s | Wh/km (all episodes) | Wh/km (successful episodes) | hard brakes / ep |
+|---|---|---|---|---|---|---|---|
+| clear:0.0 | 50 | 88.0 [76.2, 94.4] | 6 / 0 / 0 | 8.01 | 91.8 | 87.4 | 2.02 |
+| rain:0.3 | 50 | 94.0 [83.8, 97.9] | 3 / 0 / 0 | 7.61 | 94.1 | 90.7 | 2.42 |
+| pooled | 100 | 91.0 [83.8, 95.2] | 9 / 0 / 0 | 7.81 | 93.0 | 89.1 | 2.22 |
+
 ### BC (clear, fixed cam)
 
 | condition | n | success % [Wilson 95% CI] | coll / off-road / timeout | speed m/s | Wh/km (all episodes) | Wh/km (successful episodes) | hard brakes / ep |
@@ -128,6 +136,9 @@ gained = PPO succeeded where DAgger did not; lost = DAgger succeeded where PPO d
 | PPO (dagger_ppo.py) | rain:0.6 | 50 | 0 | 0 |
 | PPO (dagger_ppo.py) | rain:1.0 | 50 | 1 | 0 |
 | PPO (dagger_ppo.py) | pooled | 350 | 25 | 0 |
+| PPO (DAgger harness) | clear:0.0 | 50 | 12 | 0 |
+| PPO (DAgger harness) | rain:0.3 | 50 | 7 | 0 |
+| PPO (DAgger harness) | pooled | 100 | 19 | 0 |
 
 ## Consistency with results_summary.csv
 
