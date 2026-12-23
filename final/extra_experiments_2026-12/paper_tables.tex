@@ -43,6 +43,10 @@ PPO (dagger_ppo.py) & Rain 0.6 & 94.0 [83.8, 97.9] & 3/0/0 & 6.52 & 72.7 & 1.08 
 PPO (dagger_ppo.py) & Rain 1.0 & 96.0 [86.5, 98.9] & 2/0/0 & 5.49 & 59.0 & 0.84 \\
 PPO (dagger_ppo.py) & All conditions & 92.9 [89.7, 95.1] & 25/0/0 & 6.70 & 75.2 & 1.41 \\
 \midrule
+PPO (DAgger harness) & Clear & 88.0 [76.2, 94.4] & 6/0/0 & 8.01 & 91.8 & 2.02 \\
+PPO (DAgger harness) & Rain 0.3 & 94.0 [83.8, 97.9] & 3/0/0 & 7.61 & 94.1 & 2.42 \\
+PPO (DAgger harness) & All conditions & 91.0 [83.8, 95.2] & 9/0/0 & 7.81 & 93.0 & 2.22 \\
+\midrule
 
 % ===== DAgger vs PPO: seeds gained / lost (paired on seed) =====
 % PPO variant & Condition & Pairs & Gained & Lost \\
@@ -54,36 +58,39 @@ PPO (dagger_ppo.py) & Rain 0.3 & 50 & 7 & 0 \\
 PPO (dagger_ppo.py) & Rain 0.6 & 50 & 0 & 0 \\
 PPO (dagger_ppo.py) & Rain 1.0 & 50 & 1 & 0 \\
 PPO (dagger_ppo.py) & All conditions & 350 & 25 & 0 \\
+PPO (DAgger harness) & Clear & 50 & 12 & 0 \\
+PPO (DAgger harness) & Rain 0.3 & 50 & 7 & 0 \\
+PPO (DAgger harness) & All conditions & 100 & 19 & 0 \\
 
 % ===== Panel: mean speed (m/s) =====
-% Condition & DAgger & PPO (dagger_ppo.py) & IDM capped & IDM no cap & Oracle c & Fixed c=0.5 \\
-Clear & 6.06 & 8.01 & 7.54 & 7.55 & -- & 6.19 \\
-Fog 0.3 & 6.68 & 7.26 & 6.94 & 7.55 & -- & 6.19 \\
-Fog 0.6 & 6.48 & 6.48 & 6.29 & 7.55 & -- & 6.19 \\
-Fog 1.0 & 5.48 & 5.50 & 5.37 & 7.55 & -- & 6.19 \\
-Rain 0.3 & 6.68 & 7.61 & 7.18 & 7.55 & 6.60 & 6.19 \\
-Rain 0.6 & 6.51 & 6.52 & 6.31 & 7.55 & -- & 6.19 \\
-Rain 1.0 & 5.48 & 5.49 & 5.37 & 7.55 & -- & 6.19 \\
-All conditions & 6.20 & 6.70 & 6.43 & 7.55 & 6.60 & 6.19 \\
+% Condition & DAgger & PPO (dagger_ppo.py) & PPO (DAgger harness) & IDM capped & IDM no cap & Oracle c & Fixed c=0.5 \\
+Clear & 6.06 & 8.01 & 8.01 & 7.54 & 7.55 & -- & 6.19 \\
+Fog 0.3 & 6.68 & 7.26 & -- & 6.94 & 7.55 & -- & 6.19 \\
+Fog 0.6 & 6.48 & 6.48 & -- & 6.29 & 7.55 & -- & 6.19 \\
+Fog 1.0 & 5.48 & 5.50 & -- & 5.37 & 7.55 & -- & 6.19 \\
+Rain 0.3 & 6.68 & 7.61 & 7.61 & 7.18 & 7.55 & 6.60 & 6.19 \\
+Rain 0.6 & 6.51 & 6.52 & -- & 6.31 & 7.55 & -- & 6.19 \\
+Rain 1.0 & 5.48 & 5.49 & -- & 5.37 & 7.55 & -- & 6.19 \\
+All conditions & 6.20 & 6.70 & 7.81 & 6.43 & 7.55 & 6.60 & 6.19 \\
 
 % ===== Panel: energy (Wh/km) =====
-% Condition & DAgger & PPO (dagger_ppo.py) & IDM capped & IDM no cap & Oracle c & Fixed c=0.5 \\
-Clear & 115.3 & 91.8 & 74.9 & 74.9 & -- & 81.6 \\
-Fog 0.3 & 89.7 & 80.9 & 64.0 & 74.9 & -- & 81.2 \\
-Fog 0.6 & 69.1 & 69.3 & 56.9 & 74.9 & -- & 81.2 \\
-Fog 1.0 & 55.2 & 58.2 & 48.1 & 74.9 & -- & 80.5 \\
-Rain 0.3 & 111.0 & 94.3 & 78.1 & 74.9 & 86.7 & 81.0 \\
-Rain 0.6 & 74.3 & 72.7 & 58.8 & 74.9 & -- & 82.3 \\
-Rain 1.0 & 56.6 & 59.0 & 48.7 & 74.9 & -- & 82.6 \\
-All conditions & 81.6 & 75.2 & 61.3 & 74.9 & 86.7 & 81.5 \\
+% Condition & DAgger & PPO (dagger_ppo.py) & PPO (DAgger harness) & IDM capped & IDM no cap & Oracle c & Fixed c=0.5 \\
+Clear & 115.3 & 91.8 & 91.8 & 74.9 & 74.9 & -- & 81.6 \\
+Fog 0.3 & 89.7 & 80.9 & -- & 64.0 & 74.9 & -- & 81.2 \\
+Fog 0.6 & 69.1 & 69.3 & -- & 56.9 & 74.9 & -- & 81.2 \\
+Fog 1.0 & 55.2 & 58.2 & -- & 48.1 & 74.9 & -- & 80.5 \\
+Rain 0.3 & 111.0 & 94.3 & 94.1 & 78.1 & 74.9 & 86.7 & 81.0 \\
+Rain 0.6 & 74.3 & 72.7 & -- & 58.8 & 74.9 & -- & 82.3 \\
+Rain 1.0 & 56.6 & 59.0 & -- & 48.7 & 74.9 & -- & 82.6 \\
+All conditions & 81.6 & 75.2 & 93.0 & 61.3 & 74.9 & 86.7 & 81.5 \\
 
 % ===== Panel: hard-brake events per episode =====
-% Condition & DAgger & PPO (dagger_ppo.py) & IDM capped & IDM no cap & Oracle c & Fixed c=0.5 \\
-Clear & 4.96 & 2.14 & 0.44 & 0.64 & -- & 3.30 \\
-Fog 0.3 & 3.58 & 1.48 & 0.34 & 0.64 & -- & 3.30 \\
-Fog 0.6 & 2.34 & 0.98 & 0.18 & 0.64 & -- & 3.20 \\
-Fog 1.0 & 1.60 & 0.86 & 0.20 & 0.64 & -- & 3.10 \\
-Rain 0.3 & 5.80 & 2.50 & 0.90 & 0.64 & 3.98 & 3.00 \\
-Rain 0.6 & 2.88 & 1.08 & 0.20 & 0.64 & -- & 3.20 \\
-Rain 1.0 & 1.56 & 0.84 & 0.18 & 0.64 & -- & 3.20 \\
-All conditions & 3.25 & 1.41 & 0.35 & 0.64 & 3.98 & 3.19 \\
+% Condition & DAgger & PPO (dagger_ppo.py) & PPO (DAgger harness) & IDM capped & IDM no cap & Oracle c & Fixed c=0.5 \\
+Clear & 4.96 & 2.14 & 2.02 & 0.44 & 0.64 & -- & 3.30 \\
+Fog 0.3 & 3.58 & 1.48 & -- & 0.34 & 0.64 & -- & 3.30 \\
+Fog 0.6 & 2.34 & 0.98 & -- & 0.18 & 0.64 & -- & 3.20 \\
+Fog 1.0 & 1.60 & 0.86 & -- & 0.20 & 0.64 & -- & 3.10 \\
+Rain 0.3 & 5.80 & 2.50 & 2.42 & 0.90 & 0.64 & 3.98 & 3.00 \\
+Rain 0.6 & 2.88 & 1.08 & -- & 0.20 & 0.64 & -- & 3.20 \\
+Rain 1.0 & 1.56 & 0.84 & -- & 0.18 & 0.64 & -- & 3.20 \\
+All conditions & 3.25 & 1.41 & 2.22 & 0.35 & 0.64 & 3.98 & 3.19 \\
