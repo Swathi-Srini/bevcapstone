@@ -46,7 +46,8 @@ def add_raw(path, label, keep=None):
     frames.append(t)
 
 add_raw("final/modelB_refit4_confirmatory_50seeds_2026-11-27/episodes_raw.csv", "DAgger")
-add_raw("bev_policy/outputs/ppo_v4_rs001_clear_fog03/episodes_raw.csv", "PPO_final_rs001")
+for run in ["clear_fog03", "fog06", "fog10", "rain_0.3", "rain_0.6", "rain_1.0"]:
+    add_raw(f"bev_policy/outputs/ppo_v4_rs001_{run}/episodes_raw.csv", "PPO_final_rs001")
 add_raw("bev_policy/outputs/ppo_from_modelB_dagger_v1_v4_fog_rain_50seed/episodes_raw.csv", "PPO_v1_v4")
 add_raw("bev_policy/outputs/ppo_from_modelB_dagger_v4_retrained_50seed_fog06_fog10/episodes_raw.csv", "PPO_v4_retrained")
 
@@ -215,13 +216,13 @@ def fmt(r, k, d=2):
     return f"{r[k+'_diff']:+.{d}f} [{r[k+'_lo']:+.{d}f}, {r[k+'_hi']:+.{d}f}] (n={int(r[k+'_n'])})"
 L = ["# Task A summary (existing data only, no simulator)", "",
      "Seeds 32000-32049; paired on seed; bootstrap = 10,000 paired resamples; McNemar = exact binomial.",
-     "Model labels: DAgger = B_refit4 confirmatory run; PPO_final_rs001 = ppo_from_modelB_dagger_v4_rs001 (only clear and fog 0.3 exist);",
-     "PPO_v1_v4 = EARLIER checkpoint ppo_from_modelB_dagger_v1 with v4 estimator (fog 0.3/0.6/1.0, rain 0.3 only);",
+     "Model labels: DAgger = B_refit4 confirmatory run; PPO_final_rs001 = ppo_from_modelB_dagger_v4_rs001 (all seven conditions);",
+     "PPO_v1_v4 = EARLIER checkpoint ppo_from_modelB_dagger_v1 with v4 estimator (no clear run; see coverage table);",
      "BC_legacy / PPO5000_legacy = older final_paired_50seed_005 runs (no route-completion, hard-braking or caution columns).",
      "`wh_per_km_ALL_episodes` = all shared seeds; `wh_per_km_SUCCESS_ONLY` = seeds where BOTH models succeeded.", "",
      "## Coverage (episodes on disk)", "",
      md(inv.pivot(index="model", columns="condition", values="episodes").reindex(columns=COND_ORDER).fillna(0).astype(int)), "",
-     "## PPO_final_rs001 vs DAgger (the only conditions where both exist)", ""]
+     "## PPO_final_rs001 vs DAgger (all seven conditions)", ""]
 for _, r in pw[(pw.model_a == "DAgger") & (pw.model_b == "PPO_final_rs001") | (pw.model_a == "PPO_final_rs001") & (pw.model_b == "DAgger")].iterrows():
     L += [f"### {r.condition}: {r.model_a} minus {r.model_b}, n={r.n_paired}",
           f"- success {r.success_a:.2f} vs {r.success_b:.2f}, diff {r.success_diff_a_minus_b:+.2f}, McNemar exact p={r.mcnemar_exact_p:.3f} ({r.a_only_success} vs {r.b_only_success} discordant)",

@@ -17,25 +17,51 @@ fog:0.3,PPO5000_legacy,PPO_v1_v4,9,5,1,13,0.07692307692307693,32017
 fog:0.3,PPO_final_rs001,PPO_v1_v4,5,5,4,6,0.6666666666666666,32017 32020 32028 32042
 fog:0.6,BC_legacy,DAgger,7,4,0,11,0.0,
 fog:0.6,BC_legacy,PPO5000_legacy,7,10,4,13,0.3076923076923077,32004 32017 32021 32033
+fog:0.6,BC_legacy,PPO_final_rs001,7,4,0,11,0.0,
 fog:0.6,BC_legacy,PPO_v1_v4,7,4,0,11,0.0,
 fog:0.6,DAgger,PPO5000_legacy,4,10,0,14,0.0,
+fog:0.6,DAgger,PPO_final_rs001,4,4,4,4,1.0,32001 32009 32020 32028
 fog:0.6,DAgger,PPO_v1_v4,4,4,4,4,1.0,32001 32009 32020 32028
+fog:0.6,PPO5000_legacy,PPO_final_rs001,10,4,0,14,0.0,
 fog:0.6,PPO5000_legacy,PPO_v1_v4,10,4,0,14,0.0,
+fog:0.6,PPO_final_rs001,PPO_v1_v4,4,4,4,4,1.0,32001 32009 32020 32028
 fog:1.0,BC_legacy,DAgger,7,3,0,10,0.0,
 fog:1.0,BC_legacy,PPO5000_legacy,7,12,4,15,0.26666666666666666,32004 32017 32019 32021
+fog:1.0,BC_legacy,PPO_final_rs001,7,2,0,9,0.0,
 fog:1.0,BC_legacy,PPO_v1_v4,7,3,0,10,0.0,
 fog:1.0,DAgger,PPO5000_legacy,3,12,0,15,0.0,
+fog:1.0,DAgger,PPO_final_rs001,3,2,2,3,0.6666666666666666,32001 32009
 fog:1.0,DAgger,PPO_v1_v4,3,3,2,4,0.5,32001 32009
+fog:1.0,PPO5000_legacy,PPO_final_rs001,12,2,0,14,0.0,
 fog:1.0,PPO5000_legacy,PPO_v1_v4,12,3,0,15,0.0,
+fog:1.0,PPO_final_rs001,PPO_v1_v4,2,3,2,3,0.6666666666666666,32001 32009
 rain:0.3,BC_legacy,DAgger,7,4,4,7,0.5714285714285714,32004 32017 32019 32042
 rain:0.3,BC_legacy,PPO5000_legacy,7,7,5,9,0.5555555555555556,32004 32017 32019 32021 32033
+rain:0.3,BC_legacy,PPO_final_rs001,7,3,3,7,0.42857142857142855,32004 32017 32042
 rain:0.3,BC_legacy,PPO_v1_v4,7,5,3,9,0.3333333333333333,32017 32019 32042
 rain:0.3,DAgger,PPO5000_legacy,4,7,3,8,0.375,32004 32017 32019
+rain:0.3,DAgger,PPO_final_rs001,4,3,3,4,0.75,32004 32017 32042
 rain:0.3,DAgger,PPO_v1_v4,4,5,3,6,0.5,32017 32019 32042
+rain:0.3,PPO5000_legacy,PPO_final_rs001,7,3,2,8,0.25,32004 32017
 rain:0.3,PPO5000_legacy,PPO_v1_v4,7,5,2,10,0.2,32017 32019
+rain:0.3,PPO_final_rs001,PPO_v1_v4,3,5,2,6,0.3333333333333333,32017 32042
 rain:0.6,BC_legacy,DAgger,6,3,0,9,0.0,
 rain:0.6,BC_legacy,PPO5000_legacy,6,8,4,10,0.4,32004 32017 32021 32033
+rain:0.6,BC_legacy,PPO_final_rs001,6,3,0,9,0.0,
+rain:0.6,BC_legacy,PPO_v1_v4,6,4,0,10,0.0,
 rain:0.6,DAgger,PPO5000_legacy,3,8,0,11,0.0,
+rain:0.6,DAgger,PPO_final_rs001,3,3,3,3,1.0,32009 32020 32028
+rain:0.6,DAgger,PPO_v1_v4,3,4,3,4,0.75,32009 32020 32028
+rain:0.6,PPO5000_legacy,PPO_final_rs001,8,3,0,11,0.0,
+rain:0.6,PPO5000_legacy,PPO_v1_v4,8,4,0,12,0.0,
+rain:0.6,PPO_final_rs001,PPO_v1_v4,3,4,3,4,0.75,32009 32020 32028
 rain:1.0,BC_legacy,DAgger,8,3,0,11,0.0,
 rain:1.0,BC_legacy,PPO5000_legacy,8,10,5,13,0.38461538461538464,32004 32017 32019 32021 32033
+rain:1.0,BC_legacy,PPO_final_rs001,8,2,0,10,0.0,
+rain:1.0,BC_legacy,PPO_v1_v4,8,3,0,11,0.0,
 rain:1.0,DAgger,PPO5000_legacy,3,10,0,13,0.0,
+rain:1.0,DAgger,PPO_final_rs001,3,2,2,3,0.6666666666666666,32001 32009
+rain:1.0,DAgger,PPO_v1_v4,3,3,2,4,0.5,32001 32009
+rain:1.0,PPO5000_legacy,PPO_final_rs001,10,2,0,12,0.0,
+rain:1.0,PPO5000_legacy,PPO_v1_v4,10,3,0,13,0.0,
+rain:1.0,PPO_final_rs001,PPO_v1_v4,2,3,2,3,0.6666666666666666,32001 32009

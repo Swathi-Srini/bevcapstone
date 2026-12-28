@@ -67,6 +67,7 @@ sources = {
     "IDM capped (privileged)": glob.glob(str(OUTPUTS / "idm_capped_*" / "episodes_raw.csv")),
     "IDM no cap (privileged)": glob.glob(str(OUTPUTS / "idm_nocap_*" / "episodes_raw.csv")),
     "Oracle c": glob.glob(str(OUTPUTS / "oracle_*" / "episodes_raw.csv")),
+    "PPO in DAgger harness": glob.glob(str(OUTPUTS / "ppo_in_daggerharness_*" / "episodes_raw.csv")),
 }
 # earlier oracle / noisy runs from run_task_b.ps1 (dagger_ppo harness), one group per run type
 for p in glob.glob(str(HERE / "task_b" / "*" / "episodes_raw.csv")):
@@ -130,9 +131,42 @@ lines = ["# Extra experiments: results", "",
 for title, names in [("Experiment 1: fixed caution", ["Fixed c=0.5"]),
                      ("Experiment 2: IDM baseline", ["IDM capped (privileged)", "IDM no cap (privileged)"]),
                      ("Experiment 3: oracle caution", ["Oracle c"] + [m for m in models if m.startswith("Old ")]),
+                     ("Experiment 4: PPO inside the DAgger evaluator (clear, rain 0.3)", ["PPO in DAgger harness"]),
                      ("Reference: new PPO", ["New PPO rs001 (other harness)"])]:
     lines += [f"## {title}", ""] + table([ref] + names if title.startswith("Experiment") else [ref] + names) + [""]
 (HERE / "results_summary.md").write_text("\n".join(lines), encoding="utf-8")
 
 short = res[res.condition == "pooled"][["model", "episodes", "success_pct", "mean_speed"]]
 print(short.to_string(index=False))
+
+
+# ---- PPO inside the DAgger evaluator: like-for-like vs DAgger, and vs the earlier PPO run (other script) ----
+H, OLD = "PPO in DAgger harness", "New PPO rs001 (other harness)"
+if H in models:
+    h, old = models[H], models[OLD]
+    conds_h = [c for c in ORDER if c in set(h.condition)]
+    rows2 = []
+    for cond in conds_h + ["pooled"]:
+        sel = (lambda d: d) if cond == "pooled" else (lambda d, c=cond: d[d.condition == c])
+        hh = sel(h)
+        for other_name, full in (("DAgger", dagger), ("PPO other harness", old)):
+            other = sel(full[full.condition.isin(conds_h)])
+            other = other[other.seed.isin(hh.seed)] if cond != "pooled" else other.merge(hh[["condition", "seed"]], on=["condition", "seed"])
+            n, x, y, p = mcnemar(other, hh)            # x = other-only successes, y = PPO-in-harness-only successes
+            both = hh.merge(other, on=["condition", "seed"], suffixes=("_h", "_o"))
+            rows2.append(dict(condition=cond, vs=other_name, pairs=n, vs_only_success=x, ppo_harness_only_success=y, mcnemar_p=p,
+                              ppo_harness_success_pct=100 * (both.outcome_h == "success").mean(), vs_success_pct=100 * (both.outcome_o == "success").mean(),
+                              speed_diff=(both.mean_speed_h - both.mean_speed_o).mean(), wh_per_km_diff=(both.wh_per_km_h - both.wh_per_km_o).mean(),
+                              hard_brakes_diff=(both.hard_brake_events_h - both.hard_brake_events_o).mean()))
+    r2 = pd.DataFrame(rows2)
+    r2.to_csv(HERE / "results_ppo_in_dagger_harness.csv", index=False)
+    md2 = ["", "## PPO inside the DAgger evaluator: paired comparisons", "",
+           "Same seeds; 'diff' = PPO-in-DAgger-harness minus the other model, means over all episodes of the shared seeds. McNemar exact, unadjusted (2 conditions).",
+           "Caveat: the PPO was trained in the other script's environment, so it runs slightly outside its training conditions here.", "",
+           "| condition | vs | pairs | other-only / PPO-harness-only successes | McNemar p | success % (PPO harness vs other) | speed diff | Wh/km diff | hard brakes diff |", "|---|---|---|---|---|---|---|---|---|"]
+    for _, r in r2.iterrows():
+        md2.append(f"| {r.condition} | {r.vs} | {r.pairs} | {r.vs_only_success} / {r.ppo_harness_only_success} | {r.mcnemar_p:.3f} | "
+                   f"{r.ppo_harness_success_pct:.1f} vs {r.vs_success_pct:.1f} | {r.speed_diff:+.2f} | {r.wh_per_km_diff:+.1f} | {r.hard_brakes_diff:+.2f} |")
+    with open(HERE / "results_summary.md", "a", encoding="utf-8") as fh:
+        fh.write("\n".join(md2) + "\n")
+    print("\n" + r2[["condition", "vs", "pairs", "ppo_harness_success_pct", "vs_success_pct", "mcnemar_p"]].to_string(index=False))
