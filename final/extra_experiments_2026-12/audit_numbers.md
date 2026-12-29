@@ -142,44 +142,4 @@ gained = PPO succeeded where DAgger did not; lost = DAgger succeeded where PPO d
 
 ## Consistency with results_summary.csv
 
-40 difference(s):
-- Fixed c=0.5 clear:0.0: success_pct results_summary=80.0 audit=88.0
-- Fixed c=0.5 clear:0.0: mean_speed results_summary=6.188249574859566 audit=6.5550266112454265
-- Fixed c=0.5 clear:0.0: wh_per_km_all results_summary=81.57145521570094 audit=72.75491897500301
-- Fixed c=0.5 clear:0.0: hard_brake_events results_summary=3.3 audit=2.82
-- Fixed c=0.5 clear:0.0: episodes results_summary=10 audit=50
-- Fixed c=0.5 fog:0.3: success_pct results_summary=80.0 audit=88.0
-- Fixed c=0.5 fog:0.3: mean_speed results_summary=6.188493527549405 audit=6.4480777576426895
-- Fixed c=0.5 fog:0.3: wh_per_km_all results_summary=81.18255211990592 audit=72.88337200772969
-- Fixed c=0.5 fog:0.3: hard_brake_events results_summary=3.3 audit=2.92
-- Fixed c=0.5 fog:0.3: episodes results_summary=10 audit=50
-- Fixed c=0.5 fog:0.6: success_pct results_summary=80.0 audit=88.0
-- Fixed c=0.5 fog:0.6: mean_speed results_summary=6.18851555226351 audit=6.555499853831675
-- Fixed c=0.5 fog:0.6: wh_per_km_all results_summary=81.24222063051684 audit=72.8209858224258
-- Fixed c=0.5 fog:0.6: hard_brake_events results_summary=3.2 audit=2.8
-- Fixed c=0.5 fog:0.6: episodes results_summary=10 audit=50
-- Fixed c=0.5 fog:1.0: success_pct results_summary=80.0 audit=90.0
-- Fixed c=0.5 fog:1.0: mean_speed results_summary=6.190916311575561 audit=6.669290161767925
-- Fixed c=0.5 fog:1.0: wh_per_km_all results_summary=80.49299259145218 audit=71.7830414187742
-- Fixed c=0.5 fog:1.0: hard_brake_events results_summary=3.1 audit=2.74
-- Fixed c=0.5 fog:1.0: episodes results_summary=10 audit=50
-- Fixed c=0.5 rain:0.3: success_pct results_summary=80.0 audit=88.0
-- Fixed c=0.5 rain:0.3: mean_speed results_summary=6.188297162562344 audit=6.555105240106612
-- Fixed c=0.5 rain:0.3: wh_per_km_all results_summary=81.00895081814008 audit=72.99772804889102
-- Fixed c=0.5 rain:0.3: hard_brake_events results_summary=3.0 audit=2.78
-- Fixed c=0.5 rain:0.3: episodes results_summary=10 audit=50
-- Fixed c=0.5 rain:0.6: success_pct results_summary=80.0 audit=88.0
-- Fixed c=0.5 rain:0.6: mean_speed results_summary=6.187325494446671 audit=6.554985330034661
-- Fixed c=0.5 rain:0.6: wh_per_km_all results_summary=82.2848368067384 audit=73.2092465150935
-- Fixed c=0.5 rain:0.6: hard_brake_events results_summary=3.2 audit=2.98
-- Fixed c=0.5 rain:0.6: episodes results_summary=10 audit=50
-- Fixed c=0.5 rain:1.0: success_pct results_summary=80.0 audit=88.0
-- Fixed c=0.5 rain:1.0: mean_speed results_summary=6.1888960218887314 audit=6.556223139978072
-- Fixed c=0.5 rain:1.0: wh_per_km_all results_summary=82.55580154622453 audit=73.23072709201855
-- Fixed c=0.5 rain:1.0: hard_brake_events results_summary=3.2 audit=2.86
-- Fixed c=0.5 rain:1.0: episodes results_summary=10 audit=50
-- Fixed c=0.5 pooled: success_pct results_summary=80.0 audit=88.28571428571429
-- Fixed c=0.5 pooled: mean_speed results_summary=6.188670520735112 audit=6.5563154420867225
-- Fixed c=0.5 pooled: wh_per_km_all results_summary=81.47697281838269 audit=72.8114314114194
-- Fixed c=0.5 pooled: hard_brake_events results_summary=3.185714285714285 audit=2.842857142857143
-- Fixed c=0.5 pooled: episodes results_summary=70 audit=350
+No differences.
