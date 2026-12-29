@@ -55,7 +55,7 @@ Main findings:
 - **Energy at severity 1.0** (fog / rain): DAgger 55.2 / 56.6, PPO 58.2 / 59.0, constant 71.8 / 73.2 Wh/km, i.e. 19-23% lower for the adaptive policies.
 - **PPO** raises pooled success from 85.7% to 92.9% (25 seeds gained, 0 lost; 23 of the 25 in clear, fog 0.3 and rain 0.3) and cuts hard brakes from 3.2 to 1.4 per episode. In clear weather it drives faster (8.0 m/s) and uses 26% more estimated energy than a constant policy (91.8 vs 72.8 Wh/km). We read its gain as better driving, not a weather effect.
 - **IDM** (privileged) reaches 95.7%, above both learned policies. Without the speed cap it shows no weather response (96.0%, 7.55 m/s).
-- **BC baselines** reach 34-54% and mostly fail by leaving the road. DAgger is 36-60 points above them in degraded weather.
+- **BC baselines** reach 32-54% and mostly fail by leaving the road. DAgger is 36-60 points above them in degraded weather.
 - **Oracle caution** (true severity) at rain 0.3 matched estimated caution (80%). This was run in that one condition only.
 
 ## Limitations
