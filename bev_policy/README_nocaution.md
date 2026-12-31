@@ -30,7 +30,15 @@ git pull
 (Get-FileHash bev_policy\checkpoints\ppo_nocaution_rs001.zip -Algorithm SHA256).Hash
 ```
 
-Template (one condition; `<cond>` = `fog:1.0`, `<name>` = `fog1.0`):
+All four of Laptop B's runs, with commit and push after each:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File bev_policy\run_nocaution_eval_B.ps1
+```
+
+When the results are in, `python -m bev_policy.analyze_nocaution` compares them with rs001 and BC-clear.
+
+To run one by hand instead (`<cond>` = `fog:1.0`, `<name>` = `fog1.0`):
 
 ```powershell
 python -u -m bev_policy.dagger_ppo_nocaution evaluate `

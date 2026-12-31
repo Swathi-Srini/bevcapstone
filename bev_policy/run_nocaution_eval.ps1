@@ -17,6 +17,7 @@ foreach ($r in $runs) {
     if ($LASTEXITCODE -ne 0) { throw "evaluation $($r[0]) failed; see $out/evaluation.log" }
     git add -f $out
     git commit -q -m "PPO-noCaution results: $($r[0]), $($r[2]) episodes from seed 32000" -m "Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>"
+    git pull -q --rebase origin baseline-ppo-nocaution   # Laptop B pushes to the same branch
     git push -q origin baseline-ppo-nocaution
     if ($LASTEXITCODE -ne 0) { Write-Warning "push failed after $($r[0]); push manually" }
 }
