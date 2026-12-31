@@ -123,7 +123,7 @@ class NoCautionEnv(BEVDrivingEnv):
 def load_bc(path: Path):
     saved = torch.load(path, map_location="cpu", weights_only=True)
     if (int(saved.get("in_channels", -1)) != 1 or int(saved.get("weather_dim", -1)) != 0
-            or int(saved.get("bev_pool_size", -1)) != 1):
+            or int(saved.get("bev_pool_size", 1)) != 1):
         raise ValueError("Expected a BC checkpoint with one BEV channel, no caution/weather input, pool size 1.")
     model = BEVScalarPolicy(1, 6, 0, bev_pool_size=1)
     model.load_state_dict(saved["model_state"], strict=True)
@@ -238,7 +238,8 @@ def train(args) -> int:
     for path in (zip_path, monitor_path):
         if path.exists():
             raise FileExistsError(f"{path} exists; refusing to overwrite.")
-    bc, mean, std, _ = load_bc(args.bc_checkpoint)
+    bc, mean, std, saved = load_bc(args.bc_checkpoint)
+    init_name = "no-caution camera DAgger" if "round" in saved else "camera-BEV BC"
     yolo = _yolo(args)
     conditions = parse_conditions(args.conditions)
     env = NoCautionEnv(
@@ -267,7 +268,7 @@ def train(args) -> int:
     finally:
         env.close()
     metadata = {
-        "algorithm": "PPO initialized from camera-BEV BC and anchored to frozen BC actions; no caution input",
+        "algorithm": f"PPO initialized from {init_name} and anchored to its frozen actions; no caution input",
         "bc_checkpoint": args.bc_checkpoint.as_posix(), "bc_sha256": _sha256(args.bc_checkpoint),
         "checkpoint_sha256": _sha256(zip_path),
         "scalar_mean": mean.tolist(), "scalar_std": std.tolist(), "scalar_mask": KEEP_SCALARS.tolist(),
