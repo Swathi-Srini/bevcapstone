@@ -1,0 +1,1302 @@
+Loading pretrained YOLO model: weights/yolov8n.pt
+[38;20m[INFO] Environment: MetaDriveEnv[0m
+[38;20m[INFO] MetaDrive version: 0.4.3[0m
+[38;20m[INFO] Sensors: [lidar: Lidar(), side_detector: SideDetector(), lane_line_detector: LaneLineDetector(), front_left_camera: RGBCamera(1200, 900), front_right_camera: RGBCamera(1200, 900), left_camera: RGBCamera(1200, 900), right_camera: RGBCamera(1200, 900), rear_camera: RGBCamera(1200, 900)][0m
+[38;20m[INFO] Render Mode: offscreen[0m
+[38;20m[INFO] Horizon (Max steps per agent): 600[0m
+[33;20m[WARNING] You have set norm_pixel = False, which means the observation will be uint8 values in [0, 255]. Please make sure you have parsed them later before feeding them to network! (metadrive_env.py:116)[0m
+Using cpu device
+Wrapping the env in a DummyVecEnv.
+[38;20m[INFO] Assets version: 0.4.3[0m
+[38;20m[INFO] Known Pipes: wglGraphicsPipe[0m
+[38;20m[INFO] Assets version: 0.4.3[0m
+[38;20m[INFO] Known Pipes: wglGraphicsPipe[0m
+[33;20m[WARNING] You are using too large buffer! The height is 900, and width is 1200. It may lower the sample efficiency! Consider reducing buffer size or use cuda image by set [image_on_cuda=True]. (base_camera.py:49)[0m
+[33;20m[WARNING] You are using too large buffer! The height is 900, and width is 1200. It may lower the sample efficiency! Consider reducing buffer size or use cuda image by set [image_on_cuda=True]. (base_camera.py:49)[0m
+[33;20m[WARNING] You are using too large buffer! The height is 900, and width is 1200. It may lower the sample efficiency! Consider reducing buffer size or use cuda image by set [image_on_cuda=True]. (base_camera.py:49)[0m
+[33;20m[WARNING] You are using too large buffer! The height is 900, and width is 1200. It may lower the sample efficiency! Consider reducing buffer size or use cuda image by set [image_on_cuda=True]. (base_camera.py:49)[0m
+[33;20m[WARNING] You are using too large buffer! The height is 900, and width is 1200. It may lower the sample efficiency! Consider reducing buffer size or use cuda image by set [image_on_cuda=True]. (base_camera.py:49)[0m
+[38;20m[INFO] Start Scenario Index: 10000, Num Scenarios : 20000[0m
+[38;20m[INFO] Episode ended! Scenario Index: 21219 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 15446 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 24228 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 13674 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 14213 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 16294 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 20330 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 29622 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 22252 Reason: out_of_road.[0m
+---------------------------------
+| rollout/           |          |
+|    ep_len_mean     | 49.8     |
+|    ep_rew_mean     | -193     |
+| time/              |          |
+|    fps             | 0        |
+|    iterations      | 1        |
+|    time_elapsed    | 822      |
+|    total_timesteps | 512      |
+---------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0088
+[38;20m[INFO] Episode ended! Scenario Index: 21029 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 28939 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 11633 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 19243 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 25707 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 28402 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 26545 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 19184 Reason: out_of_road.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 58.7         |
+|    ep_rew_mean          | -158         |
+| time/                   |              |
+|    fps                  | 0            |
+|    iterations           | 2            |
+|    time_elapsed         | 1460         |
+|    total_timesteps      | 1024         |
+| train/                  |              |
+|    approx_kl            | 0.0052709677 |
+|    bc_anchor_loss       | 7.58e-05     |
+|    clip_fraction        | 0.05         |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 1.65         |
+|    explained_variance   | -0.0624      |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.164        |
+|    n_updates            | 2            |
+|    policy_gradient_loss | -0.00685     |
+|    std                  | 0.1          |
+|    value_loss           | 0.547        |
+------------------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0097
+[38;20m[INFO] Episode ended! Scenario Index: 15312 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 26001 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 25937 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 18932 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 29178 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 17622 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 12184 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 25905 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 24886 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 17208 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 10154 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 15607 Reason: out_of_road.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 52.9         |
+|    ep_rew_mean          | -168         |
+| time/                   |              |
+|    fps                  | 0            |
+|    iterations           | 3            |
+|    time_elapsed         | 1996         |
+|    total_timesteps      | 1536         |
+| train/                  |              |
+|    approx_kl            | 0.0057172542 |
+|    bc_anchor_loss       | 0.000234     |
+|    clip_fraction        | 0.026        |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 1.24         |
+|    explained_variance   | 0.0486       |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.336        |
+|    n_updates            | 4            |
+|    policy_gradient_loss | -0.00166     |
+|    std                  | 0.1          |
+|    value_loss           | 0.561        |
+------------------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0101
+[38;20m[INFO] Episode ended! Scenario Index: 23865 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 17782 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 28162 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 20484 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 26119 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 15744 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 21902 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 25476 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 25161 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 28569 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 26104 Reason: out_of_road.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 51.1         |
+|    ep_rew_mean          | -175         |
+| time/                   |              |
+|    fps                  | 0            |
+|    iterations           | 4            |
+|    time_elapsed         | 2515         |
+|    total_timesteps      | 2048         |
+| train/                  |              |
+|    approx_kl            | 0.0043259314 |
+|    bc_anchor_loss       | 0.000315     |
+|    clip_fraction        | 0.0195       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 1.87         |
+|    explained_variance   | 0.13         |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.195        |
+|    n_updates            | 6            |
+|    policy_gradient_loss | 0.00146      |
+|    std                  | 0.1          |
+|    value_loss           | 0.341        |
+------------------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0075
+[38;20m[INFO] Episode ended! Scenario Index: 11287 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 20765 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 23497 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 13776 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 12171 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 10927 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 10761 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 11958 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 29254 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 29932 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 19293 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 13615 Reason: out_of_road.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 49.1         |
+|    ep_rew_mean          | -178         |
+| time/                   |              |
+|    fps                  | 0            |
+|    iterations           | 5            |
+|    time_elapsed         | 3053         |
+|    total_timesteps      | 2560         |
+| train/                  |              |
+|    approx_kl            | 0.0044548684 |
+|    bc_anchor_loss       | 0.00027      |
+|    clip_fraction        | 0.0264       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 1.65         |
+|    explained_variance   | 0.229        |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.18         |
+|    n_updates            | 8            |
+|    policy_gradient_loss | 0.00362      |
+|    std                  | 0.1          |
+|    value_loss           | 0.306        |
+------------------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0128
+[38;20m[INFO] Episode ended! Scenario Index: 27716 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 19273 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 25860 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 23893 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 21831 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 14612 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 13559 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 21470 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 11536 Reason: out_of_road.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 50.2         |
+|    ep_rew_mean          | -183         |
+| time/                   |              |
+|    fps                  | 0            |
+|    iterations           | 6            |
+|    time_elapsed         | 3552         |
+|    total_timesteps      | 3072         |
+| train/                  |              |
+|    approx_kl            | 0.0064134886 |
+|    bc_anchor_loss       | 0.000258     |
+|    clip_fraction        | 0.0156       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 1.74         |
+|    explained_variance   | 0.3          |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.132        |
+|    n_updates            | 10           |
+|    policy_gradient_loss | -0.00314     |
+|    std                  | 0.1          |
+|    value_loss           | 0.23         |
+------------------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0126
+[38;20m[INFO] Episode ended! Scenario Index: 29407 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 21278 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 11431 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 13952 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 27226 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 29713 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 23977 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 28789 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 18147 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 25911 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 25347 Reason: out_of_road.[0m
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 49.7        |
+|    ep_rew_mean          | -188        |
+| time/                   |             |
+|    fps                  | 0           |
+|    iterations           | 7           |
+|    time_elapsed         | 4107        |
+|    total_timesteps      | 3584        |
+| train/                  |             |
+|    approx_kl            | 0.007873034 |
+|    bc_anchor_loss       | 0.000518    |
+|    clip_fraction        | 0.043       |
+|    clip_range           | 0.2         |
+|    entropy_loss         | 1.53        |
+|    explained_variance   | 0.272       |
+|    learning_rate        | 1e-05       |
+|    loss                 | 0.0413      |
+|    n_updates            | 12          |
+|    policy_gradient_loss | -0.0138     |
+|    std                  | 0.1         |
+|    value_loss           | 0.286       |
+-----------------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0101
+[38;20m[INFO] Episode ended! Scenario Index: 28053 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 21786 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 29682 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 17661 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 18906 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 17881 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 26367 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 19909 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 16041 Reason: out_of_road.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 50.3         |
+|    ep_rew_mean          | -188         |
+| time/                   |              |
+|    fps                  | 0            |
+|    iterations           | 8            |
+|    time_elapsed         | 4649         |
+|    total_timesteps      | 4096         |
+| train/                  |              |
+|    approx_kl            | 0.0057855067 |
+|    bc_anchor_loss       | 0.000952     |
+|    clip_fraction        | 0.0208       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 1.53         |
+|    explained_variance   | 0.391        |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.0681       |
+|    n_updates            | 14           |
+|    policy_gradient_loss | -0.00279     |
+|    std                  | 0.1          |
+|    value_loss           | 0.16         |
+------------------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0147
+[38;20m[INFO] Episode ended! Scenario Index: 23254 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 12438 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 21585 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 26963 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 18590 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 21770 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 21087 Reason: out_of_road.[0m
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 52.2        |
+|    ep_rew_mean          | -198        |
+| time/                   |             |
+|    fps                  | 0           |
+|    iterations           | 9           |
+|    time_elapsed         | 5188        |
+|    total_timesteps      | 4608        |
+| train/                  |             |
+|    approx_kl            | 0.006127545 |
+|    bc_anchor_loss       | 0.000874    |
+|    clip_fraction        | 0.0391      |
+|    clip_range           | 0.2         |
+|    entropy_loss         | 1.35        |
+|    explained_variance   | 0.433       |
+|    learning_rate        | 1e-05       |
+|    loss                 | 0.0563      |
+|    n_updates            | 16          |
+|    policy_gradient_loss | -0.00759    |
+|    std                  | 0.1         |
+|    value_loss           | 0.208       |
+-----------------------------------------
+[38;20m[INFO] Episode ended! Scenario Index: 23557 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 13587 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 13962 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 23284 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 23031 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 20492 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 14976 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 18588 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 13714 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 21432 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 18055 Reason: out_of_road.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 51.5         |
+|    ep_rew_mean          | -198         |
+| time/                   |              |
+|    fps                  | 0            |
+|    iterations           | 10           |
+|    time_elapsed         | 5707         |
+|    total_timesteps      | 5120         |
+| train/                  |              |
+|    approx_kl            | 0.0033610717 |
+|    bc_anchor_loss       | 0.00119      |
+|    clip_fraction        | 0.0156       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 1.05         |
+|    explained_variance   | 0.321        |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.11         |
+|    n_updates            | 18           |
+|    policy_gradient_loss | -0.00705     |
+|    std                  | 0.1          |
+|    value_loss           | 0.217        |
+------------------------------------------
+[38;20m[INFO] Episode ended! Scenario Index: 10009 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 15909 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 26556 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 12159 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 20217 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 11960 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 24272 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 21392 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 13142 Reason: out_of_road.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 52.3         |
+|    ep_rew_mean          | -195         |
+| time/                   |              |
+|    fps                  | 0            |
+|    iterations           | 11           |
+|    time_elapsed         | 6424         |
+|    total_timesteps      | 5632         |
+| train/                  |              |
+|    approx_kl            | 0.0030304561 |
+|    bc_anchor_loss       | 0.000766     |
+|    clip_fraction        | 0.0146       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 1.35         |
+|    explained_variance   | 0.418        |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.127        |
+|    n_updates            | 20           |
+|    policy_gradient_loss | -0.00402     |
+|    std                  | 0.1          |
+|    value_loss           | 0.218        |
+------------------------------------------
+[38;20m[INFO] Episode ended! Scenario Index: 25354 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 22165 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 14849 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 14731 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 21692 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 11310 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 29604 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 10730 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 29229 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 15953 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 25048 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 13797 Reason: out_of_road.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 49.6         |
+|    ep_rew_mean          | -201         |
+| time/                   |              |
+|    fps                  | 0            |
+|    iterations           | 12           |
+|    time_elapsed         | 6967         |
+|    total_timesteps      | 6144         |
+| train/                  |              |
+|    approx_kl            | 0.0016891174 |
+|    bc_anchor_loss       | 0.000824     |
+|    clip_fraction        | 0.00586      |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 1.23         |
+|    explained_variance   | 0.483        |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.103        |
+|    n_updates            | 22           |
+|    policy_gradient_loss | -0.00252     |
+|    std                  | 0.1          |
+|    value_loss           | 0.21         |
+------------------------------------------
+[38;20m[INFO] Episode ended! Scenario Index: 19790 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 20490 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 10542 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 24611 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 27847 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 15189 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 15062 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 20566 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 11695 Reason: out_of_road.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 51.1         |
+|    ep_rew_mean          | -207         |
+| time/                   |              |
+|    fps                  | 0            |
+|    iterations           | 13           |
+|    time_elapsed         | 7545         |
+|    total_timesteps      | 6656         |
+| train/                  |              |
+|    approx_kl            | 0.0035766894 |
+|    bc_anchor_loss       | 0.000756     |
+|    clip_fraction        | 0.0186       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 1.58         |
+|    explained_variance   | 0.504        |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.0799       |
+|    n_updates            | 24           |
+|    policy_gradient_loss | -0.00993     |
+|    std                  | 0.1          |
+|    value_loss           | 0.199        |
+------------------------------------------
+[38;20m[INFO] Episode ended! Scenario Index: 21085 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 20995 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 15370 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 25699 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 18596 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 26939 Reason: out_of_road.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 53.2         |
+|    ep_rew_mean          | -204         |
+| time/                   |              |
+|    fps                  | 0            |
+|    iterations           | 14           |
+|    time_elapsed         | 8099         |
+|    total_timesteps      | 7168         |
+| train/                  |              |
+|    approx_kl            | 0.0016095666 |
+|    bc_anchor_loss       | 0.00116      |
+|    clip_fraction        | 0.00879      |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 1.07         |
+|    explained_variance   | 0.531        |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.104        |
+|    n_updates            | 26           |
+|    policy_gradient_loss | -0.00167     |
+|    std                  | 0.1          |
+|    value_loss           | 0.163        |
+------------------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0098
+[38;20m[INFO] Episode ended! Scenario Index: 26102 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 12408 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 24219 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 21895 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 17682 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 19053 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 13329 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 19502 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 29648 Reason: out_of_road.[0m
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 55          |
+|    ep_rew_mean          | -202        |
+| time/                   |             |
+|    fps                  | 0           |
+|    iterations           | 15          |
+|    time_elapsed         | 8667        |
+|    total_timesteps      | 7680        |
+| train/                  |             |
+|    approx_kl            | 0.005417224 |
+|    bc_anchor_loss       | 0.00117     |
+|    clip_fraction        | 0.0169      |
+|    clip_range           | 0.2         |
+|    entropy_loss         | 0.773       |
+|    explained_variance   | 0.397       |
+|    learning_rate        | 1e-05       |
+|    loss                 | 0.173       |
+|    n_updates            | 28          |
+|    policy_gradient_loss | -0.0013     |
+|    std                  | 0.1         |
+|    value_loss           | 0.382       |
+-----------------------------------------
+[38;20m[INFO] Episode ended! Scenario Index: 28404 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 13014 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 16345 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 27784 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 26287 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 20296 Reason: out_of_road.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 57.7         |
+|    ep_rew_mean          | -194         |
+| time/                   |              |
+|    fps                  | 0            |
+|    iterations           | 16           |
+|    time_elapsed         | 9154         |
+|    total_timesteps      | 8192         |
+| train/                  |              |
+|    approx_kl            | 0.0032112072 |
+|    bc_anchor_loss       | 0.00149      |
+|    clip_fraction        | 0.0137       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 0.78         |
+|    explained_variance   | 0.534        |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.11         |
+|    n_updates            | 30           |
+|    policy_gradient_loss | -0.00359     |
+|    std                  | 0.1          |
+|    value_loss           | 0.181        |
+------------------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0078
+[38;20m[INFO] Episode ended! Scenario Index: 23996 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 16893 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 20870 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 27234 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 17270 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 17490 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 24153 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 14253 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 21302 Reason: out_of_road.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 57.2         |
+|    ep_rew_mean          | -188         |
+| time/                   |              |
+|    fps                  | 0            |
+|    iterations           | 17           |
+|    time_elapsed         | 9670         |
+|    total_timesteps      | 8704         |
+| train/                  |              |
+|    approx_kl            | 0.0045028883 |
+|    bc_anchor_loss       | 0.00173      |
+|    clip_fraction        | 0.0228       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 0.595        |
+|    explained_variance   | 0.518        |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.123        |
+|    n_updates            | 32           |
+|    policy_gradient_loss | 0.00378      |
+|    std                  | 0.1          |
+|    value_loss           | 0.205        |
+------------------------------------------
+[38;20m[INFO] Episode ended! Scenario Index: 25252 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 14395 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 25477 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 15091 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 10681 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 25108 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 12967 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 25612 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 28960 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 16120 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 25984 Reason: out_of_road.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 57.1         |
+|    ep_rew_mean          | -186         |
+| time/                   |              |
+|    fps                  | 0            |
+|    iterations           | 18           |
+|    time_elapsed         | 10178        |
+|    total_timesteps      | 9216         |
+| train/                  |              |
+|    approx_kl            | 0.0025436133 |
+|    bc_anchor_loss       | 0.00146      |
+|    clip_fraction        | 0.0166       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 1.07         |
+|    explained_variance   | 0.508        |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.141        |
+|    n_updates            | 34           |
+|    policy_gradient_loss | -0.00534     |
+|    std                  | 0.1          |
+|    value_loss           | 0.273        |
+------------------------------------------
+[38;20m[INFO] Episode ended! Scenario Index: 13812 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 14014 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 10625 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 10992 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 22871 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 22939 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 16184 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 13957 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 11407 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 18183 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 23201 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 11836 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 22212 Reason: out_of_road.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 54.8         |
+|    ep_rew_mean          | -188         |
+| time/                   |              |
+|    fps                  | 0            |
+|    iterations           | 19           |
+|    time_elapsed         | 10729        |
+|    total_timesteps      | 9728         |
+| train/                  |              |
+|    approx_kl            | 0.0027836184 |
+|    bc_anchor_loss       | 0.00137      |
+|    clip_fraction        | 0.00879      |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 1.43         |
+|    explained_variance   | 0.536        |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.0661       |
+|    n_updates            | 36           |
+|    policy_gradient_loss | 0.000563     |
+|    std                  | 0.1          |
+|    value_loss           | 0.119        |
+------------------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0086
+[38;20m[INFO] Episode ended! Scenario Index: 23419 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 15639 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 22908 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 17278 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 13599 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 19197 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 19314 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 13606 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 29124 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 14238 Reason: out_of_road.[0m
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 54.1        |
+|    ep_rew_mean          | -176        |
+| time/                   |             |
+|    fps                  | 0           |
+|    iterations           | 20          |
+|    time_elapsed         | 11254       |
+|    total_timesteps      | 10240       |
+| train/                  |             |
+|    approx_kl            | 0.004837557 |
+|    bc_anchor_loss       | 0.00113     |
+|    clip_fraction        | 0.0212      |
+|    clip_range           | 0.2         |
+|    entropy_loss         | 1.72        |
+|    explained_variance   | 0.234       |
+|    learning_rate        | 1e-05       |
+|    loss                 | 0.0378      |
+|    n_updates            | 38          |
+|    policy_gradient_loss | -0.00433    |
+|    std                  | 0.1         |
+|    value_loss           | 0.111       |
+-----------------------------------------
+[38;20m[INFO] Episode ended! Scenario Index: 26231 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 24002 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 14792 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 15596 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 22779 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 10275 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 26538 Reason: out_of_road.[0m
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 55.5        |
+|    ep_rew_mean          | -172        |
+| time/                   |             |
+|    fps                  | 0           |
+|    iterations           | 21          |
+|    time_elapsed         | 11821       |
+|    total_timesteps      | 10752       |
+| train/                  |             |
+|    approx_kl            | 0.002707117 |
+|    bc_anchor_loss       | 0.00166     |
+|    clip_fraction        | 0.0107      |
+|    clip_range           | 0.2         |
+|    entropy_loss         | 1.19        |
+|    explained_variance   | 0.516       |
+|    learning_rate        | 1e-05       |
+|    loss                 | 0.114       |
+|    n_updates            | 40          |
+|    policy_gradient_loss | -0.00954    |
+|    std                  | 0.1         |
+|    value_loss           | 0.285       |
+-----------------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0085
+[38;20m[INFO] Episode ended! Scenario Index: 16870 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 23619 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 19289 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 10768 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 22261 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 24355 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 18464 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 19383 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 25812 Reason: out_of_road.[0m
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 55.7        |
+|    ep_rew_mean          | -172        |
+| time/                   |             |
+|    fps                  | 0           |
+|    iterations           | 22          |
+|    time_elapsed         | 12329       |
+|    total_timesteps      | 11264       |
+| train/                  |             |
+|    approx_kl            | 0.005056884 |
+|    bc_anchor_loss       | 0.00202     |
+|    clip_fraction        | 0.0143      |
+|    clip_range           | 0.2         |
+|    entropy_loss         | 0.724       |
+|    explained_variance   | 0.516       |
+|    learning_rate        | 1e-05       |
+|    loss                 | 0.158       |
+|    n_updates            | 42          |
+|    policy_gradient_loss | 0.000305    |
+|    std                  | 0.1         |
+|    value_loss           | 0.267       |
+-----------------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0085
+[38;20m[INFO] Episode ended! Scenario Index: 10271 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 22214 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 10312 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 12435 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 22075 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 26681 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 21759 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 13100 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 14262 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 28706 Reason: out_of_road.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 57           |
+|    ep_rew_mean          | -170         |
+| time/                   |              |
+|    fps                  | 0            |
+|    iterations           | 23           |
+|    time_elapsed         | 12886        |
+|    total_timesteps      | 11776        |
+| train/                  |              |
+|    approx_kl            | 0.0062368363 |
+|    bc_anchor_loss       | 0.00189      |
+|    clip_fraction        | 0.0312       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 0.915        |
+|    explained_variance   | 0.534        |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.0967       |
+|    n_updates            | 44           |
+|    policy_gradient_loss | -0.00404     |
+|    std                  | 0.1          |
+|    value_loss           | 0.179        |
+------------------------------------------
+[38;20m[INFO] Episode ended! Scenario Index: 10592 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 14589 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 23078 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 19476 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 23034 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 20691 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 25136 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 21968 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 29337 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 14175 Reason: out_of_road.[0m
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 56.3        |
+|    ep_rew_mean          | -164        |
+| time/                   |             |
+|    fps                  | 0           |
+|    iterations           | 24          |
+|    time_elapsed         | 13446       |
+|    total_timesteps      | 12288       |
+| train/                  |             |
+|    approx_kl            | 0.002706548 |
+|    bc_anchor_loss       | 0.00165     |
+|    clip_fraction        | 0.00781     |
+|    clip_range           | 0.2         |
+|    entropy_loss         | 1.04        |
+|    explained_variance   | 0.517       |
+|    learning_rate        | 1e-05       |
+|    loss                 | 0.122       |
+|    n_updates            | 46          |
+|    policy_gradient_loss | -0.00258    |
+|    std                  | 0.1         |
+|    value_loss           | 0.221       |
+-----------------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0087
+[38;20m[INFO] Episode ended! Scenario Index: 22476 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 19845 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 14601 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 14100 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 27223 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 19006 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 14962 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 12701 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 20587 Reason: out_of_road.[0m
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 55.4        |
+|    ep_rew_mean          | -162        |
+| time/                   |             |
+|    fps                  | 0           |
+|    iterations           | 25          |
+|    time_elapsed         | 14013       |
+|    total_timesteps      | 12800       |
+| train/                  |             |
+|    approx_kl            | 0.008728791 |
+|    bc_anchor_loss       | 0.00186     |
+|    clip_fraction        | 0.026       |
+|    clip_range           | 0.2         |
+|    entropy_loss         | 1.2         |
+|    explained_variance   | 0.554       |
+|    learning_rate        | 1e-05       |
+|    loss                 | 0.109       |
+|    n_updates            | 48          |
+|    policy_gradient_loss | -0.00217    |
+|    std                  | 0.1         |
+|    value_loss           | 0.209       |
+-----------------------------------------
+[38;20m[INFO] Episode ended! Scenario Index: 22125 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 12461 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 27510 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 19622 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 11825 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 14796 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 21121 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 18815 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 13706 Reason: out_of_road.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 53.9         |
+|    ep_rew_mean          | -176         |
+| time/                   |              |
+|    fps                  | 0            |
+|    iterations           | 26           |
+|    time_elapsed         | 14699        |
+|    total_timesteps      | 13312        |
+| train/                  |              |
+|    approx_kl            | 0.0021303145 |
+|    bc_anchor_loss       | 0.00188      |
+|    clip_fraction        | 0.00977      |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 1.06         |
+|    explained_variance   | 0.592        |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.0968       |
+|    n_updates            | 50           |
+|    policy_gradient_loss | 0.000629     |
+|    std                  | 0.1          |
+|    value_loss           | 0.141        |
+------------------------------------------
+[38;20m[INFO] Episode ended! Scenario Index: 24409 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 20480 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 20297 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 29207 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 10504 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 15096 Reason: out_of_road.[0m
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 53.6        |
+|    ep_rew_mean          | -182        |
+| time/                   |             |
+|    fps                  | 0           |
+|    iterations           | 27          |
+|    time_elapsed         | 15417       |
+|    total_timesteps      | 13824       |
+| train/                  |             |
+|    approx_kl            | 0.002254685 |
+|    bc_anchor_loss       | 0.00206     |
+|    clip_fraction        | 0.0107      |
+|    clip_range           | 0.2         |
+|    entropy_loss         | 1.19        |
+|    explained_variance   | 0.512       |
+|    learning_rate        | 1e-05       |
+|    loss                 | 0.0588      |
+|    n_updates            | 52          |
+|    policy_gradient_loss | 0.00148     |
+|    std                  | 0.1         |
+|    value_loss           | 0.132       |
+-----------------------------------------
+[38;20m[INFO] Episode ended! Scenario Index: 17900 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 21603 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 10178 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 21556 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 18771 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 29263 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 10381 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 18525 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 28790 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 21695 Reason: out_of_road.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 54.5         |
+|    ep_rew_mean          | -178         |
+| time/                   |              |
+|    fps                  | 0            |
+|    iterations           | 28           |
+|    time_elapsed         | 16275        |
+|    total_timesteps      | 14336        |
+| train/                  |              |
+|    approx_kl            | 0.0016824533 |
+|    bc_anchor_loss       | 0.00186      |
+|    clip_fraction        | 0            |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 0.803        |
+|    explained_variance   | 0.528        |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.216        |
+|    n_updates            | 54           |
+|    policy_gradient_loss | 0.000414     |
+|    std                  | 0.1          |
+|    value_loss           | 0.396        |
+------------------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0086
+[38;20m[INFO] Episode ended! Scenario Index: 17678 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 13268 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 21294 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 22657 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 19258 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 22801 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 27006 Reason: out_of_road.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 56.5         |
+|    ep_rew_mean          | -171         |
+| time/                   |              |
+|    fps                  | 0            |
+|    iterations           | 29           |
+|    time_elapsed         | 17129        |
+|    total_timesteps      | 14848        |
+| train/                  |              |
+|    approx_kl            | 0.0052562584 |
+|    bc_anchor_loss       | 0.00194      |
+|    clip_fraction        | 0.0192       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 1.35         |
+|    explained_variance   | 0.472        |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.113        |
+|    n_updates            | 56           |
+|    policy_gradient_loss | -0.00843     |
+|    std                  | 0.1          |
+|    value_loss           | 0.235        |
+------------------------------------------
+[38;20m[INFO] Episode ended! Scenario Index: 24126 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 27429 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 11947 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 26469 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 25663 Reason: out_of_road.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 59.6         |
+|    ep_rew_mean          | -157         |
+| time/                   |              |
+|    fps                  | 0            |
+|    iterations           | 30           |
+|    time_elapsed         | 17882        |
+|    total_timesteps      | 15360        |
+| train/                  |              |
+|    approx_kl            | 0.0036300276 |
+|    bc_anchor_loss       | 0.003        |
+|    clip_fraction        | 0.0156       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 0.63         |
+|    explained_variance   | 0.535        |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.125        |
+|    n_updates            | 58           |
+|    policy_gradient_loss | -0.00786     |
+|    std                  | 0.1          |
+|    value_loss           | 0.242        |
+------------------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0090
+[38;20m[INFO] Episode ended! Scenario Index: 28686 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 21568 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 10720 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 25687 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 27640 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 29162 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 14944 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 22028 Reason: out_of_road.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 61.2         |
+|    ep_rew_mean          | -150         |
+| time/                   |              |
+|    fps                  | 0            |
+|    iterations           | 31           |
+|    time_elapsed         | 18667        |
+|    total_timesteps      | 15872        |
+| train/                  |              |
+|    approx_kl            | 0.0060868636 |
+|    bc_anchor_loss       | 0.00313      |
+|    clip_fraction        | 0.0449       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 0.488        |
+|    explained_variance   | 0.557        |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.192        |
+|    n_updates            | 60           |
+|    policy_gradient_loss | 0.00276      |
+|    std                  | 0.1          |
+|    value_loss           | 0.385        |
+------------------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0088
+[38;20m[INFO] Episode ended! Scenario Index: 28270 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 27965 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 10223 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 13810 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 20681 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 16831 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 22399 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 24626 Reason: out_of_road.[0m
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 61.8        |
+|    ep_rew_mean          | -147        |
+| time/                   |             |
+|    fps                  | 0           |
+|    iterations           | 32          |
+|    time_elapsed         | 19419       |
+|    total_timesteps      | 16384       |
+| train/                  |             |
+|    approx_kl            | 0.005324353 |
+|    bc_anchor_loss       | 0.00185     |
+|    clip_fraction        | 0.0279      |
+|    clip_range           | 0.2         |
+|    entropy_loss         | 1.16        |
+|    explained_variance   | 0.546       |
+|    learning_rate        | 1e-05       |
+|    loss                 | 0.156       |
+|    n_updates            | 62          |
+|    policy_gradient_loss | -0.00265    |
+|    std                  | 0.1         |
+|    value_loss           | 0.27        |
+-----------------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0075
+[38;20m[INFO] Episode ended! Scenario Index: 14368 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 12026 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 12701 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 22502 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 13003 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 17061 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 22888 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 17111 Reason: out_of_road.[0m
+----------------------------------------
+| rollout/                |            |
+|    ep_len_mean          | 61.9       |
+|    ep_rew_mean          | -148       |
+| time/                   |            |
+|    fps                  | 0          |
+|    iterations           | 33         |
+|    time_elapsed         | 19972      |
+|    total_timesteps      | 16896      |
+| train/                  |            |
+|    approx_kl            | 0.00575663 |
+|    bc_anchor_loss       | 0.0017     |
+|    clip_fraction        | 0.0234     |
+|    clip_range           | 0.2        |
+|    entropy_loss         | 1.11       |
+|    explained_variance   | 0.378      |
+|    learning_rate        | 1e-05      |
+|    loss                 | 0.153      |
+|    n_updates            | 64         |
+|    policy_gradient_loss | -0.00293   |
+|    std                  | 0.1        |
+|    value_loss           | 0.308      |
+----------------------------------------
+[38;20m[INFO] Episode ended! Scenario Index: 29827 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 22621 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 15419 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 28038 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 20246 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 10527 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 10063 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 22800 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 29906 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 20490 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 29787 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 26493 Reason: out_of_road.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 60.5         |
+|    ep_rew_mean          | -151         |
+| time/                   |              |
+|    fps                  | 0            |
+|    iterations           | 34           |
+|    time_elapsed         | 20490        |
+|    total_timesteps      | 17408        |
+| train/                  |              |
+|    approx_kl            | 0.0029677644 |
+|    bc_anchor_loss       | 0.00243      |
+|    clip_fraction        | 0.0107       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 0.828        |
+|    explained_variance   | 0.467        |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.114        |
+|    n_updates            | 66           |
+|    policy_gradient_loss | -0.0072      |
+|    std                  | 0.1          |
+|    value_loss           | 0.301        |
+------------------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0113
+[38;20m[INFO] Episode ended! Scenario Index: 14149 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 15158 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 12168 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 29058 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 15178 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 18880 Reason: out_of_road.[0m
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 62          |
+|    ep_rew_mean          | -146        |
+| time/                   |             |
+|    fps                  | 0           |
+|    iterations           | 35          |
+|    time_elapsed         | 20976       |
+|    total_timesteps      | 17920       |
+| train/                  |             |
+|    approx_kl            | 0.005184579 |
+|    bc_anchor_loss       | 0.002       |
+|    clip_fraction        | 0.0186      |
+|    clip_range           | 0.2         |
+|    entropy_loss         | 1.44        |
+|    explained_variance   | 0.462       |
+|    learning_rate        | 1e-05       |
+|    loss                 | 0.121       |
+|    n_updates            | 68          |
+|    policy_gradient_loss | -0.00807    |
+|    std                  | 0.1         |
+|    value_loss           | 0.292       |
+-----------------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0075
+[38;20m[INFO] Episode ended! Scenario Index: 14519 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 28689 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 22881 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 10816 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 23007 Reason: out_of_road.[0m
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 65.5        |
+|    ep_rew_mean          | -134        |
+| time/                   |             |
+|    fps                  | 0           |
+|    iterations           | 36          |
+|    time_elapsed         | 21504       |
+|    total_timesteps      | 18432       |
+| train/                  |             |
+|    approx_kl            | 0.005637954 |
+|    bc_anchor_loss       | 0.00231     |
+|    clip_fraction        | 0.0208      |
+|    clip_range           | 0.2         |
+|    entropy_loss         | 0.623       |
+|    explained_variance   | 0.523       |
+|    learning_rate        | 1e-05       |
+|    loss                 | 0.2         |
+|    n_updates            | 70          |
+|    policy_gradient_loss | -0.00171    |
+|    std                  | 0.1         |
+|    value_loss           | 0.319       |
+-----------------------------------------
+[38;20m[INFO] Episode ended! Scenario Index: 18740 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 19579 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 20296 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 19831 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 13923 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 22388 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 24407 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 10266 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 15139 Reason: out_of_road.[0m
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 65.2        |
+|    ep_rew_mean          | -133        |
+| time/                   |             |
+|    fps                  | 0           |
+|    iterations           | 37          |
+|    time_elapsed         | 22011       |
+|    total_timesteps      | 18944       |
+| train/                  |             |
+|    approx_kl            | 0.001226395 |
+|    bc_anchor_loss       | 0.00263     |
+|    clip_fraction        | 0.000977    |
+|    clip_range           | 0.2         |
+|    entropy_loss         | 0.542       |
+|    explained_variance   | 0.467       |
+|    learning_rate        | 1e-05       |
+|    loss                 | 0.205       |
+|    n_updates            | 72          |
+|    policy_gradient_loss | -0.0034     |
+|    std                  | 0.1         |
+|    value_loss           | 0.356       |
+-----------------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0081
+[38;20m[INFO] Episode ended! Scenario Index: 22810 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 28336 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 16800 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 26098 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 14104 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 20890 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 27714 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 24241 Reason: out_of_road.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 65.6         |
+|    ep_rew_mean          | -126         |
+| time/                   |              |
+|    fps                  | 0            |
+|    iterations           | 38           |
+|    time_elapsed         | 22532        |
+|    total_timesteps      | 19456        |
+| train/                  |              |
+|    approx_kl            | 0.0047709835 |
+|    bc_anchor_loss       | 0.00255      |
+|    clip_fraction        | 0.0201       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 1.13         |
+|    explained_variance   | 0.506        |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.232        |
+|    n_updates            | 74           |
+|    policy_gradient_loss | 0.00217      |
+|    std                  | 0.1          |
+|    value_loss           | 0.367        |
+------------------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0097
+[38;20m[INFO] Episode ended! Scenario Index: 12695 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 12809 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 17543 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 14688 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 11160 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 15088 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 23494 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 19944 Reason: out_of_road.[0m
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 66.6        |
+|    ep_rew_mean          | -112        |
+| time/                   |             |
+|    fps                  | 0           |
+|    iterations           | 39          |
+|    time_elapsed         | 23013       |
+|    total_timesteps      | 19968       |
+| train/                  |             |
+|    approx_kl            | 0.007643209 |
+|    bc_anchor_loss       | 0.00268     |
+|    clip_fraction        | 0.0417      |
+|    clip_range           | 0.2         |
+|    entropy_loss         | 1.01        |
+|    explained_variance   | 0.517       |
+|    learning_rate        | 1e-05       |
+|    loss                 | 0.105       |
+|    n_updates            | 76          |
+|    policy_gradient_loss | -0.0105     |
+|    std                  | 0.1         |
+|    value_loss           | 0.264       |
+-----------------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0093
+[38;20m[INFO] Episode ended! Scenario Index: 12181 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 29492 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 27144 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 24803 Reason: out_of_road.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 66.6         |
+|    ep_rew_mean          | -110         |
+| time/                   |              |
+|    fps                  | 0            |
+|    iterations           | 40           |
+|    time_elapsed         | 23533        |
+|    total_timesteps      | 20480        |
+| train/                  |              |
+|    approx_kl            | 0.0050501563 |
+|    bc_anchor_loss       | 0.00348      |
+|    clip_fraction        | 0.0156       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 0.773        |
+|    explained_variance   | 0.446        |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.149        |
+|    n_updates            | 78           |
+|    policy_gradient_loss | -0.00674     |
+|    std                  | 0.1          |
+|    value_loss           | 0.288        |
+------------------------------------------
+Saved PPO-noCaution: bev_policy\checkpoints\ppo_nocaution_rs001.zip
+SHA-256: ad681d20f70ed0d7852cfc2209b2b70f61d18aa520301d1442c9dc4ac0d86f4c

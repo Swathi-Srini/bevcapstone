@@ -1,0 +1,83 @@
+{
+  "algorithm": "PPO initialized from camera-BEV BC and anchored to frozen BC actions; no caution input",
+  "bc_checkpoint": "bev_policy/checkpoints/bc_clear_camerabev_5eps.pt",
+  "bc_sha256": "af491e5c9ae4374a5183cd4aa9353203e785a9ed0b47b795e90d67fe7138deb4",
+  "checkpoint_sha256": "ad681d20f70ed0d7852cfc2209b2b70f61d18aa520301d1442c9dc4ac0d86f4c",
+  "scalar_mean": [
+    7.9370622634887695,
+    0.4795256555080414,
+    0.0,
+    0.0,
+    0.0,
+    145.62147521972656
+  ],
+  "scalar_std": [
+    1.3532602787017822,
+    0.29014524817466736,
+    0.0010000000474974513,
+    0.0010000000474974513,
+    0.0010000000474974513,
+    75.19207763671875
+  ],
+  "scalar_mask": [
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "timesteps": 20000,
+  "seed": 20261219,
+  "traffic_density": 0.05,
+  "max_steps": 600,
+  "train_scenario_seed_range": [
+    10000,
+    29999
+  ],
+  "weather_conditions": [
+    [
+      "clear",
+      0.0
+    ],
+    [
+      "fog",
+      0.3
+    ],
+    [
+      "fog",
+      0.6
+    ],
+    [
+      "fog",
+      1.0
+    ],
+    [
+      "rain",
+      0.3
+    ],
+    [
+      "rain",
+      0.6
+    ],
+    [
+      "rain",
+      1.0
+    ]
+  ],
+  "inference_size": 640,
+  "confidence_threshold": 0.4,
+  "stereo_scale": 1.0,
+  "bev": "CameraGridBuilder corrections + HD-map overlay; camera detections and stereo only for objects",
+  "caution_input": "none",
+  "caution_estimator": "none",
+  "reward": "rs001 reward; target speed from the TRUE weather level (training only, not observed)",
+  "reward_scale": 0.01,
+  "vf_coef": 0.5,
+  "learning_rate": 1e-05,
+  "n_steps": 512,
+  "batch_size": 64,
+  "n_epochs": 2,
+  "target_kl": 0.005,
+  "bc_anchor_coef": 10.0
+}
