@@ -1,10 +1,10 @@
 # Laptop B's evaluation share; each condition is committed and pushed when it finishes.
 # Run from a checkout of baseline-ppo-nocaution after the checkpoint has been pushed:
-#   powershell -ExecutionPolicy Bypass -File bev_policy\run_nocaution_eval_B.ps1
+#   powershell -ExecutionPolicy Bypass -File final\extra_experiments_2026-12\nocaution_baseline\LAPTOP_B_START.ps1
 # Finished episodes are skipped if you run this again.
-$Root = Split-Path $PSScriptRoot -Parent
+$Root = Split-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) -Parent
 Set-Location $Root
-$Py = Join-Path $Root 'venv\Scripts\python.exe'
+$Py = if ($env:NOCAUTION_PYTHON) { $env:NOCAUTION_PYTHON } else { Join-Path $Root 'venv\Scripts\python.exe' }
 if (-not (Test-Path $Py)) { $Py = 'python' }
 $env:PYTHONDONTWRITEBYTECODE = '1'
 Add-Type -Name Power -Namespace Win32 -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint esFlags);'

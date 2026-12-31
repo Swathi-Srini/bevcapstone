@@ -2,7 +2,7 @@
 
 Read-only apart from ``<outputs>/ppo_nocaution_rs001_summary.csv``. Run from the repository root:
 
-    python -m bev_policy.analyze_nocaution
+    python final/extra_experiments_2026-12/nocaution_baseline/analyze_nocaution.py
 """
 
 from __future__ import annotations
@@ -79,7 +79,7 @@ def summarise(condition: str, model: str, episodes: list) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--outputs", type=Path, default=Path(__file__).resolve().parent / "outputs")
+    parser.add_argument("--outputs", type=Path, default=Path(__file__).resolve().parents[3] / "bev_policy" / "outputs")
     args = parser.parse_args()
     out = args.outputs
 

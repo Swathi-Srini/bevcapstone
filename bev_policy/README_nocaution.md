@@ -33,10 +33,10 @@ git pull
 All four of Laptop B's runs, with commit and push after each:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File bev_policy\run_nocaution_eval_B.ps1
+powershell -ExecutionPolicy Bypass -File final\extra_experiments_2026-12\nocaution_baseline\LAPTOP_B_START.ps1
 ```
 
-When the results are in, `python -m bev_policy.analyze_nocaution` compares them with rs001 and BC-clear.
+When the results are in, `python final/extra_experiments_2026-12/nocaution_baseline/analyze_nocaution.py` compares them with rs001 and BC-clear.
 
 To run one by hand instead (`<cond>` = `fog:1.0`, `<name>` = `fog1.0`):
 
