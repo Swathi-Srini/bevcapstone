@@ -1,0 +1,26 @@
+{
+  "model": "PPO_noCaution",
+  "policy_type": "ppo",
+  "checkpoint": "bev_policy/checkpoints/ppo_nocaution_dagger_rs001.zip",
+  "checkpoint_sha256": "c0d8e8de9959b72b73153453ee519c4b1590a6eaebd64b7cf863223bb41679b8",
+  "caution_estimator": null,
+  "caution_mode": "none",
+  "code_commit": "6ba6faa38dc6bd7d2f49a224e2e9b2d5a68b8ee6",
+  "conditions": [
+    [
+      "clear",
+      0.0
+    ]
+  ],
+  "seed_start": 32000,
+  "episodes_per_condition": 50,
+  "seed_set_status": "32000-32049 was previously inspected in earlier PPO evaluations; exploratory, not a blind holdout",
+  "traffic_density": 0.05,
+  "max_steps": 1600,
+  "yolo_model": "weights/yolov8n.pt",
+  "inference_size": 640,
+  "confidence_threshold": 0.4,
+  "stereo_scale": 1.0,
+  "weather_rng": "same BEVDrivingEnv protocol used in PPO training; default_rng(scenario seed + 20261112)",
+  "min_gap_m": "unavailable in this evaluator; left blank"
+}
