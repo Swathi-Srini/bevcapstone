@@ -1,0 +1,1008 @@
+Loading pretrained YOLO model: weights/yolov8n.pt
+[38;20m[INFO] Environment: MetaDriveEnv[0m
+[38;20m[INFO] MetaDrive version: 0.4.3[0m
+[38;20m[INFO] Sensors: [lidar: Lidar(), side_detector: SideDetector(), lane_line_detector: LaneLineDetector(), front_left_camera: RGBCamera(1200, 900), front_right_camera: RGBCamera(1200, 900), left_camera: RGBCamera(1200, 900), right_camera: RGBCamera(1200, 900), rear_camera: RGBCamera(1200, 900)][0m
+[38;20m[INFO] Render Mode: offscreen[0m
+[38;20m[INFO] Horizon (Max steps per agent): 600[0m
+[33;20m[WARNING] You have set norm_pixel = False, which means the observation will be uint8 values in [0, 255]. Please make sure you have parsed them later before feeding them to network! (metadrive_env.py:116)[0m
+Using cpu device
+Wrapping the env in a DummyVecEnv.
+[38;20m[INFO] Assets version: 0.4.3[0m
+[38;20m[INFO] Known Pipes: wglGraphicsPipe[0m
+[38;20m[INFO] Assets version: 0.4.3[0m
+[38;20m[INFO] Known Pipes: wglGraphicsPipe[0m
+[33;20m[WARNING] You are using too large buffer! The height is 900, and width is 1200. It may lower the sample efficiency! Consider reducing buffer size or use cuda image by set [image_on_cuda=True]. (base_camera.py:49)[0m
+[33;20m[WARNING] You are using too large buffer! The height is 900, and width is 1200. It may lower the sample efficiency! Consider reducing buffer size or use cuda image by set [image_on_cuda=True]. (base_camera.py:49)[0m
+[33;20m[WARNING] You are using too large buffer! The height is 900, and width is 1200. It may lower the sample efficiency! Consider reducing buffer size or use cuda image by set [image_on_cuda=True]. (base_camera.py:49)[0m
+[33;20m[WARNING] You are using too large buffer! The height is 900, and width is 1200. It may lower the sample efficiency! Consider reducing buffer size or use cuda image by set [image_on_cuda=True]. (base_camera.py:49)[0m
+[33;20m[WARNING] You are using too large buffer! The height is 900, and width is 1200. It may lower the sample efficiency! Consider reducing buffer size or use cuda image by set [image_on_cuda=True]. (base_camera.py:49)[0m
+[38;20m[INFO] Start Scenario Index: 10000, Num Scenarios : 20000[0m
+----------------------------
+| time/              |     |
+|    fps             | 1   |
+|    iterations      | 1   |
+|    time_elapsed    | 332 |
+|    total_timesteps | 512 |
+----------------------------
+Early stopping at step 0 due to reaching max KL: 0.0158
+[38;20m[INFO] Episode ended! Scenario Index: 21219 Reason: max step [0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 600          |
+|    ep_rew_mean          | 2.97e+03     |
+| time/                   |              |
+|    fps                  | 1            |
+|    iterations           | 2            |
+|    time_elapsed         | 839          |
+|    total_timesteps      | 1024         |
+| train/                  |              |
+|    approx_kl            | 0.0076796263 |
+|    bc_anchor_loss       | 0.000157     |
+|    clip_fraction        | 0.0781       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 1.08         |
+|    explained_variance   | -0.472       |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.44         |
+|    n_updates            | 1            |
+|    policy_gradient_loss | 0.0043       |
+|    std                  | 0.1          |
+|    value_loss           | 0.849        |
+------------------------------------------
+Early stopping at step 0 due to reaching max KL: 0.0109
+[38;20m[INFO] Episode ended! Scenario Index: 15446 Reason: max step [0m
+----------------------------------------
+| rollout/                |            |
+|    ep_len_mean          | 600        |
+|    ep_rew_mean          | 2.43e+03   |
+| time/                   |            |
+|    fps                  | 1          |
+|    iterations           | 3          |
+|    time_elapsed         | 1341       |
+|    total_timesteps      | 1536       |
+| train/                  |            |
+|    approx_kl            | 0.00312937 |
+|    bc_anchor_loss       | 0.000125   |
+|    clip_fraction        | 0.0312     |
+|    clip_range           | 0.2        |
+|    entropy_loss         | 0.771      |
+|    explained_variance   | -0.18      |
+|    learning_rate        | 1e-05      |
+|    loss                 | 0.158      |
+|    n_updates            | 2          |
+|    policy_gradient_loss | -0.00461   |
+|    std                  | 0.1        |
+|    value_loss           | 0.354      |
+----------------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0144
+[38;20m[INFO] Episode ended! Scenario Index: 24228 Reason: max step [0m
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 600         |
+|    ep_rew_mean          | 2.4e+03     |
+| time/                   |             |
+|    fps                  | 1           |
+|    iterations           | 4           |
+|    time_elapsed         | 1851        |
+|    total_timesteps      | 2048        |
+| train/                  |             |
+|    approx_kl            | 0.014384568 |
+|    bc_anchor_loss       | 0.000323    |
+|    clip_fraction        | 0.0312      |
+|    clip_range           | 0.2         |
+|    entropy_loss         | 0.89        |
+|    explained_variance   | -0.25       |
+|    learning_rate        | 1e-05       |
+|    loss                 | 0.253       |
+|    n_updates            | 4           |
+|    policy_gradient_loss | -0.0135     |
+|    std                  | 0.1         |
+|    value_loss           | 0.694       |
+-----------------------------------------
+Early stopping at step 0 due to reaching max KL: 0.0196
+[38;20m[INFO] Episode ended! Scenario Index: 13674 Reason: arrive_dest.[0m
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 566         |
+|    ep_rew_mean          | 2.23e+03    |
+| time/                   |             |
+|    fps                  | 1           |
+|    iterations           | 5           |
+|    time_elapsed         | 2365        |
+|    total_timesteps      | 2560        |
+| train/                  |             |
+|    approx_kl            | 0.005470666 |
+|    bc_anchor_loss       | 0.000934    |
+|    clip_fraction        | 0.05        |
+|    clip_range           | 0.2         |
+|    entropy_loss         | 0.801       |
+|    explained_variance   | -0.0681     |
+|    learning_rate        | 1e-05       |
+|    loss                 | 0.169       |
+|    n_updates            | 5           |
+|    policy_gradient_loss | -0.00986    |
+|    std                  | 0.1         |
+|    value_loss           | 0.328       |
+-----------------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0289
+[38;20m[INFO] Episode ended! Scenario Index: 14213 Reason: arrive_dest.[0m
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 566         |
+|    ep_rew_mean          | 2.51e+03    |
+| time/                   |             |
+|    fps                  | 1           |
+|    iterations           | 6           |
+|    time_elapsed         | 2845        |
+|    total_timesteps      | 3072        |
+| train/                  |             |
+|    approx_kl            | 0.028947536 |
+|    bc_anchor_loss       | 0.00129     |
+|    clip_fraction        | 0.0538      |
+|    clip_range           | 0.2         |
+|    entropy_loss         | 0.866       |
+|    explained_variance   | -0.0633     |
+|    learning_rate        | 1e-05       |
+|    loss                 | 0.642       |
+|    n_updates            | 7           |
+|    policy_gradient_loss | -0.0124     |
+|    std                  | 0.1         |
+|    value_loss           | 1.26        |
+-----------------------------------------
+Early stopping at step 0 due to reaching max KL: 0.0098
+[38;20m[INFO] Episode ended! Scenario Index: 16294 Reason: arrive_dest.[0m
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 542         |
+|    ep_rew_mean          | 2.53e+03    |
+| time/                   |             |
+|    fps                  | 1           |
+|    iterations           | 7           |
+|    time_elapsed         | 3367        |
+|    total_timesteps      | 3584        |
+| train/                  |             |
+|    approx_kl            | 0.003073882 |
+|    bc_anchor_loss       | 0.000819    |
+|    clip_fraction        | 0.0335      |
+|    clip_range           | 0.2         |
+|    entropy_loss         | 0.668       |
+|    explained_variance   | 0.0654      |
+|    learning_rate        | 1e-05       |
+|    loss                 | 0.855       |
+|    n_updates            | 8           |
+|    policy_gradient_loss | -0.0189     |
+|    std                  | 0.1         |
+|    value_loss           | 1.34        |
+-----------------------------------------
+Early stopping at step 0 due to reaching max KL: 0.0096
+[38;20m[INFO] Episode ended! Scenario Index: 20330 Reason: max step [0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 551          |
+|    ep_rew_mean          | 2.71e+03     |
+| time/                   |              |
+|    fps                  | 1            |
+|    iterations           | 8            |
+|    time_elapsed         | 3905         |
+|    total_timesteps      | 4096         |
+| train/                  |              |
+|    approx_kl            | 0.0037744867 |
+|    bc_anchor_loss       | 0.00106      |
+|    clip_fraction        | 0.0469       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 0.879        |
+|    explained_variance   | 0.00403      |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.762        |
+|    n_updates            | 9            |
+|    policy_gradient_loss | -0.0105      |
+|    std                  | 0.1          |
+|    value_loss           | 1.67         |
+------------------------------------------
+Early stopping at step 0 due to reaching max KL: 0.0128
+[38;20m[INFO] Episode ended! Scenario Index: 29622 Reason: arrive_dest.[0m
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 528         |
+|    ep_rew_mean          | 2.67e+03    |
+| time/                   |             |
+|    fps                  | 1           |
+|    iterations           | 9           |
+|    time_elapsed         | 4448        |
+|    total_timesteps      | 4608        |
+| train/                  |             |
+|    approx_kl            | 0.003747351 |
+|    bc_anchor_loss       | 0.00184     |
+|    clip_fraction        | 0.0352      |
+|    clip_range           | 0.2         |
+|    entropy_loss         | 0.809       |
+|    explained_variance   | -0.773      |
+|    learning_rate        | 1e-05       |
+|    loss                 | 0.561       |
+|    n_updates            | 10          |
+|    policy_gradient_loss | -0.00916    |
+|    std                  | 0.1         |
+|    value_loss           | 1.09        |
+-----------------------------------------
+Early stopping at step 0 due to reaching max KL: 0.0081
+[38;20m[INFO] Episode ended! Scenario Index: 22252 Reason: crash vehicle [0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 535          |
+|    ep_rew_mean          | 2.65e+03     |
+| time/                   |              |
+|    fps                  | 1            |
+|    iterations           | 10           |
+|    time_elapsed         | 5007         |
+|    total_timesteps      | 5120         |
+| train/                  |              |
+|    approx_kl            | 0.0025897927 |
+|    bc_anchor_loss       | 0.00112      |
+|    clip_fraction        | 0.0352       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 1            |
+|    explained_variance   | 0.00989      |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.572        |
+|    n_updates            | 11           |
+|    policy_gradient_loss | -0.00629     |
+|    std                  | 0.1          |
+|    value_loss           | 1.29         |
+------------------------------------------
+Early stopping at step 0 due to reaching max KL: 0.0102
+[38;20m[INFO] Episode ended! Scenario Index: 21029 Reason: max step [0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 542          |
+|    ep_rew_mean          | 2.35e+03     |
+| time/                   |              |
+|    fps                  | 1            |
+|    iterations           | 11           |
+|    time_elapsed         | 5563         |
+|    total_timesteps      | 5632         |
+| train/                  |              |
+|    approx_kl            | 0.0032366877 |
+|    bc_anchor_loss       | 0.00148      |
+|    clip_fraction        | 0.0312       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 1.07         |
+|    explained_variance   | -0.122       |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.257        |
+|    n_updates            | 12           |
+|    policy_gradient_loss | -0.00457     |
+|    std                  | 0.1          |
+|    value_loss           | 0.467        |
+------------------------------------------
+Early stopping at step 0 due to reaching max KL: 0.0119
+[38;20m[INFO] Episode ended! Scenario Index: 28939 Reason: max step [0m
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 547         |
+|    ep_rew_mean          | 2.08e+03    |
+| time/                   |             |
+|    fps                  | 1           |
+|    iterations           | 12          |
+|    time_elapsed         | 6108        |
+|    total_timesteps      | 6144        |
+| train/                  |             |
+|    approx_kl            | 0.004699971 |
+|    bc_anchor_loss       | 0.00509     |
+|    clip_fraction        | 0.0781      |
+|    clip_range           | 0.2         |
+|    entropy_loss         | 1           |
+|    explained_variance   | -0.698      |
+|    learning_rate        | 1e-05       |
+|    loss                 | 0.446       |
+|    n_updates            | 13          |
+|    policy_gradient_loss | -0.00586    |
+|    std                  | 0.1         |
+|    value_loss           | 0.871       |
+-----------------------------------------
+Early stopping at step 0 due to reaching max KL: 0.0163
+[38;20m[INFO] Episode ended! Scenario Index: 11633 Reason: arrive_dest.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 542          |
+|    ep_rew_mean          | 2.17e+03     |
+| time/                   |              |
+|    fps                  | 1            |
+|    iterations           | 13           |
+|    time_elapsed         | 6604         |
+|    total_timesteps      | 6656         |
+| train/                  |              |
+|    approx_kl            | 0.0044135987 |
+|    bc_anchor_loss       | 0.00128      |
+|    clip_fraction        | 0.0521       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 0.983        |
+|    explained_variance   | -0.981       |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.379        |
+|    n_updates            | 14           |
+|    policy_gradient_loss | -0.00547     |
+|    std                  | 0.1          |
+|    value_loss           | 0.878        |
+------------------------------------------
+Early stopping at step 0 due to reaching max KL: 0.0179
+[38;20m[INFO] Episode ended! Scenario Index: 19243 Reason: out_of_road.[0m
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 515         |
+|    ep_rew_mean          | 2.03e+03    |
+| time/                   |             |
+|    fps                  | 1           |
+|    iterations           | 14          |
+|    time_elapsed         | 7166        |
+|    total_timesteps      | 7168        |
+| train/                  |             |
+|    approx_kl            | 0.004848069 |
+|    bc_anchor_loss       | 0.00269     |
+|    clip_fraction        | 0.0446      |
+|    clip_range           | 0.2         |
+|    entropy_loss         | 0.777       |
+|    explained_variance   | 0.0274      |
+|    learning_rate        | 1e-05       |
+|    loss                 | 0.812       |
+|    n_updates            | 15          |
+|    policy_gradient_loss | -0.0138     |
+|    std                  | 0.1         |
+|    value_loss           | 1.33        |
+-----------------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0164
+[38;20m[INFO] Episode ended! Scenario Index: 25707 Reason: max step [0m
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 521         |
+|    ep_rew_mean          | 2e+03       |
+| time/                   |             |
+|    fps                  | 0           |
+|    iterations           | 15          |
+|    time_elapsed         | 7681        |
+|    total_timesteps      | 7680        |
+| train/                  |             |
+|    approx_kl            | 0.016351772 |
+|    bc_anchor_loss       | 0.00196     |
+|    clip_fraction        | 0.0434      |
+|    clip_range           | 0.2         |
+|    entropy_loss         | 1.09        |
+|    explained_variance   | -0.109      |
+|    learning_rate        | 1e-05       |
+|    loss                 | 0.308       |
+|    n_updates            | 17          |
+|    policy_gradient_loss | -0.0158     |
+|    std                  | 0.1         |
+|    value_loss           | 0.69        |
+-----------------------------------------
+Early stopping at step 0 due to reaching max KL: 0.0103
+[38;20m[INFO] Episode ended! Scenario Index: 28402 Reason: max step [0m
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 527         |
+|    ep_rew_mean          | 2.11e+03    |
+| time/                   |             |
+|    fps                  | 1           |
+|    iterations           | 16          |
+|    time_elapsed         | 8186        |
+|    total_timesteps      | 8192        |
+| train/                  |             |
+|    approx_kl            | 0.002789869 |
+|    bc_anchor_loss       | 0.000999    |
+|    clip_fraction        | 0.025       |
+|    clip_range           | 0.2         |
+|    entropy_loss         | 1.07        |
+|    explained_variance   | -0.935      |
+|    learning_rate        | 1e-05       |
+|    loss                 | 0.498       |
+|    n_updates            | 18          |
+|    policy_gradient_loss | -0.00752    |
+|    std                  | 0.1         |
+|    value_loss           | 1.03        |
+-----------------------------------------
+Early stopping at step 0 due to reaching max KL: 0.0098
+[38;20m[INFO] Episode ended! Scenario Index: 26545 Reason: arrive_dest.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 526          |
+|    ep_rew_mean          | 2.15e+03     |
+| time/                   |              |
+|    fps                  | 1            |
+|    iterations           | 17           |
+|    time_elapsed         | 8628         |
+|    total_timesteps      | 8704         |
+| train/                  |              |
+|    approx_kl            | 0.0027393799 |
+|    bc_anchor_loss       | 0.000679     |
+|    clip_fraction        | 0.0208       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 0.472        |
+|    explained_variance   | -0.195       |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.461        |
+|    n_updates            | 19           |
+|    policy_gradient_loss | -0.00164     |
+|    std                  | 0.1          |
+|    value_loss           | 0.869        |
+------------------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0139
+[38;20m[INFO] Episode ended! Scenario Index: 19184 Reason: max step [0m
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 530         |
+|    ep_rew_mean          | 1.99e+03    |
+| time/                   |             |
+|    fps                  | 1           |
+|    iterations           | 18          |
+|    time_elapsed         | 9073        |
+|    total_timesteps      | 9216        |
+| train/                  |             |
+|    approx_kl            | 0.013854602 |
+|    bc_anchor_loss       | 0.0012      |
+|    clip_fraction        | 0.0399      |
+|    clip_range           | 0.2         |
+|    entropy_loss         | 0.667       |
+|    explained_variance   | -0.00341    |
+|    learning_rate        | 1e-05       |
+|    loss                 | 0.7         |
+|    n_updates            | 21          |
+|    policy_gradient_loss | -0.0132     |
+|    std                  | 0.1         |
+|    value_loss           | 1.37        |
+-----------------------------------------
+Early stopping at step 0 due to reaching max KL: 0.0120
+[38;20m[INFO] Episode ended! Scenario Index: 15312 Reason: arrive_dest.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 26001 Reason: out_of_road.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 499          |
+|    ep_rew_mean          | 1.91e+03     |
+| time/                   |              |
+|    fps                  | 1            |
+|    iterations           | 19           |
+|    time_elapsed         | 9586         |
+|    total_timesteps      | 9728         |
+| train/                  |              |
+|    approx_kl            | 0.0042053326 |
+|    bc_anchor_loss       | 0.00686      |
+|    clip_fraction        | 0.0469       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 0.927        |
+|    explained_variance   | -0.993       |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.613        |
+|    n_updates            | 22           |
+|    policy_gradient_loss | -0.0101      |
+|    std                  | 0.1          |
+|    value_loss           | 1.12         |
+------------------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0129
+[38;20m[INFO] Episode ended! Scenario Index: 25937 Reason: arrive_dest.[0m
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 501         |
+|    ep_rew_mean          | 1.94e+03    |
+| time/                   |             |
+|    fps                  | 1           |
+|    iterations           | 20          |
+|    time_elapsed         | 10110       |
+|    total_timesteps      | 10240       |
+| train/                  |             |
+|    approx_kl            | 0.012947897 |
+|    bc_anchor_loss       | 0.00104     |
+|    clip_fraction        | 0.0226      |
+|    clip_range           | 0.2         |
+|    entropy_loss         | 0.888       |
+|    explained_variance   | -0.0947     |
+|    learning_rate        | 1e-05       |
+|    loss                 | 0.304       |
+|    n_updates            | 24          |
+|    policy_gradient_loss | -0.00793    |
+|    std                  | 0.1         |
+|    value_loss           | 1.05        |
+-----------------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0077
+[38;20m[INFO] Episode ended! Scenario Index: 18932 Reason: max step [0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 506          |
+|    ep_rew_mean          | 2e+03        |
+| time/                   |              |
+|    fps                  | 1            |
+|    iterations           | 21           |
+|    time_elapsed         | 10648        |
+|    total_timesteps      | 10752        |
+| train/                  |              |
+|    approx_kl            | 0.0076561123 |
+|    bc_anchor_loss       | 0.00186      |
+|    clip_fraction        | 0.0382       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 0.417        |
+|    explained_variance   | 0.0132       |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.394        |
+|    n_updates            | 26           |
+|    policy_gradient_loss | -0.00832     |
+|    std                  | 0.1          |
+|    value_loss           | 1.06         |
+------------------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0351
+[38;20m[INFO] Episode ended! Scenario Index: 29178 Reason: arrive_dest.[0m
+----------------------------------------
+| rollout/                |            |
+|    ep_len_mean          | 500        |
+|    ep_rew_mean          | 2.01e+03   |
+| time/                   |            |
+|    fps                  | 1          |
+|    iterations           | 22         |
+|    time_elapsed         | 11213      |
+|    total_timesteps      | 11264      |
+| train/                  |            |
+|    approx_kl            | 0.03506844 |
+|    bc_anchor_loss       | 0.00151    |
+|    clip_fraction        | 0.0382     |
+|    clip_range           | 0.2        |
+|    entropy_loss         | 0.759      |
+|    explained_variance   | -0.0508    |
+|    learning_rate        | 1e-05      |
+|    loss                 | 0.4        |
+|    n_updates            | 28         |
+|    policy_gradient_loss | -0.0131    |
+|    std                  | 0.1        |
+|    value_loss           | 0.93       |
+----------------------------------------
+Early stopping at step 0 due to reaching max KL: 0.0120
+[38;20m[INFO] Episode ended! Scenario Index: 17622 Reason: max step [0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 504          |
+|    ep_rew_mean          | 2.08e+03     |
+| time/                   |              |
+|    fps                  | 1            |
+|    iterations           | 23           |
+|    time_elapsed         | 11744        |
+|    total_timesteps      | 11776        |
+| train/                  |              |
+|    approx_kl            | 0.0036224104 |
+|    bc_anchor_loss       | 0.00197      |
+|    clip_fraction        | 0.0375       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 0.698        |
+|    explained_variance   | 0.0482       |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.973        |
+|    n_updates            | 29           |
+|    policy_gradient_loss | -0.0102      |
+|    std                  | 0.1          |
+|    value_loss           | 1.55         |
+------------------------------------------
+Early stopping at step 0 due to reaching max KL: 0.0086
+[38;20m[INFO] Episode ended! Scenario Index: 12184 Reason: arrive_dest.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 505          |
+|    ep_rew_mean          | 2.13e+03     |
+| time/                   |              |
+|    fps                  | 1            |
+|    iterations           | 24           |
+|    time_elapsed         | 12230        |
+|    total_timesteps      | 12288        |
+| train/                  |              |
+|    approx_kl            | 0.0036208516 |
+|    bc_anchor_loss       | 0.00196      |
+|    clip_fraction        | 0.0391       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 0.727        |
+|    explained_variance   | -0.295       |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.513        |
+|    n_updates            | 30           |
+|    policy_gradient_loss | -0.00904     |
+|    std                  | 0.1          |
+|    value_loss           | 1.03         |
+------------------------------------------
+Early stopping at step 0 due to reaching max KL: 0.0193
+[38;20m[INFO] Episode ended! Scenario Index: 25905 Reason: arrive_dest.[0m
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 504         |
+|    ep_rew_mean          | 2.11e+03    |
+| time/                   |             |
+|    fps                  | 1           |
+|    iterations           | 25          |
+|    time_elapsed         | 12662       |
+|    total_timesteps      | 12800       |
+| train/                  |             |
+|    approx_kl            | 0.004563552 |
+|    bc_anchor_loss       | 0.00211     |
+|    clip_fraction        | 0.0352      |
+|    clip_range           | 0.2         |
+|    entropy_loss         | 0.598       |
+|    explained_variance   | -0.0499     |
+|    learning_rate        | 1e-05       |
+|    loss                 | 1.17        |
+|    n_updates            | 31          |
+|    policy_gradient_loss | -0.00761    |
+|    std                  | 0.1         |
+|    value_loss           | 1.43        |
+-----------------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0318
+[38;20m[INFO] Episode ended! Scenario Index: 24886 Reason: out_of_road.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 17208 Reason: out_of_road.[0m
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 479         |
+|    ep_rew_mean          | 2.01e+03    |
+| time/                   |             |
+|    fps                  | 1           |
+|    iterations           | 26          |
+|    time_elapsed         | 13182       |
+|    total_timesteps      | 13312       |
+| train/                  |             |
+|    approx_kl            | 0.031805214 |
+|    bc_anchor_loss       | 0.00274     |
+|    clip_fraction        | 0.0365      |
+|    clip_range           | 0.2         |
+|    entropy_loss         | 0.787       |
+|    explained_variance   | 0.0316      |
+|    learning_rate        | 1e-05       |
+|    loss                 | 0.732       |
+|    n_updates            | 33          |
+|    policy_gradient_loss | -0.017      |
+|    std                  | 0.1         |
+|    value_loss           | 1.4         |
+-----------------------------------------
+Early stopping at step 0 due to reaching max KL: 0.0236
+[38;20m[INFO] Episode ended! Scenario Index: 10154 Reason: max step [0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 483          |
+|    ep_rew_mean          | 2.03e+03     |
+| time/                   |              |
+|    fps                  | 1            |
+|    iterations           | 27           |
+|    time_elapsed         | 13602        |
+|    total_timesteps      | 13824        |
+| train/                  |              |
+|    approx_kl            | 0.0051587783 |
+|    bc_anchor_loss       | 0.00525      |
+|    clip_fraction        | 0.0508       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 1.46         |
+|    explained_variance   | -0.322       |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.254        |
+|    n_updates            | 34           |
+|    policy_gradient_loss | -0.00245     |
+|    std                  | 0.1          |
+|    value_loss           | 0.475        |
+------------------------------------------
+Early stopping at step 0 due to reaching max KL: 0.0130
+[38;20m[INFO] Episode ended! Scenario Index: 15607 Reason: max step [0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 487          |
+|    ep_rew_mean          | 2.03e+03     |
+| time/                   |              |
+|    fps                  | 1            |
+|    iterations           | 28           |
+|    time_elapsed         | 13933        |
+|    total_timesteps      | 14336        |
+| train/                  |              |
+|    approx_kl            | 0.0027189995 |
+|    bc_anchor_loss       | 0.00422      |
+|    clip_fraction        | 0.0179       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 1.05         |
+|    explained_variance   | -0.201       |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.28         |
+|    n_updates            | 35           |
+|    policy_gradient_loss | -0.0077      |
+|    std                  | 0.1          |
+|    value_loss           | 0.526        |
+------------------------------------------
+Early stopping at step 0 due to reaching max KL: 0.0103
+[38;20m[INFO] Episode ended! Scenario Index: 23865 Reason: arrive_dest.[0m
+[38;20m[INFO] Episode ended! Scenario Index: 17782 Reason: out_of_road.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 472          |
+|    ep_rew_mean          | 1.97e+03     |
+| time/                   |              |
+|    fps                  | 1            |
+|    iterations           | 29           |
+|    time_elapsed         | 14268        |
+|    total_timesteps      | 14848        |
+| train/                  |              |
+|    approx_kl            | 0.0043809926 |
+|    bc_anchor_loss       | 0.00333      |
+|    clip_fraction        | 0.0391       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 0.547        |
+|    explained_variance   | -1.03        |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.387        |
+|    n_updates            | 36           |
+|    policy_gradient_loss | 0.00808      |
+|    std                  | 0.1          |
+|    value_loss           | 0.64         |
+------------------------------------------
+Early stopping at step 0 due to reaching max KL: 0.0099
+[38;20m[INFO] Episode ended! Scenario Index: 28162 Reason: max step [0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 476          |
+|    ep_rew_mean          | 1.94e+03     |
+| time/                   |              |
+|    fps                  | 1            |
+|    iterations           | 30           |
+|    time_elapsed         | 14638        |
+|    total_timesteps      | 15360        |
+| train/                  |              |
+|    approx_kl            | 0.0030018063 |
+|    bc_anchor_loss       | 0.00305      |
+|    clip_fraction        | 0.0339       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 0.78         |
+|    explained_variance   | -0.143       |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.826        |
+|    n_updates            | 37           |
+|    policy_gradient_loss | -0.00223     |
+|    std                  | 0.1          |
+|    value_loss           | 1.39         |
+------------------------------------------
+Early stopping at step 0 due to reaching max KL: 0.0097
+[38;20m[INFO] Episode ended! Scenario Index: 20484 Reason: arrive_dest.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 478          |
+|    ep_rew_mean          | 1.99e+03     |
+| time/                   |              |
+|    fps                  | 1            |
+|    iterations           | 31           |
+|    time_elapsed         | 15131        |
+|    total_timesteps      | 15872        |
+| train/                  |              |
+|    approx_kl            | 0.0039037708 |
+|    bc_anchor_loss       | 0.0027       |
+|    clip_fraction        | 0.0563       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 0.93         |
+|    explained_variance   | -0.634       |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.487        |
+|    n_updates            | 38           |
+|    policy_gradient_loss | -0.000344    |
+|    std                  | 0.1          |
+|    value_loss           | 0.952        |
+------------------------------------------
+Early stopping at step 1 due to reaching max KL: 0.0274
+[38;20m[INFO] Episode ended! Scenario Index: 26119 Reason: arrive_dest.[0m
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 477         |
+|    ep_rew_mean          | 2e+03       |
+| time/                   |             |
+|    fps                  | 1           |
+|    iterations           | 32          |
+|    time_elapsed         | 15676       |
+|    total_timesteps      | 16384       |
+| train/                  |             |
+|    approx_kl            | 0.016882174 |
+|    bc_anchor_loss       | 0.00178     |
+|    clip_fraction        | 0.0437      |
+|    clip_range           | 0.2         |
+|    entropy_loss         | 0.807       |
+|    explained_variance   | -0.0169     |
+|    learning_rate        | 1e-05       |
+|    loss                 | 0.834       |
+|    n_updates            | 40          |
+|    policy_gradient_loss | -0.0155     |
+|    std                  | 0.1         |
+|    value_loss           | 1.49        |
+-----------------------------------------
+Early stopping at step 0 due to reaching max KL: 0.0218
+[38;20m[INFO] Episode ended! Scenario Index: 15744 Reason: max step [0m
+----------------------------------------
+| rollout/                |            |
+|    ep_len_mean          | 481        |
+|    ep_rew_mean          | 2.04e+03   |
+| time/                   |            |
+|    fps                  | 1          |
+|    iterations           | 33         |
+|    time_elapsed         | 16226      |
+|    total_timesteps      | 16896      |
+| train/                  |            |
+|    approx_kl            | 0.00628671 |
+|    bc_anchor_loss       | 0.00291    |
+|    clip_fraction        | 0.0677     |
+|    clip_range           | 0.2        |
+|    entropy_loss         | 0.676      |
+|    explained_variance   | -0.0995    |
+|    learning_rate        | 1e-05      |
+|    loss                 | 0.627      |
+|    n_updates            | 41         |
+|    policy_gradient_loss | -0.0141    |
+|    std                  | 0.1        |
+|    value_loss           | 1.24       |
+----------------------------------------
+Early stopping at step 0 due to reaching max KL: 0.0076
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 481         |
+|    ep_rew_mean          | 2.04e+03    |
+| time/                   |             |
+|    fps                  | 1           |
+|    iterations           | 34          |
+|    time_elapsed         | 16767       |
+|    total_timesteps      | 17408       |
+| train/                  |             |
+|    approx_kl            | 0.003130642 |
+|    bc_anchor_loss       | 0.00415     |
+|    clip_fraction        | 0.0437      |
+|    clip_range           | 0.2         |
+|    entropy_loss         | 0.906       |
+|    explained_variance   | -0.225      |
+|    learning_rate        | 1e-05       |
+|    loss                 | 0.471       |
+|    n_updates            | 42          |
+|    policy_gradient_loss | -0.0038     |
+|    std                  | 0.1         |
+|    value_loss           | 0.902       |
+-----------------------------------------
+Early stopping at step 0 due to reaching max KL: 0.0080
+[38;20m[INFO] Episode ended! Scenario Index: 21902 Reason: max step [0m
+[38;20m[INFO] Episode ended! Scenario Index: 25476 Reason: out_of_road.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 475          |
+|    ep_rew_mean          | 1.96e+03     |
+| time/                   |              |
+|    fps                  | 1            |
+|    iterations           | 35           |
+|    time_elapsed         | 17318        |
+|    total_timesteps      | 17920        |
+| train/                  |              |
+|    approx_kl            | 0.0032569251 |
+|    bc_anchor_loss       | 0.0052       |
+|    clip_fraction        | 0.0312       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 0.992        |
+|    explained_variance   | -1.38        |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.278        |
+|    n_updates            | 43           |
+|    policy_gradient_loss | -0.0141      |
+|    std                  | 0.1          |
+|    value_loss           | 0.466        |
+------------------------------------------
+Early stopping at step 0 due to reaching max KL: 0.0079
+[38;20m[INFO] Episode ended! Scenario Index: 25161 Reason: max step [0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 478          |
+|    ep_rew_mean          | 1.97e+03     |
+| time/                   |              |
+|    fps                  | 1            |
+|    iterations           | 36           |
+|    time_elapsed         | 17850        |
+|    total_timesteps      | 18432        |
+| train/                  |              |
+|    approx_kl            | 0.0025581925 |
+|    bc_anchor_loss       | 0.00415      |
+|    clip_fraction        | 0.0273       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 1.03         |
+|    explained_variance   | -0.383       |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.281        |
+|    n_updates            | 44           |
+|    policy_gradient_loss | 0.00076      |
+|    std                  | 0.1          |
+|    value_loss           | 0.52         |
+------------------------------------------
+Early stopping at step 0 due to reaching max KL: 0.0188
+[38;20m[INFO] Episode ended! Scenario Index: 28569 Reason: max step [0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 481          |
+|    ep_rew_mean          | 1.99e+03     |
+| time/                   |              |
+|    fps                  | 1            |
+|    iterations           | 37           |
+|    time_elapsed         | 18347        |
+|    total_timesteps      | 18944        |
+| train/                  |              |
+|    approx_kl            | 0.0043358398 |
+|    bc_anchor_loss       | 0.0032       |
+|    clip_fraction        | 0.0312       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 0.892        |
+|    explained_variance   | -0.333       |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.313        |
+|    n_updates            | 45           |
+|    policy_gradient_loss | -0.00753     |
+|    std                  | 0.1          |
+|    value_loss           | 0.678        |
+------------------------------------------
+Early stopping at step 0 due to reaching max KL: 0.0141
+[38;20m[INFO] Episode ended! Scenario Index: 26104 Reason: arrive_dest.[0m
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 484          |
+|    ep_rew_mean          | 2.05e+03     |
+| time/                   |              |
+|    fps                  | 1            |
+|    iterations           | 38           |
+|    time_elapsed         | 18840        |
+|    total_timesteps      | 19456        |
+| train/                  |              |
+|    approx_kl            | 0.0048117675 |
+|    bc_anchor_loss       | 0.00442      |
+|    clip_fraction        | 0.0586       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 1.09         |
+|    explained_variance   | -0.424       |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.409        |
+|    n_updates            | 46           |
+|    policy_gradient_loss | -0.000382    |
+|    std                  | 0.1          |
+|    value_loss           | 0.662        |
+------------------------------------------
+Early stopping at step 0 due to reaching max KL: 0.0096
+[38;20m[INFO] Episode ended! Scenario Index: 11287 Reason: crash vehicle [0m
+[38;20m[INFO] Episode ended! Scenario Index: 20765 Reason: crash vehicle [0m
+[38;20m[INFO] Episode ended! Scenario Index: 23497 Reason: out_of_road.[0m
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 463         |
+|    ep_rew_mean          | 1.94e+03    |
+| time/                   |             |
+|    fps                  | 1           |
+|    iterations           | 39          |
+|    time_elapsed         | 19325       |
+|    total_timesteps      | 19968       |
+| train/                  |             |
+|    approx_kl            | 0.002679316 |
+|    bc_anchor_loss       | 0.0033      |
+|    clip_fraction        | 0.0268      |
+|    clip_range           | 0.2         |
+|    entropy_loss         | 0.905       |
+|    explained_variance   | -0.0884     |
+|    learning_rate        | 1e-05       |
+|    loss                 | 0.854       |
+|    n_updates            | 47          |
+|    policy_gradient_loss | -0.00829    |
+|    std                  | 0.1         |
+|    value_loss           | 1.88        |
+-----------------------------------------
+Early stopping at step 0 due to reaching max KL: 0.0132
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 463          |
+|    ep_rew_mean          | 1.94e+03     |
+| time/                   |              |
+|    fps                  | 1            |
+|    iterations           | 40           |
+|    time_elapsed         | 19649        |
+|    total_timesteps      | 20480        |
+| train/                  |              |
+|    approx_kl            | 0.0036511198 |
+|    bc_anchor_loss       | 0.00522      |
+|    clip_fraction        | 0.0312       |
+|    clip_range           | 0.2          |
+|    entropy_loss         | 1.15         |
+|    explained_variance   | 0.000156     |
+|    learning_rate        | 1e-05        |
+|    loss                 | 0.506        |
+|    n_updates            | 48           |
+|    policy_gradient_loss | -0.00156     |
+|    std                  | 0.1          |
+|    value_loss           | 0.767        |
+------------------------------------------
+Early stopping at step 0 due to reaching max KL: 0.0122
+Saved PPO-noCaution: bev_policy\checkpoints\ppo_nocaution_dagger_rs001.zip
+SHA-256: c0d8e8de9959b72b73153453ee519c4b1590a6eaebd64b7cf863223bb41679b8

@@ -45,13 +45,20 @@ def test_no_caution_input():
     assert not any("caution" in n or "weather" in n for n, _ in model.policy.named_parameters())
 
 
-@pytest.mark.parametrize("source", ["random", "trained"])
+DAGGER = Path("bev_rl/adaptive/results/camera_dagger_nocaution/e2e_nocaut/iter_3.pt")
+
+
+@pytest.mark.parametrize("source", ["random", "trained", "dagger"])
 def test_initial_actor_reproduces_bc(source):
     torch.manual_seed(1)
     if source == "trained":
         if not nc.DEFAULT_BC.is_file():
             pytest.skip("camera-BEV BC checkpoint not present")
         bc = nc.load_bc(nc.DEFAULT_BC)[0]
+    elif source == "dagger":
+        if not DAGGER.is_file():
+            pytest.skip("no-caution DAgger checkpoint not present")
+        bc = nc.load_bc(DAGGER)[0]
     else:
         bc = BEVScalarPolicy(1, 6, 0, bev_pool_size=1).eval()
     model = nc.build_model(SpaceEnv(), bc, n_steps=64)

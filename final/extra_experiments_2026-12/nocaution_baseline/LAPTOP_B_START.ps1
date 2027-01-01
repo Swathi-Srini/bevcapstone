@@ -25,7 +25,7 @@ if (-not (git config user.name) -or -not (git config user.email)) { throw 'Set g
 if ($LASTEXITCODE -ne 0) { throw "Python check failed with '$Python'; pass -Python <path to the project venv python.exe>" }
 Write-Host 'Laptop A used: metadrive-simulator=0.4.3 torch=2.15.0 stable_baselines3=2.9.2 ultralytics=8.4.211 numpy=2.4.6 gymnasium=1.4.0'
 
-$zip = 'bev_policy/checkpoints/ppo_nocaution_rs001.zip'
+$zip = 'bev_policy/checkpoints/ppo_nocaution_dagger_rs001.zip'
 if ($CheckOnly) {
     Write-Host "Checks passed. Checkpoint present: $(Test-Path $zip)"
     return

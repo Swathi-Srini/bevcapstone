@@ -34,8 +34,12 @@ while ($true) {
 
     "`n[4] evaluation (episodes finished)"
     foreach ($d in @(@('clear', 50), @('fog0.6', 50), @('fog0.3', 50), @('rain0.3_a', 25))) {
-        $done = @(Get-ChildItem "bev_policy\outputs\ppo_nocaution_rs001_$($d[0])\episodes\*.json" -ErrorAction SilentlyContinue).Count
-        "    {0,-10} {1,3}/{2}" -f $d[0], $done, $d[1]
+        $eps = @(Get-ChildItem "bev_policy\outputs\ppo_nocaution_rs001_$($d[0])\episodes\*.json" -ErrorAction SilentlyContinue |
+                 Sort-Object LastWriteTime | ForEach-Object { (Get-Content $_.FullName -Raw | ConvertFrom-Json).metrics })
+        $counts = foreach ($o in 'success', 'crash', 'off_road', 'timeout') { "$o=$(@($eps | Where-Object { $_.outcome -eq $o }).Count)" }
+        "    {0,-10} {1,3}/{2}   {3}" -f $d[0], $eps.Count, $d[1], ($counts -join '  ')
+        if ($eps.Count) { $last = $eps[-1] }
     }
+    if ($last) { "    latest: $($last.weather) seed $($last.seed) -> $($last.outcome) after $($last.steps) steps" }
     Start-Sleep -Seconds $Every
 }

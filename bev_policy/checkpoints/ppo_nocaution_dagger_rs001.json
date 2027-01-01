@@ -1,0 +1,83 @@
+{
+  "algorithm": "PPO initialized from no-caution camera DAgger and anchored to its frozen actions; no caution input",
+  "bc_checkpoint": "bev_rl/adaptive/results/camera_dagger_nocaution/e2e_nocaut/iter_3.pt",
+  "bc_sha256": "13f232db51148e2a6f5f2c9a4d9371e0295fd32f326600f31dccb06e52df644d",
+  "checkpoint_sha256": "c0d8e8de9959b72b73153453ee519c4b1590a6eaebd64b7cf863223bb41679b8",
+  "scalar_mean": [
+    6.56465482711792,
+    0.42884561419487,
+    -0.013351120054721832,
+    0.006827493663877249,
+    -0.0027163964696228504,
+    174.94189453125
+  ],
+  "scalar_std": [
+    2.5742850303649902,
+    0.26233091950416565,
+    0.3190407454967499,
+    0.08452862501144409,
+    0.021150322631001472,
+    81.66480255126953
+  ],
+  "scalar_mask": [
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "timesteps": 20000,
+  "seed": 20261219,
+  "traffic_density": 0.05,
+  "max_steps": 600,
+  "train_scenario_seed_range": [
+    10000,
+    29999
+  ],
+  "weather_conditions": [
+    [
+      "clear",
+      0.0
+    ],
+    [
+      "fog",
+      0.3
+    ],
+    [
+      "fog",
+      0.6
+    ],
+    [
+      "fog",
+      1.0
+    ],
+    [
+      "rain",
+      0.3
+    ],
+    [
+      "rain",
+      0.6
+    ],
+    [
+      "rain",
+      1.0
+    ]
+  ],
+  "inference_size": 640,
+  "confidence_threshold": 0.4,
+  "stereo_scale": 1.0,
+  "bev": "CameraGridBuilder corrections + HD-map overlay; camera detections and stereo only for objects",
+  "caution_input": "none",
+  "caution_estimator": "none",
+  "reward": "rs001 reward; target speed from the TRUE weather level (training only, not observed)",
+  "reward_scale": 0.01,
+  "vf_coef": 0.5,
+  "learning_rate": 1e-05,
+  "n_steps": 512,
+  "batch_size": 64,
+  "n_epochs": 2,
+  "target_kl": 0.005,
+  "bc_anchor_coef": 10.0
+}
