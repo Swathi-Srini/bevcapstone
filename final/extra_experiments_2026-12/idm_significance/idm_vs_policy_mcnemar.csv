@@ -1,0 +1,17 @@
+comparison,condition,pairs,idm_success,other_success,idm_only,other_only,p_exact,p_holm
+IDM capped vs DAgger,clear:0.0,50,48,32,16,0,3.0517578125e-05,0.000213623046875
+IDM capped vs DAgger,fog:0.3,50,49,41,8,0,0.0078125,0.0390625
+IDM capped vs DAgger,fog:0.6,50,46,46,0,0,1.0,1.0
+IDM capped vs DAgger,fog:1.0,50,48,47,1,0,1.0,1.0
+IDM capped vs DAgger,rain:0.3,50,49,40,9,0,0.00390625,0.0234375
+IDM capped vs DAgger,rain:0.6,50,47,47,0,0,1.0,1.0
+IDM capped vs DAgger,rain:1.0,50,48,47,1,0,1.0,1.0
+IDM capped vs DAgger,pooled (descriptive),350,335,300,35,0,5.820766091346741e-11,
+IDM capped vs PPO (dagger_ppo.py),clear:0.0,50,48,44,4,0,0.125,0.875
+IDM capped vs PPO (dagger_ppo.py),fog:0.3,50,49,45,4,0,0.125,0.875
+IDM capped vs PPO (dagger_ppo.py),fog:0.6,50,46,46,0,0,1.0,1.0
+IDM capped vs PPO (dagger_ppo.py),fog:1.0,50,48,48,1,1,1.0,1.0
+IDM capped vs PPO (dagger_ppo.py),rain:0.3,50,49,47,2,0,0.5,1.0
+IDM capped vs PPO (dagger_ppo.py),rain:0.6,50,47,47,0,0,1.0,1.0
+IDM capped vs PPO (dagger_ppo.py),rain:1.0,50,48,48,1,1,1.0,1.0
+IDM capped vs PPO (dagger_ppo.py),pooled (descriptive),350,335,325,12,2,0.012939453125,
