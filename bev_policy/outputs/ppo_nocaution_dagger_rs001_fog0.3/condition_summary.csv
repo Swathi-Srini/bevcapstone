@@ -1,0 +1,2 @@
+model,weather,intensity,episodes,successes,success_rate,wilson95_low,wilson95_high,crashes,off_road,timeouts,mean_route_completion,mean_speed_mps,mean_hard_braking_events,mean_estimated_wh_per_km,successful_wh_per_km_n,successful_mean_estimated_wh_per_km,mean_front_depth_valid_fraction,mean_caution,v4_reference_mean_caution
+PPO_noCaution,fog,0.3,50,47,0.94,0.8378265662912299,0.9793854036353695,2,0,1,0.9571673087162985,7.4152827191142805,10.5,122.21914571857698,47,121.94481007398637,0.44638450385831163,,
