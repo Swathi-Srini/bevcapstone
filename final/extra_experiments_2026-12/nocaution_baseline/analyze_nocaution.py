@@ -1,6 +1,6 @@
 """Collect the PPO-noCaution results and compare them with rs001 and BC-clear.
 
-Read-only apart from ``<outputs>/ppo_nocaution_rs001_summary.csv``. Run from the repository root:
+Read-only apart from ``<outputs>/ppo_nocaution_dagger_rs001_summary.csv``. Run from the repository root:
 
     python final/extra_experiments_2026-12/nocaution_baseline/analyze_nocaution.py
 """
@@ -83,7 +83,7 @@ def main() -> int:
     args = parser.parse_args()
     out = args.outputs
 
-    new_dirs = sorted(d for d in out.glob("ppo_nocaution_rs001_*") if d.is_dir())
+    new_dirs = sorted(d for d in out.glob("ppo_nocaution_dagger_rs001_*") if d.is_dir())
     hashes = {json.loads((d / "evaluation_manifest.json").read_text(encoding="utf-8"))["checkpoint_sha256"]
               for d in new_dirs if (d / "evaluation_manifest.json").exists()}
     if len(hashes) > 1:
@@ -121,7 +121,7 @@ def main() -> int:
     if missing:
         print("PPO-noCaution incomplete: " + ", ".join(missing))
 
-    summary = out / "ppo_nocaution_rs001_summary.csv"
+    summary = out / "ppo_nocaution_dagger_rs001_summary.csv"
     if any(row["model"] == NEW for row in table):
         with summary.open("w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=COLUMNS)
