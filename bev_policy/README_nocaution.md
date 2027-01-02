@@ -34,8 +34,8 @@ git pull
 powershell -ExecutionPolicy Bypass -File final\extra_experiments_2026-12\nocaution_baseline\LAPTOP_B_START.ps1
 ```
 
-Laptop B runs `fog:1.0`, `rain:1.0`, `rain:0.6` (seeds 32000-32049) and `rain:0.3` (seeds 32025-32049).
-Laptop A runs `clear:0`, `fog:0.6`, `fog:0.3` and `rain:0.3` seeds 32000-32024.
+Laptop B runs `fog:1.0` and `rain:1.0` (seeds 32000-32049).
+Laptop A runs `clear:0`, `fog:0.3`, `fog:0.6`, `rain:0.6` and `rain:0.3` (seeds 32000-32049, in two halves).
 Outputs: `bev_policy/outputs/ppo_nocaution_dagger_rs001_<condition>`.
 
 When all are in: `python final/extra_experiments_2026-12/nocaution_baseline/analyze_nocaution.py`.

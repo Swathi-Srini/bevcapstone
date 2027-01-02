@@ -29,7 +29,7 @@ while ($true) {
     } else { "    not started" }
 
     "`n[4] evaluation"
-    foreach ($d in @(@('clear', 50), @('fog0.6', 50), @('fog0.3', 50), @('rain0.3_a', 25))) {
+    foreach ($d in @(@('clear', 50), @('fog0.6', 50), @('fog0.3', 50), @('rain0.3_a', 25), @('rain0.3_b', 25), @('rain0.6', 50))) {
         $o = @(Get-ChildItem "bev_policy\outputs\ppo_nocaution_dagger_rs001_$($d[0])\episodes\*.json" -ErrorAction SilentlyContinue |
                ForEach-Object { (Get-Content $_.FullName -Raw | ConvertFrom-Json).metrics.outcome })
         $counts = foreach ($k in 'success', 'crash', 'off_road', 'timeout') { "$k=$(@($o | Where-Object { $_ -eq $k }).Count)" }

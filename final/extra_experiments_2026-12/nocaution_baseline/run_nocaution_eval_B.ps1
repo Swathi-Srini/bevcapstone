@@ -20,7 +20,7 @@ $have = (Get-FileHash $zip -Algorithm SHA256).Hash
 if ($have -ne $want) { throw "Checkpoint SHA-256 mismatch: file $have, json $want" }
 Write-Host "Checkpoint SHA-256 $($have.ToLower())"
 
-$runs = @(@('fog:1.0', 'fog1.0', 32000, 50), @('rain:1.0', 'rain1.0', 32000, 50), @('rain:0.6', 'rain0.6', 32000, 50), @('rain:0.3', 'rain0.3_b', 32025, 25))
+$runs = @(@('fog:1.0', 'fog1.0', 32000, 50), @('rain:1.0', 'rain1.0', 32000, 50))
 foreach ($r in $runs) {
     $out = "bev_policy/outputs/ppo_nocaution_dagger_rs001_$($r[1])"
     New-Item -ItemType Directory -Force $out | Out-Null
