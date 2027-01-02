@@ -1,0 +1,68 @@
+Loading pretrained YOLO model: weights/yolov8n.pt
+[38;20m[INFO] Environment: MetaDriveEnv[0m
+[38;20m[INFO] MetaDrive version: 0.4.3[0m
+[38;20m[INFO] Sensors: [lidar: Lidar(), side_detector: SideDetector(), lane_line_detector: LaneLineDetector(), front_left_camera: RGBCamera(1200, 900), front_right_camera: RGBCamera(1200, 900), left_camera: RGBCamera(1200, 900), right_camera: RGBCamera(1200, 900), rear_camera: RGBCamera(1200, 900)][0m
+[38;20m[INFO] Render Mode: offscreen[0m
+[38;20m[INFO] Horizon (Max steps per agent): 1600[0m
+[33;20m[WARNING] You have set norm_pixel = False, which means the observation will be uint8 values in [0, 255]. Please make sure you have parsed them later before feeding them to network! (metadrive_env.py:116)[0m
+[38;20m[INFO] Assets version: 0.4.3[0m
+[38;20m[INFO] Known Pipes: wglGraphicsPipe[0m
+[38;20m[INFO] Assets version: 0.4.3[0m
+[38;20m[INFO] Known Pipes: wglGraphicsPipe[0m
+[33;20m[WARNING] You are using too large buffer! The height is 900, and width is 1200. It may lower the sample efficiency! Consider reducing buffer size or use cuda image by set [image_on_cuda=True]. (base_camera.py:49)[0m
+[33;20m[WARNING] You are using too large buffer! The height is 900, and width is 1200. It may lower the sample efficiency! Consider reducing buffer size or use cuda image by set [image_on_cuda=True]. (base_camera.py:49)[0m
+[33;20m[WARNING] You are using too large buffer! The height is 900, and width is 1200. It may lower the sample efficiency! Consider reducing buffer size or use cuda image by set [image_on_cuda=True]. (base_camera.py:49)[0m
+[33;20m[WARNING] You are using too large buffer! The height is 900, and width is 1200. It may lower the sample efficiency! Consider reducing buffer size or use cuda image by set [image_on_cuda=True]. (base_camera.py:49)[0m
+[33;20m[WARNING] You are using too large buffer! The height is 900, and width is 1200. It may lower the sample efficiency! Consider reducing buffer size or use cuda image by set [image_on_cuda=True]. (base_camera.py:49)[0m
+[38;20m[INFO] Start Scenario Index: 32000, Num Scenarios : 25[0m
+[38;20m[INFO] Episode ended! Scenario Index: 32000 Reason: arrive_dest.[0m
+Completed rain:0.3 seed=32000 outcome=success steps=472 runtime_s=490.5 (1 rows)
+[38;20m[INFO] Episode ended! Scenario Index: 32001 Reason: arrive_dest.[0m
+Completed rain:0.3 seed=32001 outcome=success steps=474 runtime_s=493.3 (2 rows)
+[38;20m[INFO] Episode ended! Scenario Index: 32002 Reason: arrive_dest.[0m
+Completed rain:0.3 seed=32002 outcome=success steps=446 runtime_s=464.1 (3 rows)
+[38;20m[INFO] Episode ended! Scenario Index: 32003 Reason: arrive_dest.[0m
+Completed rain:0.3 seed=32003 outcome=success steps=320 runtime_s=333.3 (4 rows)
+[38;20m[INFO] Episode ended! Scenario Index: 32004 Reason: arrive_dest.[0m
+Completed rain:0.3 seed=32004 outcome=success steps=644 runtime_s=673.3 (5 rows)
+[38;20m[INFO] Episode ended! Scenario Index: 32005 Reason: arrive_dest.[0m
+Completed rain:0.3 seed=32005 outcome=success steps=350 runtime_s=365.2 (6 rows)
+[38;20m[INFO] Episode ended! Scenario Index: 32006 Reason: arrive_dest.[0m
+Completed rain:0.3 seed=32006 outcome=success steps=386 runtime_s=405.1 (7 rows)
+[38;20m[INFO] Episode ended! Scenario Index: 32007 Reason: arrive_dest.[0m
+Completed rain:0.3 seed=32007 outcome=success steps=425 runtime_s=442.3 (8 rows)
+[38;20m[INFO] Episode ended! Scenario Index: 32008 Reason: arrive_dest.[0m
+Completed rain:0.3 seed=32008 outcome=success steps=350 runtime_s=373.2 (9 rows)
+[38;20m[INFO] Episode ended! Scenario Index: 32009 Reason: arrive_dest.[0m
+Completed rain:0.3 seed=32009 outcome=success steps=347 runtime_s=426.1 (10 rows)
+[38;20m[INFO] Episode ended! Scenario Index: 32010 Reason: arrive_dest.[0m
+Completed rain:0.3 seed=32010 outcome=success steps=647 runtime_s=700.1 (11 rows)
+[38;20m[INFO] Episode ended! Scenario Index: 32011 Reason: arrive_dest.[0m
+Completed rain:0.3 seed=32011 outcome=success steps=659 runtime_s=685.8 (12 rows)
+[38;20m[INFO] Episode ended! Scenario Index: 32012 Reason: arrive_dest.[0m
+Completed rain:0.3 seed=32012 outcome=success steps=469 runtime_s=487.5 (13 rows)
+[38;20m[INFO] Episode ended! Scenario Index: 32013 Reason: arrive_dest.[0m
+Completed rain:0.3 seed=32013 outcome=success steps=417 runtime_s=436.4 (14 rows)
+[38;20m[INFO] Episode ended! Scenario Index: 32014 Reason: arrive_dest.[0m
+Completed rain:0.3 seed=32014 outcome=success steps=328 runtime_s=350.3 (15 rows)
+[38;20m[INFO] Episode ended! Scenario Index: 32015 Reason: arrive_dest.[0m
+Completed rain:0.3 seed=32015 outcome=success steps=389 runtime_s=402.0 (16 rows)
+[38;20m[INFO] Episode ended! Scenario Index: 32016 Reason: arrive_dest.[0m
+Completed rain:0.3 seed=32016 outcome=success steps=514 runtime_s=542.1 (17 rows)
+[38;20m[INFO] Episode ended! Scenario Index: 32017 Reason: arrive_dest.[0m
+Completed rain:0.3 seed=32017 outcome=success steps=1098 runtime_s=1151.2 (18 rows)
+[38;20m[INFO] Episode ended! Scenario Index: 32018 Reason: arrive_dest.[0m
+Completed rain:0.3 seed=32018 outcome=success steps=684 runtime_s=716.8 (19 rows)
+[38;20m[INFO] Episode ended! Scenario Index: 32019 Reason: arrive_dest.[0m
+Completed rain:0.3 seed=32019 outcome=success steps=412 runtime_s=454.8 (20 rows)
+[38;20m[INFO] Episode ended! Scenario Index: 32020 Reason: crash vehicle [0m
+Completed rain:0.3 seed=32020 outcome=crash steps=254 runtime_s=266.4 (21 rows)
+[38;20m[INFO] Episode ended! Scenario Index: 32021 Reason: crash vehicle [0m
+Completed rain:0.3 seed=32021 outcome=crash steps=250 runtime_s=260.8 (22 rows)
+[38;20m[INFO] Episode ended! Scenario Index: 32022 Reason: arrive_dest.[0m
+Completed rain:0.3 seed=32022 outcome=success steps=485 runtime_s=536.1 (23 rows)
+[38;20m[INFO] Episode ended! Scenario Index: 32023 Reason: arrive_dest.[0m
+Completed rain:0.3 seed=32023 outcome=success steps=561 runtime_s=584.0 (24 rows)
+[38;20m[INFO] Episode ended! Scenario Index: 32024 Reason: arrive_dest.[0m
+Completed rain:0.3 seed=32024 outcome=success steps=421 runtime_s=450.3 (25 rows)
+Condition aggregate: {"model": "PPO_noCaution", "weather": "rain", "intensity": 0.3, "episodes": 25, "successes": 23, "success_rate": 0.92, "wilson95_low": 0.7503348787704218, "wilson95_high": 0.977780066308908, "crashes": 2, "off_road": 0, "timeouts": 0, "mean_route_completion": 0.9558860891423836, "mean_speed_mps": 7.38664620648139, "mean_hard_braking_events": 13.6, "mean_estimated_wh_per_km": 131.2218023113138, "successful_wh_per_km_n": 23, "successful_mean_estimated_wh_per_km": 128.54156965009375, "mean_front_depth_valid_fraction": 0.42683127318754155, "mean_caution": null, "v4_reference_mean_caution": null}
